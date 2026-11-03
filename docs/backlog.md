@@ -74,4 +74,6 @@ Alle Einträge sind als Issues auf GitHub angelegt, die Nummer hier ist die Issu
 36. #36 **Graphify für dieses Repo**: Wissensgraph, den Coding-Agents zuerst fragen. Siehe `docs/graphify.md`.
 37. #37 **Squad mit Farbnamen**: Gold, Blue, Amber, Coral, Slate, Violet, Ivory. Siehe `docs/squad.md`.
 39. #39 **Docs zu den wichtigen Themen** (keine ADRs). Einstieg `docs/README.md`.
-
+41. #41 **Ponytail und Caveman**: sparsam programmieren und antworten.
+42. #42 **SCSS statt reinem CSS**: Tokens in `_tokens.scss`.
+43. #43 **Räume und GitHub-Zuordnung**: siehe `docs/rooms.md`.

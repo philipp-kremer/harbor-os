@@ -60,8 +60,8 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1793705939.6682303,
-    "seen": 1793705940.075401,
+    "mtime": 1793705942.0519254,
+    "seen": 1793705968.184185,
     "ast_hash": "94d36814e174b3ee4ef7b28bdcf9da40",
     "semantic_hash": ""
   },
@@ -78,21 +78,21 @@
     "semantic_hash": ""
   },
   "docs/README.md": {
-    "mtime": 1793705804.3240268,
-    "seen": 1793705911.9610496,
-    "ast_hash": "7bef9ed4b08f6b61b80e926fcd8b0bb1",
+    "mtime": 1793705967.7280633,
+    "seen": 1793705968.1841898,
+    "ast_hash": "72dd2f6b0722bd76e07ab31272bab947",
     "semantic_hash": ""
   },
   "docs/architecture.md": {
-    "mtime": 1793704970.2806518,
-    "seen": 1793705086.2142074,
-    "ast_hash": "1868b81f38143e1b8d52b18206e2c8b7",
+    "mtime": 1793705967.7284913,
+    "seen": 1793705968.184191,
+    "ast_hash": "7fc164d9ee7fb73cf586c83ee6e87eae",
     "semantic_hash": ""
   },
   "docs/backlog.md": {
-    "mtime": 1793705804.3240268,
-    "seen": 1793705911.9610522,
-    "ast_hash": "77b9832c598f356bc623a15653f6f821",
+    "mtime": 1793705967.728833,
+    "seen": 1793705968.1841922,
+    "ast_hash": "6b2f25da86e652d8c1b1ad9401b05e4e",
     "semantic_hash": ""
   },
   "docs/design/dashboard-mockup.dc.html": {
@@ -114,8 +114,8 @@
     "semantic_hash": ""
   },
   "docs/session-context.md": {
-    "mtime": 1793705939.6689637,
-    "seen": 1793705940.075442,
+    "mtime": 1793705942.0519254,
+    "seen": 1793705968.184201,
     "ast_hash": "ea99d7e101a7b303737a79f561af587a",
     "semantic_hash": ""
   },
@@ -126,8 +126,8 @@
     "semantic_hash": ""
   },
   "docs/workflow.md": {
-    "mtime": 1793705939.668666,
-    "seen": 1793705940.0754466,
+    "mtime": 1793705942.0519254,
+    "seen": 1793705968.1842027,
     "ast_hash": "64ffc51349d850b0ef2c8fff126ab653",
     "semantic_hash": ""
   },
@@ -138,9 +138,15 @@
     "semantic_hash": ""
   },
   "docs/design/studio-sheet.md": {
-    "mtime": 1793705939.6691911,
-    "seen": 1793705940.0754383,
+    "mtime": 1793705942.0519254,
+    "seen": 1793705968.1841972,
     "ast_hash": "943c69c80d8b07bc01fd354fb567b250",
+    "semantic_hash": ""
+  },
+  "docs/rooms.md": {
+    "mtime": 1793705967.7125676,
+    "seen": 1793705968.1841993,
+    "ast_hash": "951db702b1880e95fd0691919cd6fd4a",
     "semantic_hash": ""
   }
 }

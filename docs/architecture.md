@@ -12,6 +12,10 @@ Stand: Planung, noch kein Code. Stack-Vorschlag Next.js (TypeScript), Postgres m
 
 **Isolation (#2):** Jeder Workspace ist ein eigener Mandant. Übergreifend sichtbar sind nur Zeitblöcke (Busy-Blöcke, #9), nie Inhalte. Kein Join über Workspaces ohne Freigabe. Ein Test beweist, dass Job-Inhalte nie im Privat-Kontext landen.
 
+## Räume (#43)
+
+Innerhalb eines Workspaces gibt es frei benannte Räume (Projekte) mit Quellen: Repos, ganze Orgs, Submodule. GitHub-Konten werden über den Token-Umfang getrennt, nicht über Raten. Details in `rooms.md`.
+
 ## Freigaben (#3, #33)
 
 | Aktion | Regel |

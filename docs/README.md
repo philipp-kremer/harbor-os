@@ -6,6 +6,7 @@ Kurz und zum Nachschlagen. Keine ADRs. Docs werden im selben Branch geändert wi
 | --- | --- |
 | [session-context.md](session-context.md) | Am Anfang jeder Session laden: Ziel, Stand, Regeln, nächste Schritte |
 | [architecture.md](architecture.md) | Workspaces, Isolation, Freigaben, Modell-Router, Datenfluss |
+| [rooms.md](rooms.md) | Räume, GitHub-Konten, Orgs und Repos zuordnen |
 | [workflow.md](workflow.md) | Branches, Commits, Merge-Ablauf, Issues |
 | [squad.md](squad.md) | Agenten Gold, Blue, Amber, Coral, Slate, Violet, Ivory und Name-Tags |
 | [graphify.md](graphify.md) | Wissensgraph des Repos: fragen, aktualisieren |
