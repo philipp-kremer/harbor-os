@@ -1,17 +1,17 @@
-# Graph Report - agent-a9b8cd7c049583f35  (2026-11-03)
+# Graph Report - agent-a23fe9315e654fa05  (2026-11-03)
 
 ## Corpus Check
-- 126 files · ~61,713 words
+- 126 files · ~61,759 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 17 file(s) not represented in the graph (top: .woff2 9, .scss 6, (none) 2)
 
 ## Summary
-- 719 nodes · 1295 edges · 45 communities (37 shown, 8 thin omitted)
+- 719 nodes · 1299 edges · 45 communities (37 shown, 8 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 56 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a593732c`
+- Built from commit: `3cc204d6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -59,13 +59,13 @@
 - Stilblatt „Studio“
 
 ## God Nodes (most connected - your core abstractions)
-1. `Architektur` - 28 edges
-2. `Startseite()` - 27 edges
+1. `Startseite()` - 28 edges
+2. `Architektur` - 28 edges
 3. `WorkspaceKind` - 20 edges
 4. `compilerOptions` - 17 edges
-5. `migrate()` - 16 edges
-6. `decide()` - 15 edges
-7. `GitHubSeite()` - 14 edges
+5. `GitHubSeite()` - 16 edges
+6. `migrate()` - 16 edges
+7. `decide()` - 15 edges
 8. `@electric-sql/pglite` - 13 edges
 9. `PRODUCT: Harbor OS` - 13 edges
 10. `Squad` - 13 edges
@@ -241,7 +241,7 @@ Nodes (6): Aufbau, Der Raum, Farbe, Stilblatt „Studio“, Tokens, Verboten
 
 ## Knowledge Gaps
 - **13 isolated node(s):** `react-dom`, `@types/node`, `@types/pg`, `@types/react`, `@types/react-dom` (+8 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 356 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 355 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
