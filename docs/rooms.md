@@ -34,7 +34,7 @@ Hinweise:
 - Bei Org-Ressourcen kann die Org verlangen, dass ein Owner den Fine-grained Token bestätigt. In der Agentur-Org bist du selbst Owner. Beim Arbeitgeber entscheidet die Firma.
 - Kunden-Orgs, in denen die Agentur arbeitet, bekommen je eine eigene Verbindung in der Selbstständigkeit.
 
-- Fine-grained Tokens gelten immer für **einen Besitzer** (User oder Org) und eine Auswahl an Repos. Für mehrere Orgs gibt es mehrere Verbindungen. Eine GitHub App kann je Org installiert werden und wählt die Repos selbst aus.
+- Fine-grained Tokens gelten immer für **einen Besitzer** (User oder Org) und eine Auswahl an Repos. Öffentliche Repos sind für jeden Token sichtbar, auch wenn sie nicht ausgewählt sind. Für mehrere Orgs gibt es mehrere Verbindungen. Eine GitHub App kann je Org installiert werden und wählt die Repos selbst aus.
 - Der private User ist zweimal verbunden (Selbstständigkeit und Privat), mit zwei Tokens für verschiedene Besitzer. Ein Repo, das beide Tokens sehen, wird gesperrt, bis du es einem Workspace zuordnest.
 - Erkennungsmerkmal eines Repos ist `github.com/<besitzer>/<repo>` plus die Verbindung, über die es kommt. Der Besitzer ist bei Org-Repos die Org.
 - Tokens liegen verschlüsselt im Speicher des Workspaces und verlassen ihn nie.
