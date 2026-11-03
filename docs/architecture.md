@@ -67,3 +67,7 @@ Nur im Privat-Workspace. Verschlüsselt, nie im Graphen, nie in Job oder Selbsts
 ## Gedächtnis (#28)
 
 Strukturierte Einträge je Workspace, sichtbar und editierbar, plus Vektorsuche über Dokumente und Mails. Getrennt davon: der Graphify-Graph beschreibt nur das Repo, nie Nutzerdaten.
+
+## Fristen-Regeln (#19)
+
+Wiederkehrende Fristen sind Regeln (`deadline_rule`: Intervall, Vorlauf, Erinnerung). `src/domain/deadlines.ts` rechnet rein in Tagen (UTC): nächste Fälligkeit, Erinnerungsdatum, fällige und bald fällige Regeln. Die Liste filtert hart auf einen Workspace; sensible Regeln (Gesundheit, Nachweise) erscheinen nie außerhalb ihres Workspaces. `workspace_id` ist unveränderlich (Trigger `forbid_workspace_change`).

@@ -1,28 +1,29 @@
-# Graph Report - agent-afa5c763418f7387f  (2026-11-03)
+# Graph Report - agent-a3f67c2a1e0f21933  (2026-11-03)
 
 ## Corpus Check
-- 69 files · ~43,102 words
+- 73 files · ~43,984 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 13 file(s) not represented in the graph (top: .woff2 9, (none) 2, .scss 2)
 
 ## Summary
-- 418 nodes · 561 edges · 25 communities (18 shown, 7 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 22 edges (avg confidence: 0.94)
+- 433 nodes · 591 edges · 26 communities (19 shown, 7 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 23 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `60b6e534`
+- Built from commit: `c4b4fa5e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - package.json
 - PRODUCT: Harbor OS
+- deadlines.ts
 - Squad
 - compilerOptions
 - Rules
 - docs/README.md
-- Backlog: Persönlicher Assistent
+- Architektur
 - README.md
 - graphify-hook.sh
 - graphify-session-start.sh
@@ -33,7 +34,7 @@
 - Ponytail
 - .claude/skills/ponytail-review/SKILL.md
 - Ponytail
-- plan.ts
+- router.ts
 - ref_node_assert
 - page.tsx
 - workspace-run.sh
@@ -42,10 +43,10 @@
 1. `compilerOptions` - 17 edges
 2. `PRODUCT: Harbor OS` - 13 edges
 3. `Squad` - 13 edges
-4. `Mittel` - 12 edges
-5. `Workflow` - 12 edges
-6. `Backlog: Persönlicher Assistent` - 12 edges
-7. `Architektur` - 11 edges
+4. `Architektur` - 12 edges
+5. `Mittel` - 12 edges
+6. `Workflow` - 12 edges
+7. `Backlog: Persönlicher Assistent` - 12 edges
 8. `APP SHEET — Editorial greeting` - 11 edges
 9. `Rules` - 10 edges
 10. `Rules` - 10 edges
@@ -69,7 +70,7 @@
 - **Squad** — docs_squad_gold, docs_squad_blue, docs_squad_amber, docs_squad_coral, docs_squad_slate, docs_squad_violet, docs_squad_ivory [EXTRACTED 1.00]
 - **Agent-Bühne: Aktionslog bis Name-Tag** — docs_backlog_issue_3, docs_backlog_issue_31, docs_backlog_issue_32, docs_backlog_issue_33, docs_backlog_issue_34, docs_backlog_issue_38, docs_squad_squad [INFERRED 0.85]
 
-## Communities (25 total, 7 thin omitted)
+## Communities (26 total, 7 thin omitted)
 
 ### Community 0 - "package.json"
 Cohesion: 0.05
@@ -79,9 +80,13 @@ Nodes (38): config, dependencies, next, pg, react, react-dom, description, devDe
 Cohesion: 0.14
 Nodes (13): Arbeit und Leben, Ausführung der Agenten (Vorschlag, noch zu bestätigen), Die eine Aufgabe jeder Oberfläche, Entschieden, Für wen, Leitsätze, Name, Nicht-Ziele (+5 more)
 
+### Community 2 - "deadlines.ts"
+Cohesion: 0.29
+Nodes (8): addDays(), DeadlineRule, Due, dueSoon(), nextDue(), reminderDate(), rule(), Tracked
+
 ### Community 3 - "Squad"
 Cohesion: 0.06
-Nodes (36): Arbeitsweise, Journal, Modellwahl, Offene Fragen klären, Sicherheit, Sparsam arbeiten: Ponytail und Caveman, Squad, Workspaces (+28 more)
+Nodes (39): Arbeitsweise, Graphify, Journal, Modellwahl, Offene Fragen klären, Sicherheit, Sparsam arbeiten: Ponytail und Caveman, Squad (+31 more)
 
 ### Community 4 - "compilerOptions"
 Cohesion: 0.10
@@ -92,12 +97,12 @@ Cohesion: 0.09
 Nodes (20): caveman, Example output, How to invoke, See also, What it does, 1. Answer first, 2. Kill ceremony, 3. Short word (+12 more)
 
 ### Community 6 - "docs/README.md"
-Cohesion: 0.08
-Nodes (19): Graphify, graphify, Offene Fragen klären, Aufbau, Der Raum, Farbe, Stilblatt „Studio“, Tokens (+11 more)
+Cohesion: 0.09
+Nodes (16): graphify, Offene Fragen klären, Aufbau, Der Raum, Farbe, Stilblatt „Studio“, Tokens, Verboten (+8 more)
 
-### Community 7 - "Backlog: Persönlicher Assistent"
-Cohesion: 0.08
-Nodes (40): Agenten-Ausführung, Architektur, Datenfluss, Freigaben (#3, #33), Gedächtnis (#28), Journal und Reflexion (#45–#49), Modell-Router (#4, #5), Räume (#43) (+32 more)
+### Community 7 - "Architektur"
+Cohesion: 0.07
+Nodes (41): Agenten-Ausführung, Architektur, Datenfluss, Freigaben (#3, #33), Fristen-Regeln (#19), Gedächtnis (#28), Journal und Reflexion (#45–#49), Modell-Router (#4, #5) (+33 more)
 
 ### Community 11 - "Mittel"
 Cohesion: 0.06
@@ -127,13 +132,13 @@ Nodes (4): 1. Understand first, 2. Look for, 3. Check before you report, 4. Outp
 Cohesion: 0.40
 Nodes (4): Before you write, Levels, Ponytail, The smallest complete change
 
-### Community 18 - "plan.ts"
-Cohesion: 0.10
-Nodes (27): ActionEntry, Outcome, Queryable, recordAction(), budgetStatus, downgrade(), LIMIT_PERCENT, Model (+19 more)
+### Community 18 - "router.ts"
+Cohesion: 0.23
+Nodes (10): Decision, isTaskType(), Model, MODELS, route(), RULES, Task, TASK_TYPES (+2 more)
 
 ### Community 19 - "ref_node_assert"
-Cohesion: 0.10
-Nodes (11): migrations, migrations, migrations, @electric-sql/pglite, pg, script, vars, setup() (+3 more)
+Cohesion: 0.06
+Nodes (29): migrations, migrations, migrations, migrations, @electric-sql/pglite, pg, script, vars (+21 more)
 
 ### Community 20 - "page.tsx"
 Cohesion: 0.21
@@ -145,23 +150,23 @@ Nodes (6): CLAUDE_CONFIG_DIR, GH_CONFIG_DIR, GIT_CONFIG_GLOBAL, GIT_SSH_COMMAND,
 
 ## Knowledge Gaps
 - **13 isolated node(s):** `react-dom`, `@types/node`, `@types/pg`, `@types/react`, `@types/react-dom` (+8 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 241 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 247 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Freigaben (#3, #33)` connect `Backlog: Persönlicher Assistent` to `plan.ts`, `Squad`?**
-  _High betweenness centrality (0.235) - this node is a cross-community bridge._
+- **Why does `Freigaben (#3, #33)` connect `Architektur` to `Squad`, `router.ts`, `ref_node_assert`?**
+  _High betweenness centrality (0.243) - this node is a cross-community bridge._
 - **What connects `react-dom`, `@types/node`, `@types/pg` to the rest of the system?**
   _13 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `package.json` be split into smaller, more focused modules?**
   _Cohesion score 0.046511627906976744 - nodes in this community are weakly interconnected._
-- **Why does `decide()` connect `plan.ts` to `Backlog: Persönlicher Assistent`?**
-  _High betweenness centrality (0.143) - this node is a cross-community bridge._
+- **Why does `decide()` connect `ref_node_assert` to `Architektur`?**
+  _High betweenness centrality (0.142) - this node is a cross-community bridge._
 - **Should `PRODUCT: Harbor OS` be split into smaller, more focused modules?**
   _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
-- **Why does `Architektur` connect `Backlog: Persönlicher Assistent` to `docs/README.md`?**
-  _High betweenness centrality (0.112) - this node is a cross-community bridge._
+- **Why does `Architektur` connect `Architektur` to `docs/README.md`?**
+  _High betweenness centrality (0.117) - this node is a cross-community bridge._
 - **Should `Squad` be split into smaller, more focused modules?**
-  _Cohesion score 0.05758582502768549 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05507246376811594 - nodes in this community are weakly interconnected._
