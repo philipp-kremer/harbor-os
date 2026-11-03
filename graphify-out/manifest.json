@@ -84,8 +84,8 @@
     "semantic_hash": ""
   },
   "docs/architecture.md": {
-    "mtime": 1793716067.817893,
-    "seen": 1793716088.5999038,
+    "mtime": 1793716090.7778945,
+    "seen": 1793716103.3439481,
     "ast_hash": "4b70c5b3bab095d083f6e90561a0fc37",
     "semantic_hash": ""
   },
@@ -228,8 +228,8 @@
     "semantic_hash": ""
   },
   "src/app/page.tsx": {
-    "mtime": 1793716067.829893,
-    "seen": 1793716088.5982616,
+    "mtime": 1793716090.7778945,
+    "seen": 1793716103.342389,
     "ast_hash": "a0be4d648f98bb2826b032aeb01b7293",
     "semantic_hash": ""
   },
@@ -552,8 +552,8 @@
     "semantic_hash": ""
   },
   "scripts/check-startseite.ts": {
-    "mtime": 1793716067.829893,
-    "seen": 1793716088.598092,
+    "mtime": 1793716090.7778945,
+    "seen": 1793716103.3421996,
     "ast_hash": "c2ea370a4d3b871f001b522a9b60e974",
     "semantic_hash": ""
   },
@@ -654,20 +654,20 @@
     "semantic_hash": ""
   },
   "src/app/shell/Explorer.tsx": {
-    "mtime": 1793716067.8351705,
-    "seen": 1793716088.5982637,
+    "mtime": 1793716090.7846947,
+    "seen": 1793716103.342391,
     "ast_hash": "0091eb6dce9f7456dcbc3842d9099617",
     "semantic_hash": ""
   },
   "src/app/shell/Shell.tsx": {
-    "mtime": 1793716067.8351705,
-    "seen": 1793716088.598266,
+    "mtime": 1793716090.7846947,
+    "seen": 1793716103.3423932,
     "ast_hash": "b7fdcdd9fc2097964486a7998118066e",
     "semantic_hash": ""
   },
   "src/app/shell/TopBar.tsx": {
-    "mtime": 1793716067.8351705,
-    "seen": 1793716088.5982673,
+    "mtime": 1793716090.7846947,
+    "seen": 1793716103.3423948,
     "ast_hash": "24de9362a0f00791387c868c8fda91e0",
     "semantic_hash": ""
   }
