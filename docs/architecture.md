@@ -67,3 +67,7 @@ Nur im Privat-Workspace. Verschlüsselt, nie im Graphen, nie in Job oder Selbsts
 ## Gedächtnis (#28)
 
 Strukturierte Einträge je Workspace, sichtbar und editierbar, plus Vektorsuche über Dokumente und Mails. Getrennt davon: der Graphify-Graph beschreibt nur das Repo, nie Nutzerdaten.
+
+## Zeiterfassung (#22)
+
+Zeiten kommen aus Commits. `src/domain/timesheet.ts` gruppiert Commit-Zeitstempel je Tag (Europe/Berlin) und Workspace zu Zeitblöcken: Eine Lücke von mehr als 60 Minuten startet einen neuen Block, jeder Block zählt mindestens 15 Minuten. Die Funktionen sind rein und lesen nichts von GitHub. Der Kalender (#6) hängt später über `CalendarBlock` und `merge` an, beides noch ungenutzt. Übergreifend sind nur diese Zeitblöcke erlaubt, nie Inhalte (AGENTS.md).
