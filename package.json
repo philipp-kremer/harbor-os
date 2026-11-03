@@ -1,0 +1,29 @@
+{
+  "name": "stellwerk",
+  "version": "1.0.0",
+  "description": "Persönlicher Assistent Stellwerk",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "next": "16.4.2",
+    "react": "19.1.10",
+    "react-dom": "19.1.10"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.1",
+    "@types/react": "19.1.10",
+    "@types/react-dom": "19.1.10",
+    "sass": "1.105.2",
+    "typescript": "5.9.3"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.18"
+  }
+}

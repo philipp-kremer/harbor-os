@@ -8,3 +8,9 @@ graphify-out/.graphify_root
 graphify-out/.graphify_uncached.txt
 graphify-out/memory/
 graphify-out/[0-9][0-9][0-9][0-9]-*/
+
+# Next.js und Node
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo

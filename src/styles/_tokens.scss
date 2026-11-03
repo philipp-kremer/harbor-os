@@ -1,5 +1,5 @@
 // Tokens des Stils Studio (docs/design/studio-sheet.md).
-// Wandert mit #1 nach src/styles/_tokens.scss. Ausgabe als CSS-Variablen,
+// Liegt in src/styles/_tokens.scss (#1). Ausgabe als CSS-Variablen,
 // damit Theme-Wechsel zur Laufzeit geht und three.js dieselben Werte liest.
 
 $light: (
@@ -17,8 +17,8 @@ $dark: (
 );
 
 $squad: (
-  gold: #c9a227, blue: #3b6fd8, amber: #e08a1e, coral: #e5735c,
-  slate: #64748b, violet: #7c5cc4, ivory: #e9e4d4,
+  "gold": #c9a227, "blue": #3b6fd8, "amber": #e08a1e, "coral": #e5735c,
+  "slate": #64748b, "violet": #7c5cc4, "ivory": #e9e4d4,
 );
 
 $radius: (panel: 16px, card: 12px, tag: 6px);
