@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "docs/architecture.md": {
-    "mtime": 1793716090.7778945,
-    "seen": 1793716103.3439481,
-    "ast_hash": "4b70c5b3bab095d083f6e90561a0fc37",
+    "mtime": 1793716152.0156398,
+    "seen": 1793716171.2002342,
+    "ast_hash": "5030fe821a406444daf9282a66eaa214",
     "semantic_hash": ""
   },
   "docs/backlog.md": {
@@ -669,6 +669,30 @@
     "mtime": 1793716090.7846947,
     "seen": 1793716103.3423948,
     "ast_hash": "24de9362a0f00791387c868c8fda91e0",
+    "semantic_hash": ""
+  },
+  "src/domain/github-sync.test.ts": {
+    "mtime": 1793716151.965898,
+    "seen": 1793716171.1991513,
+    "ast_hash": "884573aabd061980213dc2f2839e3ffc",
+    "semantic_hash": ""
+  },
+  "src/domain/github-sync.ts": {
+    "mtime": 1793716151.965898,
+    "seen": 1793716171.1991532,
+    "ast_hash": "3a130fcfd324ea1c67c86e420f1bffee",
+    "semantic_hash": ""
+  },
+  "src/github/client.test.ts": {
+    "mtime": 1793716151.965898,
+    "seen": 1793716171.1995077,
+    "ast_hash": "b52e7ca44558ece4f8b4448ae38c9d53",
+    "semantic_hash": ""
+  },
+  "src/github/client.ts": {
+    "mtime": 1793716151.9724734,
+    "seen": 1793716171.1995091,
+    "ast_hash": "9960a3c5cc7bc977041d2c3ad8ffe3ff",
     "semantic_hash": ""
   }
 }
