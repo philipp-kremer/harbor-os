@@ -7,6 +7,9 @@ $light: (
   text: #121726, muted: #687089, faint: #9aa1b5, accent: #2f62f0, accent-soft: #e8eeff,
   ok: #1f9d55, warn: #c27a00, bad: #d23c3c, tag-bg: rgba(14, 18, 30, .62),
   floor: #f6f7fa, wall: #fbfcfe, wall-edge: #e9ecf3,
+  on-accent: #ffffff,
+  shadow: (0 1px 2px rgba(20, 30, 60, .05), 0 8px 24px rgba(20, 30, 60, .06)),
+  ws-job: #dbe6ff, ws-job-ink: #2c4a9a, ws-self: #f8e1e4, ws-self-ink: #93364a, ws-priv: #dcf1e2, ws-priv-ink: #23663b,
 );
 
 $dark: (
@@ -14,6 +17,9 @@ $dark: (
   text: #e9edf7, muted: #9aa3bb, faint: #6a7390, accent: #6d93ff, accent-soft: #1c2950,
   ok: #3fc27a, warn: #e6a43a, bad: #ef6b6b, tag-bg: rgba(5, 8, 15, .72),
   floor: #1d2333, wall: #222a3d, wall-edge: #2c354b,
+  on-accent: #0d111b,
+  shadow: (0 1px 2px rgba(0, 0, 0, .3)),
+  ws-job: #1d2b52, ws-job-ink: #a9c0ff, ws-self: #44222b, ws-self-ink: #f3b3c0, ws-priv: #1b3a27, ws-priv-ink: #a6e3b9,
 );
 
 $squad: (
@@ -32,6 +38,8 @@ $font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
 :root {
   @include vars($light);
   @each $name, $value in $squad { --squad-#{$name}: #{$value}; }
+  @each $name, $value in $radius { --radius-#{$name}: #{$value}; }
+  --font-mono: #{$font-mono};
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { @include vars($dark); color-scheme: dark; }
