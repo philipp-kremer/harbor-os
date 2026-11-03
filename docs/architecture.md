@@ -28,6 +28,8 @@ Jede Aktion landet im Aktionslog: Zeit, Workspace, Agent (Squad-Name), Modell, K
 
 Umsetzung (#3): `decide(actionKind, context)` in `src/domain/freigabe.ts` liefert `frei`, `bestaetigen` oder `gesperrt`. Senden und Löschen sind gesperrt, egal welche Einstellung. Tabelle `action_log` (Migration 0003) mit den Feldern `occurred_at`, `workspace_id`, `agent`, `model`, `task_type`, `action_kind`, `level`, `outcome`, `cost_units` (Nutzungseinheiten, nicht Euro). Sie ist append-only: Trigger lehnen UPDATE, DELETE und TRUNCATE ab.
 
+Verdrahtung (#3): `planAction(task, usage, limit)` in `src/domain/plan.ts` ruft `route`, `budgetStatus` und `downgrade` auf und gibt `{ model, reason, budget, action }` zurück. Bei `grenze` wird eine Stufe herabgestuft, die Begründung nennt es, kein Abbruch. `recordAction(db, entry)` in `src/db/action-log.ts` ruft vorher `decide` auf. Ist die Aktion `gesperrt`, wird nichts ausgeführt und der Eintrag bekommt `outcome` `gesperrt`. Ohne `workspace_id` wird abgelehnt. Die Funktion nimmt nur die Tabellenfelder, keine Texte.
+
 **Keine Journal-Inhalte im Log.** Das Log hält nur Metadaten. Es gibt bewusst kein Feld für Text, Inhalt oder Beschreibung, und neue Felder dürfen keine Journal-, Mail- oder Notizinhalte aufnehmen (Regel aus `AGENTS.md`, Abschnitt Journal).
 
 ## Agenten-Ausführung
