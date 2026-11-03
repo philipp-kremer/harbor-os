@@ -7,5 +7,5 @@
 .nav button { min-height: 44px; min-width: 44px; padding: 0 14px; border: 1px solid transparent; border-radius: 10px; background: transparent; cursor: pointer; font-weight: 500; }
 .nav button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
 @media (max-width: 599px) {
-  .name small { display: none; }
+  .name { display: none; }
 }
