@@ -41,7 +41,7 @@ button, input { font: inherit; color: inherit; }
 
 header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
 .brand { display: flex; align-items: center; gap: 10px; }
-.mark { width: 34px; height: 34px; border-radius: 10px; background: var(--text); display: grid; place-content: center; grid-template-columns: repeat(3, 6px); gap: 3px; }
+.mark { width: 34px; height: 34px; border-radius: 10px; overflow: hidden; display: block; padding: 0; background: var(--text); display: grid; place-content: center; grid-template-columns: repeat(3, 6px); gap: 3px; }
 .mark i { width: 6px; height: 6px; border-radius: 50%; display: block; }
 .brand b { font-size: 16px; font-weight: 600; display: block; }
 .brand small { color: var(--muted); font-size: 12px; }
@@ -101,7 +101,7 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
 <div class="wrap">
   <header>
     <div class="brand">
-      <div class="mark" aria-hidden="true"><i style="background:#8fb0ff"></i><i style="background:#f2a9b7"></i><i style="background:#8fd6a6"></i></div>
+      <div class="mark" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#121726"/><path d="M32 40 L14 18" stroke="#8fb0ff" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".55"/><path d="M32 40 L50 18" stroke="#8fb0ff" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".55"/><path d="M12 46 H52" stroke="#f3f5fa" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="32" cy="40" r="6" fill="#2f62f0"/><circle cx="32" cy="40" r="2.2" fill="#f3f5fa"/></svg></div>
       <div><b>Harbor OS</b><small>Noch ohne Daten</small></div>
     </div>
     <nav class="ws" role="group" aria-label="Workspace">
