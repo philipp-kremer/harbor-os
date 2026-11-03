@@ -15,6 +15,8 @@ import { TopBar, type Ansicht } from "./shell/TopBar.tsx";
 import { Explorer } from "./shell/Explorer.tsx";
 import { GitHubSeite } from "./github/GitHubSeite.tsx";
 import { AnbindungenSeite } from "./anbindungen/AnbindungenSeite.tsx";
+import { journalSichtbar } from "../domain/journal.ts";
+import { JournalPanel, WochenreflexionPanel } from "./journal/Journal.tsx";
 import s from "./page.module.scss";
 
 const SQUAD = ["Gold", "Blue", "Amber", "Coral", "Slate", "Violet", "Ivory"];
@@ -137,6 +139,7 @@ export function Startseite({ ereignisse: EREIGNISSE, handzeichen: HANDZEICHEN, t
               </>
             )}
           </section>
+          {journalSichtbar(workspace) && <JournalPanel />}
         </>
       }
       dock={
@@ -233,6 +236,8 @@ export function Startseite({ ereignisse: EREIGNISSE, handzeichen: HANDZEICHEN, t
               {chatHinweis && <p role="status">{chatHinweis}</p>}
             </section>
 
+            {/* shortcut: Die Stimmungswerte kommen mit der Journal-Anbindung, bis dahin leer. */}
+            {journalSichtbar(workspace) && <WochenreflexionPanel stimmungen={[]} />}
             <section className={`${s.panel} ${s.minor}`} aria-labelledby="weather-h">
               <h2 id="weather-h">Wetter</h2>
               <div className={s.empty}>
