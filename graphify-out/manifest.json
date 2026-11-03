@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "docs/architecture.md": {
-    "mtime": 1793718234.0900218,
-    "seen": 1793718347.5941942,
-    "ast_hash": "784766bdd26d5c4307350f4caeae9846",
+    "mtime": 1793725092.7225463,
+    "seen": 1793725184.5121915,
+    "ast_hash": "4ea25f93208dcdca960abb37e2f3da9e",
     "semantic_hash": ""
   },
   "docs/backlog.md": {
@@ -342,9 +342,9 @@
     "semantic_hash": ""
   },
   "src/db/migrate.test.ts": {
-    "mtime": 1793718228.6111047,
-    "seen": 1793718347.5940988,
-    "ast_hash": "4317d74a172fa6ee03f0d9ea61ff6913",
+    "mtime": 1793725086.6707807,
+    "seen": 1793725184.509897,
+    "ast_hash": "e8d5d21659a96789276c8995c3e34c20",
     "semantic_hash": ""
   },
   "src/db/migrate.ts": {
@@ -813,6 +813,36 @@
     "mtime": 1793718215.5420208,
     "seen": 1793718347.5941336,
     "ast_hash": "0788ff79419c42b60cce59623ae2e116",
+    "semantic_hash": ""
+  },
+  "db/gesundheit.test.ts": {
+    "mtime": 1793725084.7665458,
+    "seen": 1793725184.508712,
+    "ast_hash": "929a9d56e1aba4d3f16e56a88fa02c04",
+    "semantic_hash": ""
+  },
+  "src/app/api/health/empfang.ts": {
+    "mtime": 1793725070.978545,
+    "seen": 1793725184.5091884,
+    "ast_hash": "a3bdfe167024451fa8f4bc4c8742ec29",
+    "semantic_hash": ""
+  },
+  "src/app/api/health/route.test.ts": {
+    "mtime": 1793725080.6585455,
+    "seen": 1793725184.5091898,
+    "ast_hash": "e7f6a6539d9254335d5f6374124df3b7",
+    "semantic_hash": ""
+  },
+  "src/app/api/health/route.ts": {
+    "mtime": 1793725072.9825451,
+    "seen": 1793725184.5091908,
+    "ast_hash": "69896ab420c4b6e76afb8e1b60717e4d",
+    "semantic_hash": ""
+  },
+  "src/db/gesundheit.ts": {
+    "mtime": 1793725064.9265447,
+    "seen": 1793725184.5098386,
+    "ast_hash": "ff46da7cd8c8ab6486734063f497646c",
     "semantic_hash": ""
   }
 }
