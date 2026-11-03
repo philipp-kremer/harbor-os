@@ -79,3 +79,7 @@ Wiederkehrende Fristen sind Regeln (`deadline_rule`: Intervall, Vorlauf, Erinner
 ## Tagesplanung und To-do-Liste (#53)
 
 Die To-do-Logik liegt als reine Funktionen in `src/domain/todo.ts`. Aufgaben tragen ihren Workspace, jede Funktion filtert darauf. `planToday` nimmt höchstens fünf offene Hauptaufgaben, der Rest bleibt darunter sichtbar. Nichts erledigt oder löscht sich von selbst. Die Startseite hält die Liste vorerst nur im Speicher, die Speicherung in der Datenbank folgt in einem eigenen Schritt.
+
+## Ereignisstrom (#31)
+
+Der Ereignisstrom ist eine reine Lesesicht auf `action_log`. `src/db/ereignisse.ts` liest mit einem parametrisierten SELECT die letzten Einträge eines Workspaces (Join auf `workspace.kind`, nie schreibend). `src/domain/ereignisse.ts` filtert hart auf den Workspace, sortiert neueste zuerst, begrenzt auf 50 und formatiert je Zeile Zeit (Europe/Berlin), Workspace, Agent, Schritt (`task_type`), Modell, Kosteneinheiten und Ergebnis. Die Anzeige nutzt nur Tabellenfelder, nie Journal-Inhalte. Die Startseite zeigt die Liste unter den Freigaben, solange keine Datenbankverbindung steht, mit Leerzustand.
