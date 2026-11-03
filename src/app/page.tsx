@@ -23,7 +23,7 @@ async function laden(): Promise<Daten> {
         const ids = new Set(ev.map((e) => e.id));
         d.ereignisse.push(...ev, ...st.filter((e) => !ids.has(e.id)));
         d.handzeichen.push(...hz);
-        d.todos.push(...td.map((t, i): Todo => ({ id: d.todos.length + i, workspace: w, text: t.text, done: t.erledigt })));
+        d.todos.push(...td.map((t): Todo => ({ id: t.id, workspace: w, text: t.text, done: t.erledigt })));
       }
       return d;
     } finally {
