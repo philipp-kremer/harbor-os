@@ -1,0 +1,246 @@
+<title>Stellwerk leer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Prototyp ohne Daten. Jeder Bereich zeigt einen Leerzustand mit dem nächsten Schritt.
+   Tokens wie in docs/design/studio-sheet.md. Ausgabe von SCSS, siehe docs/design/studio-tokens.scss. */
+:root {
+  --bg: #f3f5fa; --panel: #ffffff; --panel-2: #f7f8fc; --line: #e4e8f1;
+  --text: #121726; --muted: #687089; --faint: #9aa1b5; --accent: #2f62f0; --accent-soft: #e8eeff;
+  --ok: #1f9d55; --warn: #c27a00;
+  --ws-job: #dbe6ff; --ws-job-ink: #2c4a9a; --ws-self: #f8e1e4; --ws-self-ink: #93364a; --ws-priv: #dcf1e2; --ws-priv-ink: #23663b;
+  --shadow: 0 1px 2px rgba(20,30,60,.05), 0 8px 24px rgba(20,30,60,.06);
+  --f-ui: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d111b; --panel: #141a28; --panel-2: #192033; --line: #242c40;
+    --text: #e9edf7; --muted: #9aa3bb; --faint: #6a7390; --accent: #6d93ff; --accent-soft: #1c2950;
+    --ok: #3fc27a; --warn: #e6a43a; --shadow: 0 1px 2px rgba(0,0,0,.3);
+    --ws-job: #1d2b52; --ws-job-ink: #a9c0ff; --ws-self: #44222b; --ws-self-ink: #f3b3c0; --ws-priv: #1b3a27; --ws-priv-ink: #a6e3b9;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d111b; --panel: #141a28; --panel-2: #192033; --line: #242c40;
+  --text: #e9edf7; --muted: #9aa3bb; --faint: #6a7390; --accent: #6d93ff; --accent-soft: #1c2950;
+  --ok: #3fc27a; --warn: #e6a43a; --shadow: 0 1px 2px rgba(0,0,0,.3);
+  --ws-job: #1d2b52; --ws-job-ink: #a9c0ff; --ws-self: #44222b; --ws-self-ink: #f3b3c0; --ws-priv: #1b3a27; --ws-priv-ink: #a6e3b9;
+  color-scheme: dark;
+}
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 var(--f-ui);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 16px;
+}
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.wrap { max-width: 1120px; margin-inline: auto; display: flex; flex-direction: column; gap: 16px; }
+
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.mark { width: 34px; height: 34px; border-radius: 10px; background: var(--text); display: grid; place-content: center; grid-template-columns: repeat(3, 6px); gap: 3px; }
+.mark i { width: 6px; height: 6px; border-radius: 50%; display: block; }
+.brand b { font-size: 16px; font-weight: 600; display: block; }
+.brand small { color: var(--muted); font-size: 12px; }
+.ws { margin-left: auto; display: flex; gap: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+.ws button { border: 0; background: transparent; border-radius: 999px; padding: 6px 12px; font-size: 13px; color: var(--muted); cursor: pointer; min-height: 44px; }
+.ws button[aria-pressed="true"] { background: var(--text); color: var(--panel); }
+.ws-job[aria-pressed="false"] { box-shadow: inset 0 0 0 1px var(--ws-job); }
+
+.hello { display: flex; flex-direction: column; gap: 4px; }
+.hello h1 { font-size: 34px; font-weight: 500; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+.hello p { margin: 0; color: var(--muted); }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.grid > * { min-width: 0; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.panel h2 { font-size: 14px; font-weight: 600; margin: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.panel h2 span { color: var(--muted); font-weight: 400; font-size: 12.5px; }
+.empty { border: 1px dashed var(--line); border-radius: 12px; padding: 16px; color: var(--muted); display: flex; flex-direction: column; gap: 8px; }
+.empty b { color: var(--text); font-weight: 500; }
+.empty small { font-size: 12.5px; }
+.empty code { font-family: var(--f-mono); font-size: 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; color: var(--text); width: fit-content; }
+
+.add { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.add input { min-height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); padding: 0 12px; min-width: 0; }
+.add input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+.btn { min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); padding: 0 14px; cursor: pointer; font-weight: 500; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.todos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.todos li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 4px; border-bottom: 1px solid var(--line); }
+.todos li:last-child { border-bottom: 0; }
+.todos input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); margin: 0; }
+.todos .done span { text-decoration: line-through; color: var(--faint); }
+.todos .tag { font-size: 11.5px; color: var(--muted); }
+.todos button { border: 0; background: transparent; color: var(--muted); cursor: pointer; min-height: 44px; min-width: 44px; border-radius: 8px; }
+
+.chip { font-size: 11.5px; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.chip.job { background: var(--ws-job); color: var(--ws-job-ink); }
+.chip.self { background: var(--ws-self); color: var(--ws-self-ink); }
+.chip.priv { background: var(--ws-priv); color: var(--ws-priv-ink); }
+
+.stack { display: flex; flex-direction: column; gap: 16px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.row2 > * { min-width: 0; }
+.note { font-size: 12.5px; color: var(--muted); }
+.mini { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
+
+@media (max-width: 900px) {
+  .grid, .row2 { grid-template-columns: minmax(0, 1fr); }
+  .ws { margin-left: 0; width: 100%; }
+  .ws button { flex: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panel { transition: border-color .2s; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="mark" aria-hidden="true"><i style="background:#8fb0ff"></i><i style="background:#f2a9b7"></i><i style="background:#8fd6a6"></i></div>
+      <div><b>Stellwerk</b><small>Noch ohne Daten</small></div>
+    </div>
+    <nav class="ws" role="group" aria-label="Workspace">
+      <button class="ws-job" aria-pressed="false" data-ws="Job">Job</button>
+      <button aria-pressed="true" data-ws="Selbstständigkeit">Selbstständigkeit</button>
+      <button aria-pressed="false" data-ws="Privat">Privat</button>
+    </nav>
+  </header>
+
+  <section class="hello" aria-live="polite">
+    <p id="date">Heute</p>
+    <h1 id="greet">Guten Morgen.</h1>
+    <p>Noch keine Aufgaben, keine Termine und keine Agenten. Fang mit einer Aufgabe an.</p>
+  </section>
+
+  <div class="grid">
+    <div class="stack">
+      <section class="panel" aria-labelledby="todo-h">
+        <h2 id="todo-h">Heute <span id="todo-count">0 offen</span></h2>
+        <form class="add" id="add-form">
+          <label class="sr-only" for="todo-in" style="position:absolute;left:-9999px">Neue Aufgabe</label>
+          <input id="todo-in" placeholder="Was muss heute passieren?" autocomplete="off">
+          <button class="btn primary" type="submit">Hinzufügen</button>
+        </form>
+        <div class="empty" id="todo-empty">
+          <b>Noch keine Aufgabe für heute.</b>
+          <small>Schreib eine Aufgabe oben rein. Höchstens fünf Hauptaufgaben, der Rest wartet.</small>
+        </div>
+        <ul class="todos" id="todos" hidden></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="appr-h">
+        <h2 id="appr-h">Freigaben <span>0 offen</span></h2>
+        <div class="empty">
+          <b>Nichts wartet auf dich.</b>
+          <small>Schreibaktionen der Agenten erscheinen hier als Karten. Senden und Löschen bleiben immer gesperrt.</small>
+        </div>
+      </section>
+    </div>
+
+    <div class="stack">
+      <section class="panel" aria-labelledby="team-h">
+        <h2 id="team-h">Agententeam <span id="team-ws">Selbstständigkeit</span></h2>
+        <div class="empty">
+          <b>Noch kein Agent aktiv.</b>
+          <small>Der Squad arbeitet, sobald ein Ziel da ist. Gib ein Ziel ein, zum Beispiel:</small>
+          <code>Website-Relaunch für Kunde planen</code>
+        </div>
+      </section>
+
+      <div class="row2">
+        <section class="panel" aria-labelledby="weather-h">
+          <h2 id="weather-h">Wetter</h2>
+          <div class="empty">
+            <b>Kein Ort festgelegt.</b>
+            <small>Standort nur auf Wunsch. Sonst gilt Standardort.</small>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="trip-h">
+          <h2 id="trip-h">Nächste Reise</h2>
+          <div class="empty">
+            <b>Keine Reise geplant.</b>
+            <small>Eine Reise mit Datum zeigt den Countdown.</small>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel" id="journal" aria-labelledby="jour-h">
+        <h2 id="jour-h">Journal <span class="chip priv">nur Privat</span></h2>
+        <div class="empty">
+          <b>Noch kein Eintrag.</b>
+          <small>Verschlüsselt auf diesem Gerät. Nie im Graphen, nie in Job oder Selbstständigkeit.</small>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="spruch-h">
+        <h2 id="spruch-h">Spruch des Tages</h2>
+        <div class="empty">
+          <b>Noch kein eigener Satz.</b>
+          <small>Schreib einen Satz, der dir Mut macht, oder speichere ein Zitat mit Quelle. Abschaltbar.</small>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+const WS = {
+  "Job": { chip: "job", name: "Job" },
+  "Selbstständigkeit": { chip: "self", name: "Selbstständigkeit" },
+  "Privat": { chip: "priv", name: "Privat" },
+};
+const $ = (s) => document.querySelector(s);
+const hour = new Date().getHours();
+$("#greet").textContent = hour < 11 ? "Guten Morgen." : hour < 18 ? "Guten Tag." : "Guten Abend.";
+$("#date").textContent = new Date().toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" });
+
+let ws = "Selbstständigkeit";
+let todos = [];
+function setWs(name) {
+  ws = name;
+  document.querySelectorAll(".ws button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.ws === name));
+  $("#team-ws").textContent = name;
+  $("#journal").hidden = name !== "Privat";
+  renderTodos();
+}
+document.querySelectorAll(".ws button").forEach((b) => b.addEventListener("click", () => setWs(b.dataset.ws)));
+
+function renderTodos() {
+  const list = todos.filter((t) => t.ws === ws);
+  const open = list.filter((t) => !t.done).length;
+  $("#todo-count").textContent = `${open} offen`;
+  $("#todo-empty").hidden = list.length > 0;
+  $("#todos").hidden = list.length === 0;
+  $("#todos").innerHTML = list.map((t) => `
+    <li class="${t.done ? "done" : ""}">
+      <input type="checkbox" aria-label="${escapeHtml(t.text)} erledigt" data-id="${t.id}" ${t.done ? "checked" : ""}>
+      <span>${escapeHtml(t.text)}${ws === "Privat" ? "" : ""}</span>
+      <button type="button" aria-label="Aufgabe streichen" data-del="${t.id}">✕</button>
+    </li>`).join("");
+}
+function escapeHtml(s) { return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+$("#add-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const text = $("#todo-in").value.trim();
+  if (!text) return;
+  todos.push({ id: Date.now() + Math.random(), ws, text, done: false });
+  $("#todo-in").value = "";
+  renderTodos();
+});
+$("#todos").addEventListener("change", (e) => {
+  const t = todos.find((x) => String(x.id) === e.target.dataset.id);
+  if (t) { t.done = e.target.checked; renderTodos(); }
+});
+$("#todos").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-del]"); if (!b) return;
+  todos = todos.filter((x) => String(x.id) !== b.dataset.del); renderTodos();
+});
+
+setWs(ws);
+</script>
