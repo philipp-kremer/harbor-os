@@ -58,7 +58,7 @@ Der Runner (`src/db/migrate.ts`) führt die nummerierten `.sql`-Dateien aus `db/
 
 ## Styles
 
-SCSS (Sass) statt reinem CSS. Next.js bringt Sass mit (`sass` als Dev-Abhängigkeit), Komponenten-Styles als `*.module.scss`. Tokens liegen in `_tokens.scss` und werden als CSS-Variablen ausgegeben, Vorlage: `docs/design/studio-tokens.scss`. Ausnahme: Artifact-Prototypen in `docs/design/` sind eine einzelne HTML-Datei und enthalten kompiliertes CSS.
+SCSS (Sass) statt reinem CSS. Next.js bringt Sass mit (`sass` als Dev-Abhängigkeit), Komponenten-Styles als `*.module.scss`. Tokens liegen in `src/styles/_tokens.scss` und werden als CSS-Variablen ausgegeben. Ausnahme: Artifact-Prototypen in `docs/design/` sind eine einzelne HTML-Datei und enthalten kompiliertes CSS.
 
 ## Skills
 
