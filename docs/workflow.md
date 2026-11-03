@@ -44,7 +44,7 @@ npm run typecheck  # TypeScript prüfen
 npm test           # Tests mit dem Node-Test-Runner
 ```
 
-Schema: `db/migrations/`. Noch nicht gegen eine echte Postgres-Instanz geprüft (#1).
+Schema: `db/migrations/`. Test gegen echten Postgres: `TEST_DATABASE_URL=postgres://user:pass@host:5432/dbname npm test` (eigenes Schema `test_<zufall>`, ohne Variable übersprungen).
 
 ## Datenbank-Migration
 
