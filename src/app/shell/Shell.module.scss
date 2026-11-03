@@ -3,6 +3,8 @@
 .body { flex: 1; min-height: 0; display: grid; grid-template-columns: 236px minmax(0, 1fr) 296px; gap: 12px; }
 .body > * { min-width: 0; }
 .center { display: grid; grid-template-rows: minmax(0, 1fr) 236px; gap: 12px; min-height: 0; }
+.solo { grid-template-rows: minmax(0, 1fr); }
+.center > * { min-width: 0; }
 .main > * { flex: none; }
 .main { display: flex; flex-direction: column; gap: 16px; overflow: auto; min-height: 0; padding: 4px; margin: -4px; }
 .dock { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; min-height: 0; }

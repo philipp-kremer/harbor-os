@@ -9,7 +9,8 @@ import { schrittLinie } from "../domain/schritte.ts";
 import { freigabeKarten, type Handzeichen } from "../domain/freigabe-karte.ts";
 import { WORKSPACE_LABELS, formatDate, greeting } from "./heute.ts";
 import { Shell } from "./shell/Shell.tsx";
-import { TopBar } from "./shell/TopBar.tsx";
+import { TopBar, type Ansicht } from "./shell/TopBar.tsx";
+import { GitHubSeite } from "./github/GitHubSeite.tsx";
 import { Explorer } from "./shell/Explorer.tsx";
 import s from "./page.module.scss";
 
@@ -21,6 +22,7 @@ const HANDZEICHEN: readonly Handzeichen[] = [];
 
 export default function Home() {
   const [workspace, setWorkspace] = useState<WorkspaceKind>("selbststaendig");
+  const [ansicht, setAnsicht] = useState<Ansicht>("heute");
   // shortcut: Aufgaben liegen nur im Speicher der Seite und sind beim Neuladen weg. Speicherung folgt in einem eigenen Schritt von #53.
   const [todos, setTodos] = useState<Todo[]>([]);
   const [text, setText] = useState("");
@@ -63,10 +65,14 @@ export default function Home() {
     </li>
   );
 
+  const topbar = <TopBar ansicht={ansicht} onAnsicht={setAnsicht} />;
+  const explorer = <Explorer workspace={workspace} onWorkspace={setWorkspace} />;
+  if (ansicht === "github") return <GitHubSeite workspace={workspace} onWorkspace={setWorkspace} topbar={topbar} explorer={explorer} />;
+
   return (
     <Shell
-      topbar={<TopBar />}
-      explorer={<Explorer workspace={workspace} onWorkspace={setWorkspace} />}
+      topbar={topbar}
+      explorer={explorer}
       main={
         <>
         <section className={s.hello} aria-live="polite">
