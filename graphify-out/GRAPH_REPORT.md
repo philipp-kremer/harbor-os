@@ -1,17 +1,17 @@
 # Graph Report - personal-dashboard  (2026-11-03)
 
 ## Corpus Check
-- 61 files · ~41,719 words
+- 65 files · ~42,420 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 12 file(s) not represented in the graph (top: .woff2 9, .scss 2, (none) 1)
 
 ## Summary
-- 398 nodes · 502 edges · 26 communities (19 shown, 7 thin omitted)
+- 407 nodes · 518 edges · 26 communities (19 shown, 7 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 19 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f403501c`
+- Built from commit: `e1745b71`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -35,7 +35,7 @@
 - .claude/skills/ponytail-review/SKILL.md
 - Ponytail
 - router.ts
-- workspace-run.test.ts
+- ref_node_assert
 - page.tsx
 - workspace-run.sh
 
@@ -85,8 +85,8 @@ Cohesion: 0.12
 Nodes (17): 1. The style, 2. Tokens, 3. Type — Instrument Sans, 4. Shell — Open plane, 5. Screens, 6. Always, APP SHEET — Editorial greeting, home — Workspace home with a greeting (+9 more)
 
 ### Community 3 - "Squad"
-Cohesion: 0.06
-Nodes (35): Arbeitsweise, Graphify, Journal, Modellwahl, Offene Fragen klären, Sicherheit, Sparsam arbeiten: Ponytail und Caveman, Squad (+27 more)
+Cohesion: 0.07
+Nodes (30): Arbeitsweise, Graphify, Journal, Modellwahl, Offene Fragen klären, Sicherheit, Sparsam arbeiten: Ponytail und Caveman, Squad (+22 more)
 
 ### Community 4 - "compilerOptions"
 Cohesion: 0.10
@@ -101,8 +101,8 @@ Cohesion: 0.09
 Nodes (16): graphify, Offene Fragen klären, Aufbau, Der Raum, Farbe, Stilblatt „Studio“, Tokens, Verboten (+8 more)
 
 ### Community 7 - "Backlog: Persönlicher Assistent"
-Cohesion: 0.09
-Nodes (35): Agenten-Ausführung, Architektur, Datenfluss, Freigaben (#3, #33), Gedächtnis (#28), Journal und Reflexion (#45–#49), Modell-Router (#4, #5), Räume (#43) (+27 more)
+Cohesion: 0.08
+Nodes (40): Agenten-Ausführung, Architektur, Datenfluss, Freigaben (#3, #33), Gedächtnis (#28), Journal und Reflexion (#45–#49), Modell-Router (#4, #5), Räume (#43) (+32 more)
 
 ### Community 11 - "Mittel"
 Cohesion: 0.06
@@ -136,9 +136,9 @@ Nodes (4): Before you write, Levels, Ponytail, The smallest complete change
 Cohesion: 0.23
 Nodes (10): Decision, isTaskType(), Model, MODELS, route(), RULES, Task, TASK_TYPES (+2 more)
 
-### Community 19 - "workspace-run.test.ts"
-Cohesion: 0.08
-Nodes (15): migrations, migrations, @electric-sql/pglite, pg, script, vars, Db, DIR (+7 more)
+### Community 19 - "ref_node_assert"
+Cohesion: 0.07
+Nodes (21): migrations, migrations, migrations, @electric-sql/pglite, pg, script, vars, Db (+13 more)
 
 ### Community 20 - "page.tsx"
 Cohesion: 0.21
@@ -150,23 +150,23 @@ Nodes (6): CLAUDE_CONFIG_DIR, GH_CONFIG_DIR, GIT_CONFIG_GLOBAL, GIT_SSH_COMMAND,
 
 ## Knowledge Gaps
 - **13 isolated node(s):** `react-dom`, `@types/node`, `@types/pg`, `@types/react`, `@types/react-dom` (+8 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 238 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 241 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Squad` connect `Squad` to `Workflow`, `docs/README.md`, `Backlog: Persönlicher Assistent`?**
-  _High betweenness centrality (0.026) - this node is a cross-community bridge._
+  _High betweenness centrality (0.025) - this node is a cross-community bridge._
 - **What connects `react-dom`, `@types/node`, `@types/pg` to the rest of the system?**
   _13 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `package.json` be split into smaller, more focused modules?**
   _Cohesion score 0.046511627906976744 - nodes in this community are weakly interconnected._
-- **Why does `Backlog: Persönlicher Assistent` connect `Backlog: Persönlicher Assistent` to `Squad`, `docs/README.md`?**
+- **Why does `@electric-sql/pglite` connect `ref_node_assert` to `package.json`?**
   _High betweenness centrality (0.021) - this node is a cross-community bridge._
 - **Should `PRODUCT: Harbor OS` be split into smaller, more focused modules?**
   _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
 - **Should `APP SHEET — Editorial greeting` be split into smaller, more focused modules?**
   _Cohesion score 0.11764705882352941 - nodes in this community are weakly interconnected._
 - **Should `Squad` be split into smaller, more focused modules?**
-  _Cohesion score 0.06387921022067364 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07057057057057058 - nodes in this community are weakly interconnected._
