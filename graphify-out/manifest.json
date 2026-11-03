@@ -60,9 +60,9 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1793710074.884869,
-    "seen": 1793710197.1173167,
-    "ast_hash": "89e1151b16fb532f49aa47dd450c63bd",
+    "mtime": 1793710289.9229789,
+    "seen": 1793710295.6747944,
+    "ast_hash": "0b2b5f1b02eb817c8c3206b603e57156",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -126,9 +126,9 @@
     "semantic_hash": ""
   },
   "docs/workflow.md": {
-    "mtime": 1793710186.9267948,
-    "seen": 1793710197.1173768,
-    "ast_hash": "7002c469adfe930082df77e66df2ba94",
+    "mtime": 1793710289.9229789,
+    "seen": 1793710295.675077,
+    "ast_hash": "d7bff247d4e309c5547f190a83117cb1",
     "semantic_hash": ""
   },
   "docs/design/studio-prototype.html": {
@@ -228,9 +228,9 @@
     "semantic_hash": ""
   },
   "src/app/page.tsx": {
-    "mtime": 1793710074.8981059,
-    "seen": 1793710197.1172845,
-    "ast_hash": "cbfee07b8d9737d26e17af6c41855ada",
+    "mtime": 1793710272.1660376,
+    "seen": 1793710295.6741757,
+    "ast_hash": "35d0a3933b6d1b03e6dd607868416676",
     "semantic_hash": ""
   },
   "src/domain/workspace.test.ts": {
@@ -363,6 +363,24 @@
     "mtime": 1793710074.8981059,
     "seen": 1793710197.117382,
     "ast_hash": "537c3b22d72a18d98bdaddeee1cdc1ae",
+    "semantic_hash": ""
+  },
+  "src/app/heute.test.ts": {
+    "mtime": 1793710272.1660376,
+    "seen": 1793710295.67415,
+    "ast_hash": "fc5d25e8a428f9f19f7670abe59b4ca5",
+    "semantic_hash": ""
+  },
+  "src/app/heute.ts": {
+    "mtime": 1793710272.1660376,
+    "seen": 1793710295.6741514,
+    "ast_hash": "d50329fbd60408ed5a644c4e8315ed5f",
+    "semantic_hash": ""
+  },
+  "docs/security/review-2026-11.md": {
+    "mtime": 1793710250.9267986,
+    "seen": 1793710295.6750398,
+    "ast_hash": "7918585b82ff8c6218d1b8e342a8b22d",
     "semantic_hash": ""
   }
 }
