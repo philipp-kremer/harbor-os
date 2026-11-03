@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 
-const migrations = ["0001_init.sql", "0002_workspace_guard.sql", "0003_action_log.sql", "0004_deadline_rules.sql"];
+const migrations = ["0001_init.sql", "0002_workspace_guard.sql", "0003_action_log.sql", "0004_deadline_rules.sql", "0005_encrypted_rules.sql"];
 let db: PGlite;
 let job: string, privat: string, rule: string;
 
@@ -38,7 +38,7 @@ test("Workspace-Wechsel wird abgelehnt", async () => {
 });
 
 test("Andere Spalten bleiben änderbar", async () => {
-  await db.query("UPDATE deadline_rule SET vorlauf_tage = 14, sensibel = true WHERE id = $1", [rule]);
+  await db.query("UPDATE deadline_rule SET vorlauf_tage = 14, sensibel = true, name = '[verschlüsselt]', name_verschluesselt = '\\x00' WHERE id = $1", [rule]);
 });
 
 test("Intervall muss positiv sein", async () => {
