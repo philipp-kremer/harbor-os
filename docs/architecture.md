@@ -26,6 +26,10 @@ Innerhalb eines Workspaces gibt es frei benannte Räume (Projekte) mit Quellen: 
 
 Jede Aktion landet im Aktionslog: Zeit, Workspace, Agent (Squad-Name), Modell, Kosten.
 
+Umsetzung (#3): `decide(actionKind, context)` in `src/domain/freigabe.ts` liefert `frei`, `bestaetigen` oder `gesperrt`. Senden und Löschen sind gesperrt, egal welche Einstellung. Tabelle `action_log` (Migration 0003) mit den Feldern `occurred_at`, `workspace_id`, `agent`, `model`, `task_type`, `action_kind`, `level`, `outcome`, `cost_units` (Nutzungseinheiten, nicht Euro). Sie ist append-only: Trigger lehnen UPDATE, DELETE und TRUNCATE ab.
+
+**Keine Journal-Inhalte im Log.** Das Log hält nur Metadaten. Es gibt bewusst kein Feld für Text, Inhalt oder Beschreibung, und neue Felder dürfen keine Journal-, Mail- oder Notizinhalte aufnehmen (Regel aus `AGENTS.md`, Abschnitt Journal).
+
 ## Agenten-Ausführung
 
 Harbor OS startet und beobachtet Claude-Code-Sitzungen je Workspace, statt die API mit Schlüsseln aufzurufen. Jeder Workspace hat eigenen Ordner, eigene CLAUDE.md und eigenes Konfigurationsverzeichnis. Hooks melden Ereignisse an den Ereignisstrom (#31) und lösen Freigaben aus (#33). Details und offene Punkte: `PRODUCT.md`.
