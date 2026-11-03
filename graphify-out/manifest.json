@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "docs/architecture.md": {
-    "mtime": 1793715576.869864,
-    "seen": 1793715614.2851675,
-    "ast_hash": "2784b065e598d22e103ddd3633016ede",
+    "mtime": 1793716067.817893,
+    "seen": 1793716088.5999038,
+    "ast_hash": "4b70c5b3bab095d083f6e90561a0fc37",
     "semantic_hash": ""
   },
   "docs/backlog.md": {
@@ -228,9 +228,9 @@
     "semantic_hash": ""
   },
   "src/app/page.tsx": {
-    "mtime": 1793715374.0018518,
-    "seen": 1793715574.8828247,
-    "ast_hash": "d566aad3a713978a80fdcb98c3924152",
+    "mtime": 1793716067.829893,
+    "seen": 1793716088.5982616,
+    "ast_hash": "a0be4d648f98bb2826b032aeb01b7293",
     "semantic_hash": ""
   },
   "src/domain/workspace.test.ts": {
@@ -396,14 +396,14 @@
     "semantic_hash": ""
   },
   "scripts/workspace-run.sh": {
-    "mtime": 1793715866.1587207,
-    "seen": 1793715886.5713255,
+    "mtime": 1793715888.792003,
+    "seen": 1793716088.5981424,
     "ast_hash": "da3bf39e056aff5799ea661c2e2d271c",
     "semantic_hash": ""
   },
   "scripts/workspace-run.test.ts": {
-    "mtime": 1793715866.1587207,
-    "seen": 1793715886.571327,
+    "mtime": 1793715888.792003,
+    "seen": 1793716088.5981443,
     "ast_hash": "71ba2026edeabd750a5bc784336709c8",
     "semantic_hash": ""
   },
@@ -552,9 +552,9 @@
     "semantic_hash": ""
   },
   "scripts/check-startseite.ts": {
-    "mtime": 1793714899.5098238,
-    "seen": 1793715574.8827813,
-    "ast_hash": "fa445c539f55ef407d323f2324859e7c",
+    "mtime": 1793716067.829893,
+    "seen": 1793716088.598092,
+    "ast_hash": "c2ea370a4d3b871f001b522a9b60e974",
     "semantic_hash": ""
   },
   "docs/design/startseite-pruefung.md": {
@@ -624,8 +624,8 @@
     "semantic_hash": ""
   },
   "db/encrypted_rules.test.ts": {
-    "mtime": 1793715866.1587207,
-    "seen": 1793715886.5711415,
+    "mtime": 1793715888.792003,
+    "seen": 1793716088.59797,
     "ast_hash": "c030ea4bad270e061ccdf03ea78bdef8",
     "semantic_hash": ""
   },
@@ -636,21 +636,39 @@
     "semantic_hash": ""
   },
   "src/domain/crypto.test.ts": {
-    "mtime": 1793715866.1587207,
-    "seen": 1793715886.5716565,
+    "mtime": 1793715888.792003,
+    "seen": 1793716088.598547,
     "ast_hash": "0300d2a8a231daff96afa4f114d8ea7f",
     "semantic_hash": ""
   },
   "src/domain/crypto.ts": {
-    "mtime": 1793715866.1587207,
-    "seen": 1793715886.5716588,
+    "mtime": 1793715888.792003,
+    "seen": 1793716088.5985487,
     "ast_hash": "8d491048d3fb474e0a08bd820319ce64",
     "semantic_hash": ""
   },
   "docs/hosting.md": {
-    "mtime": 1793715866.1587207,
-    "seen": 1793715886.5730705,
+    "mtime": 1793715888.792003,
+    "seen": 1793716088.6001606,
     "ast_hash": "c5dbd0d6616e22379c1509d08d02a509",
+    "semantic_hash": ""
+  },
+  "src/app/shell/Explorer.tsx": {
+    "mtime": 1793716067.8351705,
+    "seen": 1793716088.5982637,
+    "ast_hash": "0091eb6dce9f7456dcbc3842d9099617",
+    "semantic_hash": ""
+  },
+  "src/app/shell/Shell.tsx": {
+    "mtime": 1793716067.8351705,
+    "seen": 1793716088.598266,
+    "ast_hash": "b7fdcdd9fc2097964486a7998118066e",
+    "semantic_hash": ""
+  },
+  "src/app/shell/TopBar.tsx": {
+    "mtime": 1793716067.8351705,
+    "seen": 1793716088.5982673,
+    "ast_hash": "24de9362a0f00791387c868c8fda91e0",
     "semantic_hash": ""
   }
 }

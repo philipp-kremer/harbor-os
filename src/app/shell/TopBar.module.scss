@@ -1,0 +1,4 @@
+.top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.top svg { width: 34px; height: 34px; display: block; flex: none; }
+.top b { font-size: 15px; font-weight: 600; letter-spacing: .02em; display: block; }
+.top small { color: var(--muted); font-size: 12px; display: block; }

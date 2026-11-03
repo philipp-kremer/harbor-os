@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "playwright";
 
-const PORT = 3123;
+const PORT = Number(process.env.PORT ?? 3123);
 const URL = `http://localhost:${PORT}/`;
 const OUT = process.env.OUT_DIR ?? join(tmpdir(), "harbor-startseite");
 const WIDTHS = [1440, 768, 390];
