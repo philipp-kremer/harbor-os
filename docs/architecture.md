@@ -54,7 +54,7 @@ Gesundheit, Fristen, Nachweise: verschlüsselt speichern, nie an Dritttools, nie
 
 ## Journal und Reflexion (#45–#49)
 
-Nur im Privat-Workspace. Verschlüsselt, nie im Graphen, nie in Job oder Selbstständigkeit. Die Verarbeitung durch den Assistenten braucht eine Freigabe je Vorgang. Ob Inhalte über die Claude API gehen, ist offen (PRODUCT.md).
+Nur im Privat-Workspace. Verschlüsselt, nie im Graphen, nie in Job oder Selbstständigkeit. Die Verarbeitung durch den Assistenten braucht eine Freigabe je Vorgang. Standard: lokale Verarbeitung. Eine Auswertung über die Claude API nur nach Freigabe je Eintrag (PRODUCT.md, entschieden).
 
 ## Gedächtnis (#28)
 
