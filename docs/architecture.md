@@ -103,3 +103,6 @@ Der Chat läuft später über eine Claude-Code-Sitzung je Workspace, ohne API-Ke
 ## Schrittleiste (#32)
 
 `src/domain/schritte.ts` (`schrittLinie`) ordnet die Schritte eines Agenten als Linie: Issue, Branch, Commit, Push, Review. Die Eingabe sind Zeilen des Ereignisstroms, der Schritt ist der `task_type`. Die Funktion filtert hart auf Workspace und Agent, liefert immer fünf Punkte in fester Reihenfolge und nimmt je Schritt das jüngste Ergebnis, `null` heißt noch nicht geschehen. Die Startseite zeigt eine flache Liste unter dem Ereignisstrom, je Agent ein Punkt in der Kennfarbe. Ohne Datenbankverbindung steht dort der Leerzustand.
+## Freigabe-Karten (#33)
+
+`src/domain/freigabe-karte.ts` (`freigabeKarten`) macht aus Handzeichen der Agenten Karten für die Startseite. Die Stufe kommt allein aus `decide` (#3): Schreiben ergibt eine wartende Karte mit den Knöpfen Freigeben und Ablehnen (mindestens 44 px hoch), Senden und Löschen ergeben eine gesperrte Karte ohne Knopf, Lesen ist frei und bekommt keine Karte. Die Funktion filtert hart auf den Workspace. Die Startseite hat noch keine Datenbankverbindung und zeigt den Leerzustand „Nichts wartet auf dich.“, die Knöpfe lösen noch nichts aus. Die Anbindung folgt in einem eigenen Schritt.
