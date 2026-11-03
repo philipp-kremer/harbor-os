@@ -1,17 +1,17 @@
 # Graph Report - personal-dashboard  (2026-11-03)
 
 ## Corpus Check
-- 71 files · ~43,897 words
+- 75 files · ~44,779 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 12 file(s) not represented in the graph (top: .woff2 9, .scss 2, (none) 1)
 
 ## Summary
-- 433 nodes · 584 edges · 26 communities (19 shown, 7 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 24 edges (avg confidence: 0.94)
+- 448 nodes · 614 edges · 25 communities (18 shown, 7 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 25 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1349bdca`
+- Built from commit: `51c7544c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -34,7 +34,6 @@
 - Ponytail
 - .claude/skills/ponytail-review/SKILL.md
 - Ponytail
-- plan.ts
 - ref_node_assert
 - page.tsx
 - workspace-run.sh
@@ -42,8 +41,8 @@
 ## God Nodes (most connected - your core abstractions)
 1. `compilerOptions` - 17 edges
 2. `PRODUCT: Harbor OS` - 13 edges
-3. `Squad` - 13 edges
-4. `Architektur` - 12 edges
+3. `Architektur` - 13 edges
+4. `Squad` - 13 edges
 5. `Mittel` - 12 edges
 6. `Workflow` - 12 edges
 7. `Backlog: Persönlicher Assistent` - 12 edges
@@ -70,7 +69,7 @@
 - **Squad** — docs_squad_gold, docs_squad_blue, docs_squad_amber, docs_squad_coral, docs_squad_slate, docs_squad_violet, docs_squad_ivory [EXTRACTED 1.00]
 - **Agent-Bühne: Aktionslog bis Name-Tag** — docs_backlog_issue_3, docs_backlog_issue_31, docs_backlog_issue_32, docs_backlog_issue_33, docs_backlog_issue_34, docs_backlog_issue_38, docs_squad_squad [INFERRED 0.85]
 
-## Communities (26 total, 7 thin omitted)
+## Communities (25 total, 7 thin omitted)
 
 ### Community 0 - "package.json"
 Cohesion: 0.05
@@ -85,8 +84,8 @@ Cohesion: 0.19
 Nodes (12): Zeiterfassung (#22), CalendarBlock, CommitInput, dayFormat, dayOf(), fromCommits(), GAP_MINUTES, merge() (+4 more)
 
 ### Community 3 - "Squad"
-Cohesion: 0.06
-Nodes (39): Arbeitsweise, Graphify, Journal, Modellwahl, Offene Fragen klären, Sparsam arbeiten: Ponytail und Caveman, Squad, Workspaces (+31 more)
+Cohesion: 0.05
+Nodes (42): Arbeitsweise, Graphify, Journal, Modellwahl, Offene Fragen klären, Sicherheit, Sparsam arbeiten: Ponytail und Caveman, Squad (+34 more)
 
 ### Community 4 - "compilerOptions"
 Cohesion: 0.10
@@ -101,8 +100,8 @@ Cohesion: 0.09
 Nodes (16): graphify, Offene Fragen klären, Aufbau, Der Raum, Farbe, Stilblatt „Studio“, Tokens, Verboten (+8 more)
 
 ### Community 7 - "Architektur"
-Cohesion: 0.07
-Nodes (41): Sicherheit, Regeln, Agenten-Ausführung, Architektur, Datenfluss, Freigaben (#3, #33), Gedächtnis (#28), Journal und Reflexion (#45–#49) (+33 more)
+Cohesion: 0.08
+Nodes (39): Agenten-Ausführung, Architektur, Datenfluss, Freigaben (#3, #33), Fristen-Regeln (#19), Gedächtnis (#28), Journal und Reflexion (#45–#49), Modell-Router (#4, #5) (+31 more)
 
 ### Community 11 - "Mittel"
 Cohesion: 0.06
@@ -132,17 +131,13 @@ Nodes (4): 1. Understand first, 2. Look for, 3. Check before you report, 4. Outp
 Cohesion: 0.40
 Nodes (4): Before you write, Levels, Ponytail, The smallest complete change
 
-### Community 18 - "plan.ts"
-Cohesion: 0.10
-Nodes (27): ActionEntry, Outcome, Queryable, recordAction(), budgetStatus, downgrade(), LIMIT_PERCENT, Model (+19 more)
-
-### Community 19 - "ref_node_assert"
-Cohesion: 0.10
-Nodes (11): migrations, migrations, migrations, @electric-sql/pglite, pg, script, vars, setup() (+3 more)
+### Community 18 - "ref_node_assert"
+Cohesion: 0.05
+Nodes (39): migrations, migrations, migrations, migrations, @electric-sql/pglite, pg, script, vars (+31 more)
 
 ### Community 20 - "page.tsx"
-Cohesion: 0.21
-Nodes (17): addTodo(), formatDate(), greeting(), openCount(), removeTodo(), Todo, todosFor(), toggleTodo() (+9 more)
+Cohesion: 0.12
+Nodes (25): addTodo(), formatDate(), greeting(), openCount(), removeTodo(), Todo, todosFor(), toggleTodo() (+17 more)
 
 ### Community 26 - "workspace-run.sh"
 Cohesion: 0.29
@@ -150,23 +145,23 @@ Nodes (6): CLAUDE_CONFIG_DIR, GH_CONFIG_DIR, GIT_CONFIG_GLOBAL, GIT_SSH_COMMAND,
 
 ## Knowledge Gaps
 - **13 isolated node(s):** `react-dom`, `@types/node`, `@types/pg`, `@types/react`, `@types/react-dom` (+8 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 248 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 254 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Freigaben (#3, #33)` connect `Architektur` to `plan.ts`?**
-  _High betweenness centrality (0.213) - this node is a cross-community bridge._
+- **Why does `Freigaben (#3, #33)` connect `Architektur` to `ref_node_assert`, `Squad`?**
+  _High betweenness centrality (0.219) - this node is a cross-community bridge._
 - **What connects `react-dom`, `@types/node`, `@types/pg` to the rest of the system?**
   _13 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `package.json` be split into smaller, more focused modules?**
   _Cohesion score 0.046511627906976744 - nodes in this community are weakly interconnected._
-- **Why does `decide()` connect `plan.ts` to `Architektur`?**
-  _High betweenness centrality (0.131) - this node is a cross-community bridge._
+- **Why does `Architektur` connect `Architektur` to `timesheet.ts`, `docs/README.md`?**
+  _High betweenness centrality (0.133) - this node is a cross-community bridge._
 - **Should `PRODUCT: Harbor OS` be split into smaller, more focused modules?**
   _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
-- **Why does `Architektur` connect `Architektur` to `timesheet.ts`, `docs/README.md`?**
+- **Why does `decide()` connect `ref_node_assert` to `Architektur`?**
   _High betweenness centrality (0.129) - this node is a cross-community bridge._
 - **Should `Squad` be split into smaller, more focused modules?**
-  _Cohesion score 0.05507246376811594 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05142857142857143 - nodes in this community are weakly interconnected._
