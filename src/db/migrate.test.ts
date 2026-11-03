@@ -1,0 +1,14 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { PGlite } from "@electric-sql/pglite";
+import { migrate } from "./migrate.ts";
+
+test("Migration läuft zweimal, zweiter Lauf ändert nichts", async () => {
+  const db = new PGlite();
+  assert.deepEqual(await migrate(db), ["0001_init.sql"]);
+  assert.deepEqual(await migrate(db), []);
+  const rows = (await db.query("SELECT name FROM schema_migrations")).rows;
+  assert.equal(rows.length, 1);
+  await db.query("INSERT INTO workspace (kind, name) VALUES ('job', 'Job')");
+  await db.close();
+});
