@@ -1,7 +1,7 @@
 {
-  "name": "stellwerk",
+  "name": "harbor-os",
   "version": "1.0.0",
-  "description": "Persönlicher Assistent Stellwerk",
+  "description": "Persönlicher Assistent Harbor OS",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -16,6 +16,7 @@
     "react-dom": "19.1.10"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.5.10",
     "@types/node": "22.19.1",
     "@types/react": "19.1.10",
     "@types/react-dom": "19.1.10",

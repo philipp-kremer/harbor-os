@@ -1,4 +1,4 @@
--- Stellwerk, Grundschema (#1). Workspaces sind harte Mandanten.
+-- Harbor OS, Grundschema (#1). Workspaces sind harte Mandanten.
 -- Jede Tabelle mit workspace_id hängt über zusammengesetzte Schlüssel am Workspace,
 -- damit ein Raum nie an eine Verbindung eines anderen Workspaces zeigen kann.
 
