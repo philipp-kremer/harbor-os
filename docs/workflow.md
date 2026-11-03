@@ -46,6 +46,16 @@ npm test           # Tests mit dem Node-Test-Runner
 
 Schema: `db/migrations/`. Noch nicht gegen eine echte Postgres-Instanz geprüft (#1).
 
+## Datenbank-Migration
+
+Verbindung über die Umgebungsvariable `DATABASE_URL`, es gibt keinen Fallback. Fehlt sie, bricht der Aufruf mit einer klaren Meldung ab.
+
+```
+DATABASE_URL=postgres://user:pass@host:5432/dbname npm run db:migrate
+```
+
+Der Runner (`src/db/migrate.ts`) führt die nummerierten `.sql`-Dateien aus `db/migrations/` der Reihe nach aus, jede in einer Transaktion. Angewendete Dateien stehen in der Tabelle `schema_migrations`; ein zweiter Lauf tut nichts. Neue Migration: nächste Nummer anlegen (`0002_….sql`), bestehende nie ändern.
+
 ## Styles
 
 SCSS (Sass) statt reinem CSS. Next.js bringt Sass mit (`sass` als Dev-Abhängigkeit), Komponenten-Styles als `*.module.scss`. Tokens liegen in `_tokens.scss` und werden als CSS-Variablen ausgegeben, Vorlage: `docs/design/studio-tokens.scss`. Ausnahme: Artifact-Prototypen in `docs/design/` sind eine einzelne HTML-Datei und enthalten kompiliertes CSS.
