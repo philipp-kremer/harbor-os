@@ -5,11 +5,14 @@ import { WORKSPACE_KINDS, type WorkspaceKind } from "../domain/workspace.ts";
 import { addTodo, planToday, removeTodo, todosFor, toggleTodo, type Todo } from "../domain/todo.ts";
 import { sitzungsBefehl, HINWEIS_GEKUERZT } from "../domain/chat.ts";
 import { ereignisseFor, formatEreignis, type EreignisZeile } from "../domain/ereignisse.ts";
+import { freigabeKarten, type Handzeichen } from "../domain/freigabe-karte.ts";
 import { WORKSPACE_LABELS, formatDate, greeting } from "./heute.ts";
 import s from "./page.module.scss";
 
 // shortcut: Die Seite hat noch keine Datenbankverbindung, die Liste bleibt leer. letzteEreignisse (src/db/ereignisse.ts) liefert die Zeilen, sobald die Seite Daten lädt (#31).
 const EREIGNISSE: readonly EreignisZeile[] = [];
+// shortcut: Keine Datenbankverbindung, es wartet nichts. Die Handzeichen kommen mit der Anbindung (#33).
+const HANDZEICHEN: readonly Handzeichen[] = [];
 
 export default function Home() {
   const [workspace, setWorkspace] = useState<WorkspaceKind>("selbststaendig");
@@ -24,6 +27,8 @@ export default function Home() {
   const { plan, rest } = planToday(todos, workspace);
   const done = list.filter((t) => t.done);
   const label = WORKSPACE_LABELS[workspace];
+  const karten = freigabeKarten(HANDZEICHEN, workspace);
+  const wartend = karten.filter((k) => k.zustand === "wartet").length;
   const ereignisse = ereignisseFor(EREIGNISSE, workspace).map(formatEreignis);
 
   function submit(e: FormEvent) {
@@ -119,11 +124,30 @@ export default function Home() {
             </section>
 
             <section className={s.panel} aria-labelledby="appr-h">
-              <h2 id="appr-h">Freigaben <span>0 offen</span></h2>
-              <div className={s.empty}>
-                <b>Nichts wartet auf dich.</b>
-                <small>Schreibaktionen der Agenten erscheinen hier als Karten. Senden und Löschen bleiben immer gesperrt.</small>
-              </div>
+              <h2 id="appr-h">Freigaben <span>{wartend} offen</span></h2>
+              {karten.length === 0 ? (
+                <div className={s.empty}>
+                  <b>Nichts wartet auf dich.</b>
+                  <small>Schreibaktionen der Agenten erscheinen hier als Karten. Senden und Löschen bleiben immer gesperrt.</small>
+                </div>
+              ) : (
+                <ul className={s.cards} aria-label="Wartende Aktionen">
+                  {karten.map((k) => (
+                    <li key={k.id} className={s.card}>
+                      <b><i style={{ background: `var(--squad-${k.agent.toLowerCase()})` }} aria-hidden="true" />{k.agent}</b>
+                      <p>{k.beschreibung}</p>
+                      {k.zustand === "gesperrt" ? (
+                        <small>Gesperrt: {k.actionKind === "senden" ? "Senden" : "Löschen"} passiert nie automatisch.</small>
+                      ) : (
+                        <div className={s.actions}>
+                          <button className={s.btn} type="button">Freigeben</button>
+                          <button className={s.btn2} type="button">Ablehnen</button>
+                        </div>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </section>
 
             <section className={s.panel} aria-labelledby="ev-h">
