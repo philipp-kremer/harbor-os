@@ -1,17 +1,17 @@
 # Graph Report - agent-ae9243575f6e13427  (2026-11-03)
 
 ## Corpus Check
-- 131 files · ~63,243 words
+- 137 files · ~64,782 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 17 file(s) not represented in the graph (top: .woff2 9, .scss 6, (none) 2)
 
 ## Summary
-- 737 nodes · 1351 edges · 44 communities (36 shown, 8 thin omitted)
+- 758 nodes · 1408 edges · 39 communities (31 shown, 8 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 57 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b99edd0c`
+- Built from commit: `42c4c66a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -19,7 +19,7 @@
 - package.json
 - wochenreview.test.ts
 - timesheet.ts
-- freigaben.test.ts
+- Startseite.tsx
 - compilerOptions
 - Rules
 - APP SHEET — Editorial greeting
@@ -36,7 +36,7 @@
 - Ponytail
 - Squad
 - deadlines.ts
-- workspace.ts
+- deadline-crypto.ts
 - GitHubSeite.tsx
 - workspace-run.sh
 - fokus.ts
@@ -46,40 +46,35 @@
 - AGENTS.md
 - Workflow
 - ref_node_assert
-- WorkspaceKind
 - Session-Kontext: Persönlicher Assistent
 - todo-aktionen.ts
-- chat.ts
-- page.tsx
-- Startseite
 - docs/README.md
-- Startseite.tsx
 - Räume und GitHub
 - Stilblatt „Studio“
 
 ## God Nodes (most connected - your core abstractions)
-1. `Architektur` - 29 edges
+1. `Architektur` - 30 edges
 2. `Startseite()` - 28 edges
 3. `WorkspaceKind` - 22 edges
-4. `migrate()` - 18 edges
+4. `migrate()` - 20 edges
 5. `compilerOptions` - 17 edges
 6. `GitHubSeite()` - 16 edges
-7. `decide()` - 15 edges
-8. `@electric-sql/pglite` - 14 edges
+7. `@electric-sql/pglite` - 15 edges
+8. `decide()` - 15 edges
 9. `PRODUCT: Harbor OS` - 13 edges
 10. `Squad` - 13 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Listen an der Datenbank (#63)` --references--> `listeFuer()`  [INFERRED]
   docs/architecture.md → src/db/todos.ts
-- `Verschlüsselte Fristen (#60)` --references--> `decrypt()`  [INFERRED]
-  docs/architecture.md → src/domain/crypto.ts
+- `Schrittleiste (#32)` --references--> `schrittLinie()`  [INFERRED]
+  docs/architecture.md → src/domain/schritte.ts
 - `Tagesplanung und To-do-Liste (#53)` --references--> `planToday()`  [INFERRED]
   docs/architecture.md → src/domain/todo.ts
 - `Squad` --semantically_similar_to--> `Squad`  [INFERRED] [semantically similar]
   docs/squad.md → AGENTS.md
-- `Wartende Freigaben (#33)` --references--> `freigabenFuer()`  [INFERRED]
-  docs/architecture.md → src/db/listen.ts
+- `App-Hülle (#61)` --references--> `Shell()`  [INFERRED]
+  docs/architecture.md → src/app/shell/Shell.tsx
 
 ## Import Cycles
 - None detected.
@@ -88,11 +83,11 @@
 - **Squad** — docs_squad_gold, docs_squad_blue, docs_squad_amber, docs_squad_coral, docs_squad_slate, docs_squad_violet, docs_squad_ivory [EXTRACTED 1.00]
 - **Agent-Bühne: Aktionslog bis Name-Tag** — docs_backlog_issue_3, docs_backlog_issue_31, docs_backlog_issue_32, docs_backlog_issue_33, docs_backlog_issue_34, docs_backlog_issue_38, docs_squad_squad [INFERRED 0.85]
 
-## Communities (44 total, 8 thin omitted)
+## Communities (39 total, 8 thin omitted)
 
 ### Community 0 - "package.json"
-Cohesion: 0.05
-Nodes (38): config, dependencies, next, pg, react, react-dom, description, devDependencies (+30 more)
+Cohesion: 0.04
+Nodes (40): config, dependencies, next, pg, react, react-dom, description, devDependencies (+32 more)
 
 ### Community 1 - "wochenreview.test.ts"
 Cohesion: 0.16
@@ -102,9 +97,9 @@ Nodes (11): STIMMUNG_TOLERANZ, stimmungsDurchschnitt(), StimmungsEintrag, stimmu
 Cohesion: 0.19
 Nodes (12): Zeiterfassung (#22), CalendarBlock, CommitInput, dayFormat, dayOf(), fromCommits(), GAP_MINUTES, merge() (+4 more)
 
-### Community 3 - "freigaben.test.ts"
-Cohesion: 0.14
-Nodes (23): Freigabe-Karten (#33), Wartende Freigaben (#33), ablehnen(), Antwort, freigeben(), mitDb(), Readable, aendern() (+15 more)
+### Community 3 - "Startseite.tsx"
+Cohesion: 0.05
+Nodes (69): App-Hülle (#61), ablehnen(), Antwort, freigeben(), mitDb(), formatDate(), greeting(), WORKSPACE_LABELS (+61 more)
 
 ### Community 4 - "compilerOptions"
 Cohesion: 0.10
@@ -120,7 +115,7 @@ Nodes (9): 1. The style, 2. Tokens, 3. Type — Instrument Sans, 4. Shell — Op
 
 ### Community 7 - "Architektur"
 Cohesion: 0.05
-Nodes (52): Sicherheit, Regeln, Agenten-Ausführung, Architektur, Chat mit dem Assistenten (#13), Datenfluss, Ereignisstrom (#31), Fokus- und Energieplanung (#14) (+44 more)
+Nodes (55): Sicherheit, Regeln, Agenten-Ausführung, Apple-Health-Empfänger (#58), Architektur, Chat mit dem Assistenten (#13), Datenfluss, Ereignisstrom (#31) (+47 more)
 
 ### Community 11 - "Mittel"
 Cohesion: 0.06
@@ -158,13 +153,13 @@ Nodes (18): Modellwahl, Regeln, Regeln, Regeln, Regeln, Regeln, Aktuell halten, 
 Cohesion: 0.17
 Nodes (14): Kalenderprüfung (#20), addDays(), DeadlineRule, Due, dueSoon(), nextDue(), reminderDate(), Tracked (+6 more)
 
-### Community 20 - "workspace.ts"
-Cohesion: 0.17
-Nodes (11): formatDate(), greeting(), WORKSPACE_LABELS, Props, SQUAD, WS_CLASS, BusyBlock, busyBlocksFor() (+3 more)
+### Community 20 - "deadline-crypto.ts"
+Cohesion: 0.08
+Nodes (35): migrations, Verschlüsselte Fristen (#60), pg, Abhaengigkeiten, antwort(), empfange(), gleich(), istTyp() (+27 more)
 
 ### Community 25 - "GitHubSeite.tsx"
-Cohesion: 0.07
-Nodes (50): GitHub-Anbindung, Schritt 1 (#8), Entscheidung, FELD, GitHubSeite(), bestaetigenKlick(), Props, STATUS, zeige() (+42 more)
+Cohesion: 0.06
+Nodes (53): GitHub-Anbindung, Schritt 1 (#8), GitHub-Anbindung, Schritt 2: Dashboard (#8), Entscheidung, FELD, GitHubSeite(), bestaetigenKlick(), Props, STATUS (+45 more)
 
 ### Community 26 - "workspace-run.sh"
 Cohesion: 0.29
@@ -196,35 +191,15 @@ Nodes (12): Regeln, Blue (Builder, Sonnet), Ablauf, Branches, Commits, Datenbank
 
 ### Community 33 - "ref_node_assert"
 Cohesion: 0.06
-Nodes (46): migrations, migrations, migrations, migrations, Journal-Speicher (#46), pg, NewRule, PLATZHALTER (+38 more)
-
-### Community 34 - "WorkspaceKind"
-Cohesion: 0.16
-Nodes (13): Schrittleiste (#32), Anzeigezeile, EREIGNIS_LIMIT, ereignisseFor(), EreignisZeile, ERGEBNIS, formatEreignis(), ZEIT (+5 more)
+Nodes (47): migrations, migrations, setup(), setup(), messung, setup(), migrations, setup() (+39 more)
 
 ### Community 35 - "Session-Kontext: Persönlicher Assistent"
 Cohesion: 0.25
 Nodes (8): 1. Ziel, 2. Entscheidungen, 3. Stand, 4. Repo-Regeln (aus `philipp-kremer/skills`, `CLAUDE.md`), 6. Backlog (Nummer = GitHub-Issue), 6b. Persönliche Entwicklung (Epic K, #45–#49), 7. Nächste Schritte, Session-Kontext: Persönlicher Assistent
 
 ### Community 36 - "todo-aktionen.ts"
-Cohesion: 0.09
-Nodes (33): setup(), setup(), setup(), setup(), setup(), setup(), @electric-sql/pglite, abhaken() (+25 more)
-
-### Community 37 - "chat.ts"
-Cohesion: 0.47
-Nodes (4): frageSenden(), HINWEIS_GEKUERZT, MAX_ZEICHEN, sitzungsBefehl
-
-### Community 39 - "page.tsx"
-Cohesion: 0.29
-Nodes (9): dynamic, Home(), laden(), LEER, Daten, letzteEreignisse(), ereignisseFuer, freigabenFuer() (+1 more)
-
-### Community 40 - "Startseite"
-Cohesion: 0.27
-Nodes (11): Startseite(), submit(), hinzufuegen(), addTodo(), PLAN_LIMIT, planToday(), removeTodo(), fill() (+3 more)
-
-### Community 42 - "Startseite.tsx"
-Cohesion: 0.13
-Nodes (12): App-Hülle (#61), GitHub-Anbindung, Schritt 2: Dashboard (#8), react, metadata, Explorer(), Props, Shell(), Ansicht (+4 more)
+Cohesion: 0.20
+Nodes (18): submit(), abhaken(), Antwort, hinzufuegen(), mitDb(), streichen(), aendern(), Ergebnis (+10 more)
 
 ### Community 43 - "Räume und GitHub"
 Cohesion: 0.25
@@ -236,23 +211,23 @@ Nodes (6): Aufbau, Der Raum, Farbe, Stilblatt „Studio“, Tokens, Verboten
 
 ## Knowledge Gaps
 - **13 isolated node(s):** `react-dom`, `@types/node`, `@types/pg`, `@types/react`, `@types/react-dom` (+8 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 361 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 364 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Architektur` connect `Architektur` to `ref_node_assert`, `WorkspaceKind`, `freigaben.test.ts`, `timesheet.ts`, `docs/README.md`, `Startseite.tsx`, `deadlines.ts`, `GitHubSeite.tsx`?**
-  _High betweenness centrality (0.189) - this node is a cross-community bridge._
+- **Why does `Architektur` connect `Architektur` to `ref_node_assert`, `timesheet.ts`, `Startseite.tsx`, `docs/README.md`, `deadlines.ts`, `deadline-crypto.ts`, `GitHubSeite.tsx`?**
+  _High betweenness centrality (0.187) - this node is a cross-community bridge._
 - **Are the 7 inferred relationships involving `Startseite()` (e.g. with `ablehnen()` and `freigeben()`) actually correct?**
   _`Startseite()` has 7 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `react-dom`, `@types/node`, `@types/pg` to the rest of the system?**
   _13 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `package.json` be split into smaller, more focused modules?**
-  _Cohesion score 0.05 - nodes in this community are weakly interconnected._
-- **Why does `Freigaben (#3, #33)` connect `Architektur` to `ref_node_assert`, `freigaben.test.ts`?**
+  _Cohesion score 0.044444444444444446 - nodes in this community are weakly interconnected._
+- **Why does `Freigaben (#3, #33)` connect `Architektur` to `ref_node_assert`?**
   _High betweenness centrality (0.084) - this node is a cross-community bridge._
-- **Should `freigaben.test.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.13636363636363635 - nodes in this community are weakly interconnected._
-- **Why does `decide()` connect `freigaben.test.ts` to `GitHubSeite.tsx`, `todo-aktionen.ts`, `ref_node_assert`, `Architektur`?**
-  _High betweenness centrality (0.073) - this node is a cross-community bridge._
+- **Should `Startseite.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.050101010101010104 - nodes in this community are weakly interconnected._
+- **Why does `decide()` connect `ref_node_assert` to `GitHubSeite.tsx`, `Startseite.tsx`, `Architektur`?**
+  _High betweenness centrality (0.072) - this node is a cross-community bridge._
