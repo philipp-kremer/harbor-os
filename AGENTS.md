@@ -69,3 +69,11 @@ Das Repo hat einen Wissensgraphen in `graphify-out/` (siehe `docs/graphify.md`).
 - Normale Sprache bleibt für Docs, Issues, Commit-Texte, Code-Kommentare und alles, was der Nutzer später nachliest.
 - Abkürzungen aus Ponytail werden als `shortcut:`-Kommentar markiert, `ponytail-debt` listet sie.
 - Sicherheit, Workspace-Isolation und Freigaben sind nie eine Abkürzung.
+
+## Offene Fragen klären
+
+Offene Entscheidungen klären wir mit dem Skill `/grill-me` (installiert aus `mattpocock/skills`, mit `grilling`). Der Ablauf:
+- In Runden: alle Fragen, deren Vorgaben geklärt sind, kommen gemeinsam. Jede nummeriert, mit einer Empfehlung.
+- Fakten, die sich aus Code, Docs oder Umgebung klären lassen, werden selbst recherchiert, nicht gefragt.
+- Entscheidungen trifft der Nutzer. Nach jeder Runde wartet der Agent auf die Antworten.
+

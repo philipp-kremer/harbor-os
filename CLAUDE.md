@@ -13,3 +13,11 @@ Rules:
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
 - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
 - Vor jedem Merge nach `develop` den Graphen aktualisieren und `graphify-out/` mitcommitten. Neue Docs oder Konzepte mit `/graphify . --update` aufnehmen. Details in `docs/graphify.md`.
+
+## Offene Fragen klären
+
+Offene Entscheidungen klären wir mit dem Skill `/grill-me` (installiert aus `mattpocock/skills`, mit `grilling`). Der Ablauf:
+- In Runden: alle Fragen, deren Vorgaben geklärt sind, kommen gemeinsam. Jede nummeriert, mit einer Empfehlung.
+- Fakten, die sich aus Code, Docs oder Umgebung klären lassen, werden selbst recherchiert, nicht gefragt.
+- Entscheidungen trifft der Nutzer. Nach jeder Runde wartet der Agent auf die Antworten.
+
