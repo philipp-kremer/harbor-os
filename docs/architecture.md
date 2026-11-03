@@ -83,3 +83,7 @@ Die To-do-Logik liegt als reine Funktionen in `src/domain/todo.ts`. Aufgaben tra
 ## Fokus- und Energieplanung (#14)
 
 `src/domain/fokus.ts` verteilt Aufgaben (Dauer in Minuten, Schwere hoch, mittel, niedrig) auf Zeitfenster `{ start, ende, energie }`. Die Energie (1 bis 5) gibt der Nutzer selbst als Zahl ein, es gibt keine Deutung. Schwere Aufgaben kommen zuerst in die Fenster mit der höchsten Energie, Fenster ohne gültige Energie zählen nicht. Aufgaben werden nie geteilt oder gekürzt: was nicht passt, steht in `rest`. Die Funktionen sind rein, ohne Kalender und ohne Datenbank, eine Migration gibt es nicht.
+
+## Kalenderprüfung (#20)
+
+Fehlt zu einer fälligen Regel ein Termin, fragt der Assistent nach. `src/domain/termin-check.ts` (`checkDueWithoutAppointment`) liefert dafür Rückfragen: fällige Regeln des Workspaces ohne Termin im Zeitraum Fälligkeit minus Vorlauf bis Fälligkeit plus 1 Tag. Regeln und Termine anderer Workspaces zählen nie. Die Rückfrage ist nur ein Vorschlag, nichts wird automatisch angelegt. Die Termine kommen später aus dem Kalender (#6); bis dahin gibt es nur die Logik.
