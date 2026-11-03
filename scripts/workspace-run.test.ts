@@ -37,6 +37,13 @@ test("Variablen sind je Workspace verschieden und liegen unter HOME", () =>
     });
   }));
 
+test("Kindprozess sieht HARBOR_PASSPHRASE und DATABASE_URL nicht", () =>
+  withHome((home) => {
+    const env = { ...process.env, HOME: home, HARBOR_PASSPHRASE: "geheim-geheim-1", DATABASE_URL: "postgres://x" };
+    const r = spawnSync("bash", [script, "job", "sh", "-c", 'echo "[$HARBOR_PASSPHRASE][$DATABASE_URL]"'], { env, encoding: "utf8" });
+    assert.equal(r.stdout.trim(), "[][]", r.stderr);
+  }));
+
 test("git config --global liest nur den Workspace-Wert", () =>
   withHome((home) => {
     for (const ws of ["job", "privat"]) {

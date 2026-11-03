@@ -22,4 +22,7 @@ export GIT_CONFIG_GLOBAL="$dir/gitconfig"
 export CLAUDE_CONFIG_DIR="$dir/claude"
 export GIT_SSH_COMMAND="ssh -i $dir/ssh/id_ed25519 -o IdentitiesOnly=yes"
 
+# Geheimnisse der App gehen nie an Agent-Sitzungen (#60).
+unset HARBOR_PASSPHRASE DATABASE_URL
+
 exec "$@"
