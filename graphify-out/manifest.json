@@ -144,9 +144,63 @@
     "semantic_hash": ""
   },
   "docs/rooms.md": {
-    "mtime": 1793706530.336724,
-    "seen": 1793706532.1622548,
+    "mtime": 1793706534.0480287,
+    "seen": 1793706767.9744842,
     "ast_hash": "9aeaedff4c786bd089b62a9c5cb8d670",
+    "semantic_hash": ""
+  },
+  "skills-lock.json": {
+    "mtime": 1793706757.3713868,
+    "seen": 1793706767.9744525,
+    "ast_hash": "0e6482b43b03c90fb1c2591a1917722b",
+    "semantic_hash": ""
+  },
+  ".agents/skills/caveman/README.md": {
+    "mtime": 1793706757.3668852,
+    "seen": 1793706767.9744546,
+    "ast_hash": "c6565f2f610ce9f2bab13b09009d8c2b",
+    "semantic_hash": ""
+  },
+  ".agents/skills/caveman/SKILL.md": {
+    "mtime": 1793706757.3670297,
+    "seen": 1793706767.9744556,
+    "ast_hash": "56b2f9db32197569a4a53b69bd8e859d",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ponytail-review/SKILL.md": {
+    "mtime": 1793706755.5887651,
+    "seen": 1793706767.9744563,
+    "ast_hash": "9a06da6e1f26722dd3c34b50489a1c1e",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ponytail/SKILL.md": {
+    "mtime": 1793706755.5846896,
+    "seen": 1793706767.9744573,
+    "ast_hash": "546be8ebd490e5b8d3b291c33442641a",
+    "semantic_hash": ""
+  },
+  ".claude/skills/caveman/README.md": {
+    "mtime": 1793706757.364782,
+    "seen": 1793706767.974468,
+    "ast_hash": "c6565f2f610ce9f2bab13b09009d8c2b",
+    "semantic_hash": ""
+  },
+  ".claude/skills/caveman/SKILL.md": {
+    "mtime": 1793706757.364875,
+    "seen": 1793706767.9744692,
+    "ast_hash": "56b2f9db32197569a4a53b69bd8e859d",
+    "semantic_hash": ""
+  },
+  ".claude/skills/ponytail-review/SKILL.md": {
+    "mtime": 1793706755.5870042,
+    "seen": 1793706767.97447,
+    "ast_hash": "9a06da6e1f26722dd3c34b50489a1c1e",
+    "semantic_hash": ""
+  },
+  ".claude/skills/ponytail/SKILL.md": {
+    "mtime": 1793706755.582599,
+    "seen": 1793706767.9744706,
+    "ast_hash": "546be8ebd490e5b8d3b291c33442641a",
     "semantic_hash": ""
   }
 }
