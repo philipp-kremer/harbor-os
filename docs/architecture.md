@@ -1,6 +1,6 @@
 # Architektur
 
-Stand: Planung, noch kein Code. Stack-Vorschlag Next.js (TypeScript), Postgres mit pgvector, Claude API mit Tool Use. .NET ist noch offen.
+Stand: Planung, noch kein Code. Stack: TypeScript mit Next.js, Postgres mit pgvector, Claude API mit Tool Use, three.js für den Raum.
 
 ## Workspaces
 
