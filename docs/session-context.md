@@ -43,7 +43,7 @@ Erledigt:
 Nicht erledigt oder ungeprüft:
 
 - Das Mockup wurde nicht im Browser geprüft: kein Screenshot, kein `lint.mjs`, `inspect.mjs --app` und kein `impeccable detect`. Alle Zahlen im Mockup sind Beispieldaten, Platzhalter sind `[KUNDE]`, `[STELLE]`, `[FIRMA]`.
-- `PRODUCT.md` fehlt (wird von `impeccable` für neue Oberflächen erwartet).
+- `PRODUCT.md` steht (#44).
 - Produktname, Stack-Endentscheidung und Arbeitgeber-Erlaubnis sind offen.
 
 ## 4. Repo-Regeln (aus `philipp-kremer/skills`, `CLAUDE.md`)
@@ -85,4 +85,4 @@ Stil **Studio** (#40), Stilblatt `docs/design/studio-sheet.md`, Prototyp `docs/d
 
 1. `PRODUCT.md` schreiben (`impeccable init`), Mockup prüfen (Screenshots, Lint, Inspector, Detector).
 2. Mit Issue 1 und 2 starten, danach 3 und 4, dann 6, 11, 12.
-3. Offene Entscheidungen mit der Nutzer klären: Produktname, TypeScript oder .NET, Arbeitgeber-Erlaubnis, Sichtbarkeit des Repos (vermutlich privat, wegen sensibler Beispiele im Backlog).
+3. Offene Entscheidungen mit der Nutzer klären (siehe `PRODUCT.md`): Produktname, TypeScript oder .NET, Arbeitgeber-Erlaubnis, Sichtbarkeit des Repos (vermutlich privat, wegen sensibler Beispiele im Backlog).
