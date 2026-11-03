@@ -61,8 +61,11 @@ Stellwerk: die Zentrale, die Abläufe überwacht und Schreibaktionen freigibt. V
 
 TypeScript mit Next.js, Postgres mit pgvector, Claude API, three.js für den Raum.
 
+## Entschieden
+
+- **Ausführung (#4, #5):** Die Agenten laufen als Claude-Code-Sitzungen auf dem eigenen Rechner mit dem normalen Login. Stellwerk startet und beobachtet sie. Es gibt keine API-Keys und keine Euro-Beträge je Aufruf. Das Kostenlimit ist eine Nutzungsanzeige mit Herunterstufen bei hohem Verbrauch. Vor dem Bau der Laufzeit wird geprüft, ob das Abo-Login für ein eigenes Werkzeug zulässig ist.
+- **Datenweg Journal und Reflexion (#46, #49):** Standard ist lokale Verarbeitung auf dem Gerät. Eine Auswertung über die Claude API geht nur nach ausdrücklicher Freigabe je Eintrag.
+
 ## Offene Entscheidungen
 
-- Ausführung: Claude Code auf dem eigenen Rechner statt API-Keys, und Kostenlimit als Nutzungsanzeige. Bestätigen oder anders festlegen.
-- Datenweg für Journal und Reflexion: rein lokal, oder über die Claude API nach Freigabe je Vorgang. Die Antwort bestimmt, was in #46 und #49 gebaut wird.
-- Ob die Ansicht „Heute“ die Serif-Begrüßung aus `editorial-greeting` behält.
+- Keine offenen Grundsatzentscheidungen. Der Name Stellwerk gilt, Namensrechte und Domain vor einer Veröffentlichung prüfen.
