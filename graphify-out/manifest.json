@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "docs/architecture.md": {
-    "mtime": 1793714403.9069095,
-    "seen": 1793714404.8713033,
-    "ast_hash": "9a64df2e0ff5bfed7762d2b24faf45b1",
+    "mtime": 1793714433.373796,
+    "seen": 1793714439.5475874,
+    "ast_hash": "4c0b110761f14d491da62354167fb980",
     "semantic_hash": ""
   },
   "docs/backlog.md": {
@@ -228,9 +228,9 @@
     "semantic_hash": ""
   },
   "src/app/page.tsx": {
-    "mtime": 1793710297.4361799,
-    "seen": 1793713254.609498,
-    "ast_hash": "35d0a3933b6d1b03e6dd607868416676",
+    "mtime": 1793714429.8137958,
+    "seen": 1793714439.54645,
+    "ast_hash": "f6bee0dde055fed8a90fd8cb9bf98ea0",
     "semantic_hash": ""
   },
   "src/domain/workspace.test.ts": {
@@ -342,8 +342,8 @@
     "semantic_hash": ""
   },
   "src/db/migrate.test.ts": {
-    "mtime": 1793714394.3937936,
-    "seen": 1793714404.8703134,
+    "mtime": 1793714423.1657953,
+    "seen": 1793714439.5465217,
     "ast_hash": "4166d2b822c7cfaaa9d28be4f08ef855",
     "semantic_hash": ""
   },
@@ -366,15 +366,15 @@
     "semantic_hash": ""
   },
   "src/app/heute.test.ts": {
-    "mtime": 1793710297.4361799,
-    "seen": 1793713254.6094935,
-    "ast_hash": "fc5d25e8a428f9f19f7670abe59b4ca5",
+    "mtime": 1793714429.8137958,
+    "seen": 1793714439.5464199,
+    "ast_hash": "2c775883aa3cb2e6cd378bf07712c662",
     "semantic_hash": ""
   },
   "src/app/heute.ts": {
-    "mtime": 1793710297.4361799,
-    "seen": 1793713254.6094954,
-    "ast_hash": "d50329fbd60408ed5a644c4e8315ed5f",
+    "mtime": 1793714429.8137958,
+    "seen": 1793714439.5464222,
+    "ast_hash": "ea27ebe3cd68d99b9334346686f7ee11",
     "semantic_hash": ""
   },
   "docs/security/review-2026-11.md": {
@@ -486,21 +486,33 @@
     "semantic_hash": ""
   },
   "db/deadline_rules.test.ts": {
-    "mtime": 1793714394.3897936,
-    "seen": 1793714404.8699143,
+    "mtime": 1793714423.1617954,
+    "seen": 1793714439.5460477,
     "ast_hash": "961e693845f583a67a6c104e461fcbfb",
     "semantic_hash": ""
   },
   "src/domain/deadlines.test.ts": {
-    "mtime": 1793714394.3937936,
-    "seen": 1793714404.8703828,
+    "mtime": 1793714423.1657953,
+    "seen": 1793714439.54659,
     "ast_hash": "dae62c326e6116ee09e76b11e917eca1",
     "semantic_hash": ""
   },
   "src/domain/deadlines.ts": {
-    "mtime": 1793714394.3937936,
-    "seen": 1793714404.8703845,
+    "mtime": 1793714423.1657953,
+    "seen": 1793714439.5465918,
     "ast_hash": "e0cc5c76f7163423e3aeb1c3702e3be0",
+    "semantic_hash": ""
+  },
+  "src/domain/todo.test.ts": {
+    "mtime": 1793714429.8137958,
+    "seen": 1793714439.5468132,
+    "ast_hash": "58a2acbb7f9ebc44067fb98851d2b57c",
+    "semantic_hash": ""
+  },
+  "src/domain/todo.ts": {
+    "mtime": 1793714429.8137958,
+    "seen": 1793714439.5468147,
+    "ast_hash": "7de9a18252d4ec974d8a31a41a483a96",
     "semantic_hash": ""
   }
 }

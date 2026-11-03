@@ -75,3 +75,7 @@ Zeiten kommen aus Commits. `src/domain/timesheet.ts` gruppiert Commit-Zeitstempe
 ## Fristen-Regeln (#19)
 
 Wiederkehrende Fristen sind Regeln (`deadline_rule`: Intervall, Vorlauf, Erinnerung). `src/domain/deadlines.ts` rechnet rein in Tagen (UTC): nächste Fälligkeit, Erinnerungsdatum, fällige und bald fällige Regeln. Die Liste filtert hart auf einen Workspace; sensible Regeln (Gesundheit, Nachweise) erscheinen nie außerhalb ihres Workspaces. `workspace_id` ist unveränderlich (Trigger `forbid_workspace_change`).
+
+## Tagesplanung und To-do-Liste (#53)
+
+Die To-do-Logik liegt als reine Funktionen in `src/domain/todo.ts`. Aufgaben tragen ihren Workspace, jede Funktion filtert darauf. `planToday` nimmt höchstens fünf offene Hauptaufgaben, der Rest bleibt darunter sichtbar. Nichts erledigt oder löscht sich von selbst. Die Startseite hält die Liste vorerst nur im Speicher, die Speicherung in der Datenbank folgt in einem eigenen Schritt.
