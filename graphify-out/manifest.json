@@ -1,0 +1,152 @@
+{
+  ".claude/settings.json": {
+    "mtime": 1793705144.396847,
+    "seen": 1793705154.2479076,
+    "ast_hash": "7e646b457736fd4ca7c1c31362d1bc14",
+    "semantic_hash": ""
+  },
+  "scripts/graphify-hook.sh": {
+    "mtime": 1793705144.396847,
+    "seen": 1793705154.2479131,
+    "ast_hash": "724ecaac5700ccf54454ccd500b10b91",
+    "semantic_hash": ""
+  },
+  "scripts/graphify-session-start.sh": {
+    "mtime": 1793705144.398455,
+    "seen": 1793705154.247916,
+    "ast_hash": "dcfb8a8374510ed67249760734c1cda4",
+    "semantic_hash": ""
+  },
+  ".claude/agents/amber.md": {
+    "mtime": 1793705923.4853945,
+    "seen": 1793705940.0753925,
+    "ast_hash": "0032f52f581e73b135db9b6d536725c8",
+    "semantic_hash": ""
+  },
+  ".claude/agents/blue.md": {
+    "mtime": 1793705923.4853945,
+    "seen": 1793705940.0753944,
+    "ast_hash": "a0067a8dc199cd9628681f2bcc7e06ef",
+    "semantic_hash": ""
+  },
+  ".claude/agents/coral.md": {
+    "mtime": 1793705923.4853945,
+    "seen": 1793705940.0753956,
+    "ast_hash": "abeb4810654a42ba0f188acaacea6830",
+    "semantic_hash": ""
+  },
+  ".claude/agents/gold.md": {
+    "mtime": 1793705923.4853945,
+    "seen": 1793705940.0753965,
+    "ast_hash": "7b56a807ea69e9fc0c620abbcf521add",
+    "semantic_hash": ""
+  },
+  ".claude/agents/ivory.md": {
+    "mtime": 1793705923.4853945,
+    "seen": 1793705940.0753977,
+    "ast_hash": "607110c7bf4848a666853983d1f23e01",
+    "semantic_hash": ""
+  },
+  ".claude/agents/slate.md": {
+    "mtime": 1793705923.4853945,
+    "seen": 1793705940.075399,
+    "ast_hash": "4f25a20d2ab66b6ee9fe14c8b3e73d74",
+    "semantic_hash": ""
+  },
+  ".claude/agents/violet.md": {
+    "mtime": 1793705923.4853945,
+    "seen": 1793705940.0753999,
+    "ast_hash": "c88d31c6638e4186e6e5970838ff46a6",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1793705942.0519254,
+    "seen": 1793705968.184185,
+    "ast_hash": "94d36814e174b3ee4ef7b28bdcf9da40",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1793705923.4853945,
+    "seen": 1793705940.075402,
+    "ast_hash": "f2efdba5f0ef5abde7d08be19991c2f9",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1793704673.6119595,
+    "seen": 1793705086.2142055,
+    "ast_hash": "c7f5830a064b9480436560685a7ab422",
+    "semantic_hash": ""
+  },
+  "docs/README.md": {
+    "mtime": 1793705967.7280633,
+    "seen": 1793705968.1841898,
+    "ast_hash": "72dd2f6b0722bd76e07ab31272bab947",
+    "semantic_hash": ""
+  },
+  "docs/architecture.md": {
+    "mtime": 1793705967.7284913,
+    "seen": 1793705968.184191,
+    "ast_hash": "7fc164d9ee7fb73cf586c83ee6e87eae",
+    "semantic_hash": ""
+  },
+  "docs/backlog.md": {
+    "mtime": 1793705967.728833,
+    "seen": 1793705968.1841922,
+    "ast_hash": "6b2f25da86e652d8c1b1ad9401b05e4e",
+    "semantic_hash": ""
+  },
+  "docs/design/dashboard-mockup.dc.html": {
+    "mtime": 1793704888.7926846,
+    "seen": 1793705086.2142093,
+    "ast_hash": "66c680cfe3df83868e623805695b896e",
+    "semantic_hash": ""
+  },
+  "docs/design/editorial-greeting-sheet.md": {
+    "mtime": 1793704888.7929394,
+    "seen": 1793705086.2142103,
+    "ast_hash": "4f499c76651c027cad36d918867f01e8",
+    "semantic_hash": ""
+  },
+  "docs/graphify.md": {
+    "mtime": 1793705144.396847,
+    "seen": 1793705154.2479398,
+    "ast_hash": "c2ffdc00b1ed4dbbf2e9cf03a7d1134b",
+    "semantic_hash": ""
+  },
+  "docs/session-context.md": {
+    "mtime": 1793705942.0519254,
+    "seen": 1793705968.184201,
+    "ast_hash": "ea99d7e101a7b303737a79f561af587a",
+    "semantic_hash": ""
+  },
+  "docs/squad.md": {
+    "mtime": 1793705804.3240268,
+    "seen": 1793705911.9610596,
+    "ast_hash": "37ac2db4ba75b3a27c906f559b36f5d1",
+    "semantic_hash": ""
+  },
+  "docs/workflow.md": {
+    "mtime": 1793705942.0519254,
+    "seen": 1793705968.1842027,
+    "ast_hash": "64ffc51349d850b0ef2c8fff126ab653",
+    "semantic_hash": ""
+  },
+  "docs/design/studio-prototype.html": {
+    "mtime": 1793705804.3240268,
+    "seen": 1793705911.9610555,
+    "ast_hash": "b9ce0d999bf9579b605e7c7671322b76",
+    "semantic_hash": ""
+  },
+  "docs/design/studio-sheet.md": {
+    "mtime": 1793705942.0519254,
+    "seen": 1793705968.1841972,
+    "ast_hash": "943c69c80d8b07bc01fd354fb567b250",
+    "semantic_hash": ""
+  },
+  "docs/rooms.md": {
+    "mtime": 1793705967.7125676,
+    "seen": 1793705968.1841993,
+    "ast_hash": "951db702b1880e95fd0691919cd6fd4a",
+    "semantic_hash": ""
+  }
+}

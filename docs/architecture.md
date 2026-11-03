@@ -1,0 +1,49 @@
+# Architektur
+
+Stand: Planung, noch kein Code. Stack-Vorschlag Next.js (TypeScript), Postgres mit pgvector, Claude API mit Tool Use. .NET ist noch offen.
+
+## Workspaces
+
+| Workspace | Quellen | Speicher |
+| --- | --- | --- |
+| Job | Firmen-GitHub, Arbeitskalender (erst nach Erlaubnis, #7), eigenes Graphify (#30) | eigene Zugänge, eigenes Gedächtnis |
+| Selbstständigkeit | privates GitHub, Kunden-Mail, Zeiterfassung, Rechnungen | eigene Zugänge, eigenes Gedächtnis |
+| Privat | Gmail, Privatkalender, Fristen, Bewerbung, Personal Docs | eigene Zugänge, eigenes Gedächtnis |
+
+**Isolation (#2):** Jeder Workspace ist ein eigener Mandant. Übergreifend sichtbar sind nur Zeitblöcke (Busy-Blöcke, #9), nie Inhalte. Kein Join über Workspaces ohne Freigabe. Ein Test beweist, dass Job-Inhalte nie im Privat-Kontext landen.
+
+## Räume (#43)
+
+Innerhalb eines Workspaces gibt es frei benannte Räume (Projekte) mit Quellen: Repos, ganze Orgs, Submodule. GitHub-Konten werden über den Token-Umfang getrennt, nicht über Raten. Details in `rooms.md`.
+
+## Freigaben (#3, #33)
+
+| Aktion | Regel |
+| --- | --- |
+| Lesen | frei |
+| Schreiben (Entwurf, Termin, Aufgabe) | nur nach Bestätigung, Agent hebt die Hand |
+| Senden, Löschen | nie automatisch |
+
+Jede Aktion landet im Aktionslog: Zeit, Workspace, Agent (Squad-Name), Modell, Kosten.
+
+## Modell-Router (#4, #5)
+
+Regelbasiert nach Aufgabentyp, später mit Haiku-Klassifizierer. Haiku für Planen, Sortieren, Zusammenfassen, Sonnet als Standard, Opus für Architektur und wichtige Texte. Tagesbudget, Warnung bei 80 %, bei 100 % herunterstufen statt abbrechen.
+
+## Datenfluss
+
+```
+Quellen (OAuth/MCP je Workspace)
+   → Abruf, nur lesen
+   → Workspace-Speicher (Postgres, Schema je Workspace) + Vektorindex
+   → Agent mit Tools  ── Schreibwunsch ──→ Freigabe-Karte → der Nutzer
+   → Aktionslog → Ereignisstrom (#31) → Dashboard, Schrittleiste (#32), 3D-Bühne (#34)
+```
+
+## Sensible Daten (#21)
+
+Gesundheit, Fristen, Nachweise: verschlüsselt speichern, nie an Dritttools, nie in andere Workspaces, nie in den Graphify-Graphen, nie in Issues oder Commits.
+
+## Gedächtnis (#28)
+
+Strukturierte Einträge je Workspace, sichtbar und editierbar, plus Vektorsuche über Dokumente und Mails. Getrennt davon: der Graphify-Graph beschreibt nur das Repo, nie Nutzerdaten.
