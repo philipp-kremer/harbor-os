@@ -44,6 +44,10 @@ Quellen (OAuth/MCP je Workspace)
 
 Gesundheit, Fristen, Nachweise: verschlüsselt speichern, nie an Dritttools, nie in andere Workspaces, nie in den Graphify-Graphen, nie in Issues oder Commits.
 
+## Journal und Reflexion (#45–#49)
+
+Nur im Privat-Workspace. Verschlüsselt, nie im Graphen, nie in Job oder Selbstständigkeit. Die Verarbeitung durch den Assistenten braucht eine Freigabe je Vorgang. Ob Inhalte über die Claude API gehen, ist offen (PRODUCT.md).
+
 ## Gedächtnis (#28)
 
 Strukturierte Einträge je Workspace, sichtbar und editierbar, plus Vektorsuche über Dokumente und Mails. Getrennt davon: der Graphify-Graph beschreibt nur das Repo, nie Nutzerdaten.

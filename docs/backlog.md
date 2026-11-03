@@ -77,3 +77,11 @@ Alle Einträge sind als Issues auf GitHub angelegt, die Nummer hier ist die Issu
 41. #41 **Ponytail und Caveman**: sparsam programmieren und antworten.
 42. #42 **SCSS statt reinem CSS**: Tokens in `_tokens.scss`.
 43. #43 **Räume und GitHub-Zuordnung**: siehe `docs/rooms.md`.
+
+## Epic K: Persönliche Entwicklung (Privat)
+
+45. #45 **Epic K**: Journal, Erinnerungen, Impuls und Reflexion für Motivation und Selbstwert. Nur Privat, freiwillig, abschaltbar.
+46. #46 **Journal** im Privat-Workspace, verschlüsselt, nie im Graphen.
+47. #47 **Erinnerungen** als Gedächtnis (Privat), mit Jahrestags-Hinweisen.
+48. #48 **Spruch des Tages**: eigene Sammlung, nur belegte Zitate, kein Druck.
+49. #49 **Wochenreflexion** für Selbstwert und Weiterentwicklung, ohne Diagnose.

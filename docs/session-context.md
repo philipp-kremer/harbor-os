@@ -8,7 +8,7 @@ Ein eigener persönlicher Assistent (Name noch offen, nicht „Jarvis") für ein
 
 - **Job** (Hauptjob, Firmen-GitHub mit Copilot, Arbeitskalender, Graphify)
 - **Selbstständigkeit** (eigene Digitalagentur: Websites, Shopify, KI-Automation; privates GitHub, Kunden-Mail, Rechnungen)
-- **Privat** (Gmail, Privatkalender, Fristen, Bewerbung, Personal Docs)
+- **Privat** (Gmail, Privatkalender, Fristen, Bewerbung, Personal Docs, Journal, persönliche Entwicklung)
 
 der Nutzer arbeitet beruflich mit .NET, GraphQL und Blazor und kennt Web-Technik.
 
@@ -21,6 +21,7 @@ der Nutzer arbeitet beruflich mit .NET, GraphQL und Blazor und kennt Web-Technik
 - **Styles:** SCSS (Sass), nie reines CSS (#42).
 - **Stack (entschieden):** TypeScript mit Next.js, Postgres mit pgvector, Claude API mit Tool Use, Anbindungen über OAuth oder MCP je Workspace. Three.js für den Raum. Umsetzung in #1.
 - **Newsletter-Abmeldung** nur als Vorschlag mit Bestätigung. Bewerbungs-Mails werden nie automatisch archiviert.
+- **Journal und Reflexion** (Privat): verschlüsselt, nie im Graphen, nie in anderen Workspaces, Datenweg nach Entscheidung (siehe PRODUCT.md).
 - **Sensible Daten** (Gesundheit, Fristen, Nachweise): verschlüsselt speichern, nicht an Dritttools geben, nicht in andere Workspaces.
 - **LinkedIn:** keine offene API für Jobsuche und Bewerbungsstatus. Weg über LinkedIn-Mails (Job-Alerts, Bestätigungen) und Daten-Export. Browser-Automatisierung erst nach Prüfung der Nutzungsbedingungen.
 - **Arbeitskalender:** vor jeder Anbindung klären, ob der Arbeitgeber externe KI-Dienste erlaubt.
@@ -80,6 +81,10 @@ Stil **Studio** (#40), Stilblatt `docs/design/studio-sheet.md`, Prototyp `docs/d
 - **H Gedächtnis:** 28 strukturiertes Gedächtnis plus Vektorsuche
 - **I Entwicklung:** 29 `AGENTS.md` mit Modellwahl auch im Skills-Repo · 30 Graphify im Job-Workspace getrennt
 - **J Agent-Bühne (Inspiration samsai.co):** 31 Ereignisstrom · 32 Schrittleiste je Agent · 33 Freigabe-Karten („Hand heben") · 34 3D-Bühne, zuerst flach mit echten Daten
+
+## 6b. Persönliche Entwicklung (Epic K, #45–#49)
+
+Journal, Erinnerungen, Spruch des Tages, Wochenreflexion. Nur Privat, freiwillig, abschaltbar. Keine Diagnosen, kein Therapie-Ersatz, Hinweis auf Hilfe bei Krisenzeichen.
 
 ## 7. Nächste Schritte
 

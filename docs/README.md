@@ -15,4 +15,4 @@ Kurz und zum Nachschlagen. Keine ADRs. Docs werden im selben Branch geändert wi
 | [design/studio-prototype.html](design/studio-prototype.html) | Klickbarer Prototyp mit Beispieldaten |
 | [design/editorial-greeting-sheet.md](design/editorial-greeting-sheet.md) | Früherer Stil, gilt nur noch für „Heute“, falls gewünscht |
 
-Produkt, Leitsätze und Nicht-Ziele: [`../PRODUCT.md`](../PRODUCT.md). Regeln für Agents stehen in [`../AGENTS.md`](../AGENTS.md).
+Produkt, Leitsätze und Nicht-Ziele: [`../PRODUCT.md`](../PRODUCT.md). Der Name ist Stellwerk. Regeln für Agents stehen in [`../AGENTS.md`](../AGENTS.md).
