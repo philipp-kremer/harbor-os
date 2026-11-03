@@ -28,7 +28,7 @@ Jede Aktion landet im Aktionslog: Zeit, Workspace, Agent (Squad-Name), Modell, K
 
 ## Agenten-Ausführung
 
-Stellwerk startet und beobachtet Claude-Code-Sitzungen je Workspace, statt die API mit Schlüsseln aufzurufen. Jeder Workspace hat eigenen Ordner, eigene CLAUDE.md und eigenes Konfigurationsverzeichnis. Hooks melden Ereignisse an den Ereignisstrom (#31) und lösen Freigaben aus (#33). Details und offene Punkte: `PRODUCT.md`.
+Harbor OS startet und beobachtet Claude-Code-Sitzungen je Workspace, statt die API mit Schlüsseln aufzurufen. Jeder Workspace hat eigenen Ordner, eigene CLAUDE.md und eigenes Konfigurationsverzeichnis. Hooks melden Ereignisse an den Ereignisstrom (#31) und lösen Freigaben aus (#33). Details und offene Punkte: `PRODUCT.md`.
 
 ## Modell-Router (#4, #5)
 

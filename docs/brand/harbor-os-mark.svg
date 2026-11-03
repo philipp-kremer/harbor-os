@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Lotse OS">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Harbor OS">
   <rect width="64" height="64" rx="16" fill="#121726"/>
   <!-- Leuchtstrahl links und rechts -->
   <path d="M32 40 L14 18" stroke="#8fb0ff" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".55"/>
