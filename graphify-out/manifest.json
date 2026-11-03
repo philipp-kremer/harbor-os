@@ -60,9 +60,9 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1793710297.4308014,
-    "seen": 1793710384.753322,
-    "ast_hash": "0b2b5f1b02eb817c8c3206b603e57156",
+    "mtime": 1793711334.7249622,
+    "seen": 1793711335.9894874,
+    "ast_hash": "b2c105560b24f86897a3e5ec6dcc570e",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "docs/architecture.md": {
-    "mtime": 1793710074.8857763,
-    "seen": 1793710197.1173654,
-    "ast_hash": "f0ea60272e1cf61173ab92583212fcbe",
+    "mtime": 1793711334.7249622,
+    "seen": 1793711335.989559,
+    "ast_hash": "1acfbd531f72cdd2295a5de477a109b4",
     "semantic_hash": ""
   },
   "docs/backlog.md": {
@@ -144,9 +144,9 @@
     "semantic_hash": ""
   },
   "docs/rooms.md": {
-    "mtime": 1793710074.8940244,
-    "seen": 1793710197.117374,
-    "ast_hash": "9aeaedff4c786bd089b62a9c5cb8d670",
+    "mtime": 1793711334.7962692,
+    "seen": 1793711335.9897811,
+    "ast_hash": "4cdf499108b12f4339f18fb57040d275",
     "semantic_hash": ""
   },
   "skills-lock.json": {
@@ -204,9 +204,9 @@
     "semantic_hash": ""
   },
   "PRODUCT.md": {
-    "mtime": 1793710074.884869,
-    "seen": 1793710197.1173182,
-    "ast_hash": "a4187480206995f9fa5bd20d254bd08a",
+    "mtime": 1793711334.7249622,
+    "seen": 1793711335.9895093,
+    "ast_hash": "31e1a1f11fe99a5dab83d8098ab0c793",
     "semantic_hash": ""
   },
   "next.config.ts": {
@@ -342,9 +342,9 @@
     "semantic_hash": ""
   },
   "src/db/migrate.test.ts": {
-    "mtime": 1793710384.0228066,
-    "seen": 1793710384.7528179,
-    "ast_hash": "b4292b413a459aeb1311e0e8d41033e0",
+    "mtime": 1793710414.1828084,
+    "seen": 1793711335.9888039,
+    "ast_hash": "0c566164107534133d56e6f7c9b6ffa1",
     "semantic_hash": ""
   },
   "src/db/migrate.ts": {
@@ -384,8 +384,8 @@
     "semantic_hash": ""
   },
   "db/guard.test.ts": {
-    "mtime": 1793710384.0228066,
-    "seen": 1793710384.7526913,
+    "mtime": 1793710401.1468077,
+    "seen": 1793711335.988552,
     "ast_hash": "56293a4c3f99c581435c7d183a66aeea",
     "semantic_hash": ""
   }
