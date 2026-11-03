@@ -95,3 +95,7 @@ Fehlt zu einer fälligen Regel ein Termin, fragt der Assistent nach. `src/domain
 ## Ereignisstrom (#31)
 
 Der Ereignisstrom ist eine reine Lesesicht auf `action_log`. `src/db/ereignisse.ts` liest mit einem parametrisierten SELECT die letzten Einträge eines Workspaces (Join auf `workspace.kind`, nie schreibend). `src/domain/ereignisse.ts` filtert hart auf den Workspace, sortiert neueste zuerst, begrenzt auf 50 und formatiert je Zeile Zeit (Europe/Berlin), Workspace, Agent, Schritt (`task_type`), Modell, Kosteneinheiten und Ergebnis. Die Anzeige nutzt nur Tabellenfelder, nie Journal-Inhalte. Die Startseite zeigt die Liste unter den Freigaben, solange keine Datenbankverbindung steht, mit Leerzustand.
+
+## Chat mit dem Assistenten (#13)
+
+Der Chat läuft später über eine Claude-Code-Sitzung je Workspace, ohne API-Key (PRODUCT.md, Ausführung). Dieser Schritt baut nur das Gerüst. `src/domain/chat.ts` (`sitzungsBefehl`) gibt Programm und Argumente für `scripts/workspace-run.sh <workspace> claude -p <nachricht>` zurück. Die Nachricht ist ein einzelnes Argument und wird nie in eine Shell-Zeile gesetzt. Unbekannte Workspaces und leere Nachrichten werden abgelehnt, über 4000 Zeichen wird abgeschnitten, mit Hinweis. Die Startseite zeigt das Feld "Frag den Assistenten" mit Workspace-Anzeige und beim Absenden nur "Der Chat ist noch nicht verbunden." Es gibt weder Abruf noch Ausführung.
