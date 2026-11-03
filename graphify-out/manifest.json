@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "docs/architecture.md": {
-    "mtime": 1793714591.7759893,
-    "seen": 1793714592.9393992,
-    "ast_hash": "c0e983373e7441b55765e2a9b6058866",
+    "mtime": 1793714716.6978128,
+    "seen": 1793714717.7608354,
+    "ast_hash": "e25fe237bda2820b876b31218a291f60",
     "semantic_hash": ""
   },
   "docs/backlog.md": {
@@ -516,27 +516,39 @@
     "semantic_hash": ""
   },
   "src/domain/fokus.test.ts": {
-    "mtime": 1793714584.161805,
-    "seen": 1793714592.9393384,
+    "mtime": 1793714613.972385,
+    "seen": 1793714717.759912,
     "ast_hash": "023082a18711d5b18bfe246240f950ca",
     "semantic_hash": ""
   },
   "src/domain/fokus.ts": {
-    "mtime": 1793714584.161805,
-    "seen": 1793714592.9393399,
+    "mtime": 1793714613.972385,
+    "seen": 1793714717.7599144,
     "ast_hash": "293bb7fc957625452c5fa6bae6d2cf52",
     "semantic_hash": ""
   },
   "src/domain/termin-check.test.ts": {
-    "mtime": 1793714586.1654553,
-    "seen": 1793714592.9393492,
+    "mtime": 1793714613.972385,
+    "seen": 1793714717.760043,
     "ast_hash": "4098c6cb7a8c078d652d15a2369bd287",
     "semantic_hash": ""
   },
   "src/domain/termin-check.ts": {
-    "mtime": 1793714586.1654553,
-    "seen": 1793714592.9393506,
+    "mtime": 1793714613.972385,
+    "seen": 1793714717.7600443,
     "ast_hash": "a2fe3d26dbed4c565b6c919153a3f734",
+    "semantic_hash": ""
+  },
+  "src/domain/wochenreview.test.ts": {
+    "mtime": 1793714716.6978128,
+    "seen": 1793714717.760127,
+    "ast_hash": "944f115b469a9a118278232d9aee87ed",
+    "semantic_hash": ""
+  },
+  "src/domain/wochenreview.ts": {
+    "mtime": 1793714716.6978128,
+    "seen": 1793714717.7601283,
+    "ast_hash": "dde2e8fbf3f0ba50044b7546b1a6654c",
     "semantic_hash": ""
   }
 }
