@@ -99,3 +99,7 @@ Der Ereignisstrom ist eine reine Lesesicht auf `action_log`. `src/db/ereignisse.
 ## Chat mit dem Assistenten (#13)
 
 Der Chat läuft später über eine Claude-Code-Sitzung je Workspace, ohne API-Key (PRODUCT.md, Ausführung). Dieser Schritt baut nur das Gerüst. `src/domain/chat.ts` (`sitzungsBefehl`) gibt Programm und Argumente für `scripts/workspace-run.sh <workspace> claude -p <nachricht>` zurück. Die Nachricht ist ein einzelnes Argument und wird nie in eine Shell-Zeile gesetzt. Unbekannte Workspaces und leere Nachrichten werden abgelehnt, über 4000 Zeichen wird abgeschnitten, mit Hinweis. Die Startseite zeigt das Feld "Frag den Assistenten" mit Workspace-Anzeige und beim Absenden nur "Der Chat ist noch nicht verbunden." Es gibt weder Abruf noch Ausführung.
+
+## Schrittleiste (#32)
+
+`src/domain/schritte.ts` (`schrittLinie`) ordnet die Schritte eines Agenten als Linie: Issue, Branch, Commit, Push, Review. Die Eingabe sind Zeilen des Ereignisstroms, der Schritt ist der `task_type`. Die Funktion filtert hart auf Workspace und Agent, liefert immer fünf Punkte in fester Reihenfolge und nimmt je Schritt das jüngste Ergebnis, `null` heißt noch nicht geschehen. Die Startseite zeigt eine flache Liste unter dem Ereignisstrom, je Agent ein Punkt in der Kennfarbe. Ohne Datenbankverbindung steht dort der Leerzustand.
