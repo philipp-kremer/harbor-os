@@ -8,7 +8,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "node --test",
-    "db:migrate": "node src/db/migrate.ts"
+    "db:migrate": "node src/db/migrate.ts",
+    "check:startseite": "next build && node scripts/check-startseite.ts"
   },
   "license": "UNLICENSED",
   "dependencies": {
@@ -23,6 +24,7 @@
     "@types/pg": "8.23.1",
     "@types/react": "19.1.10",
     "@types/react-dom": "19.1.10",
+    "playwright": "1.63.0",
     "sass": "1.105.2",
     "typescript": "5.9.3"
   },
