@@ -84,8 +84,8 @@
     "semantic_hash": ""
   },
   "docs/architecture.md": {
-    "mtime": 1793714716.6978128,
-    "seen": 1793714717.7608354,
+    "mtime": 1793714737.9951432,
+    "seen": 1793714850.7086575,
     "ast_hash": "e25fe237bda2820b876b31218a291f60",
     "semantic_hash": ""
   },
@@ -216,9 +216,9 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1793710297.4308014,
-    "seen": 1793714592.9393113,
-    "ast_hash": "8f6aecf4a6281a428236b6c01bb07bc0",
+    "mtime": 1793714844.2535133,
+    "seen": 1793714850.7071474,
+    "ast_hash": "95351a1ab5d976549b51b096a7faee63",
     "semantic_hash": ""
   },
   "src/app/layout.tsx": {
@@ -540,15 +540,27 @@
     "semantic_hash": ""
   },
   "src/domain/wochenreview.test.ts": {
-    "mtime": 1793714716.6978128,
-    "seen": 1793714717.760127,
+    "mtime": 1793714737.9951432,
+    "seen": 1793714850.7079422,
     "ast_hash": "944f115b469a9a118278232d9aee87ed",
     "semantic_hash": ""
   },
   "src/domain/wochenreview.ts": {
-    "mtime": 1793714716.6978128,
-    "seen": 1793714717.7601283,
+    "mtime": 1793714737.9951432,
+    "seen": 1793714850.7079437,
     "ast_hash": "dde2e8fbf3f0ba50044b7546b1a6654c",
+    "semantic_hash": ""
+  },
+  "scripts/check-startseite.ts": {
+    "mtime": 1793714844.2535133,
+    "seen": 1793714850.7071497,
+    "ast_hash": "fa445c539f55ef407d323f2324859e7c",
+    "semantic_hash": ""
+  },
+  "docs/design/startseite-pruefung.md": {
+    "mtime": 1793714844.2535133,
+    "seen": 1793714850.7087998,
+    "ast_hash": "4b950963e4ee14560373be448c3d956b",
     "semantic_hash": ""
   }
 }
