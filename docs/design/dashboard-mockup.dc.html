@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Assistent – Heute</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Instrument+Serif:wght@400&amp;display=swap">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#1b6e66}a:hover{color:#1f201d}
+.mbar{display:none}
+@media (max-width:1180px){.g12>.s9,.g12>.s6{grid-column:span 12 !important}.g12>.s3{grid-column:span 6 !important}}
+@media (max-width:860px){.side{display:none !important}.mbar{display:flex !important}.main{padding:12px 16px 48px !important}.h1{font-size:28px !important}}
+</style>
+</helmet>
+<div style="background:#ffffff;min-height:100%;display:flex;align-items:stretch;font-family:'Instrument Sans',Inter,system-ui,sans-serif;font-size:14px;line-height:20px;color:#1f201d">
+
+<!-- Seitenleiste: offene Ebene, ein Haarstrich -->
+<aside class="side" style="flex:0 0 224px;width:224px;box-sizing:border-box;padding:20px 12px;display:flex;flex-direction:column;gap:20px;border-right:1px solid #f3f3f3">
+<div style="display:flex;align-items:center;gap:10px;padding:0 8px">
+<div style="width:28px;height:28px;border-radius:8px;background:#1b6e66;color:#ffffff;display:flex;align-items:center;justify-content:center;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="9" rx="2"/><rect x="13.5" y="3.5" width="7" height="5" rx="2"/><rect x="13.5" y="11.5" width="7" height="9" rx="2"/><rect x="3.5" y="15.5" width="7" height="5" rx="2"/></svg></div>
+<div><div style="font-weight:600">Assistent</div><div style="font-size:12px;color:#636361">Name noch offen</div></div>
+</div>
+<button type="button" style="display:flex;align-items:center;justify-content:space-between;gap:8px;height:38px;padding:0 12px;border-radius:12px;border:1px solid #d9d9d6;background:#ffffff;color:#1f201d;font:500 14px 'Instrument Sans',Inter,sans-serif;cursor:pointer">
+<span>Alle Workspaces</span>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#636361" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+</button>
+<nav aria-label="Hauptnavigation" style="display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="8">
+<a href="#" style="display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:10px;background:{{n.bg}};color:{{n.ink}};font-weight:{{n.weight}};text-decoration:none">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="{{n.d}}"/></svg>
+<span>{{n.label}}</span>
+</a>
+</sc-for>
+</nav>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="padding:0 10px;font-size:12px;color:#636361">Workspaces</div>
+<sc-for list="{{workspaces}}" as="w" hint-placeholder-count="3">
+<a href="#" style="display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:10px;color:#1f201d;text-decoration:none">
+<span style="width:8px;height:8px;border-radius:50%;background:{{w.dot}};flex:none"></span>
+<span>{{w.name}}</span>
+</a>
+</sc-for>
+</div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:2px">
+<a href="#" style="display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:10px;color:#1f201d;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4.1 0-7.5 1.3-7.5 3v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6c0-1.7-3.4-3-7.5-3zM4.5 6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></svg><span>Gedächtnis</span></a>
+<a href="#" style="display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:10px;color:#1f201d;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M6 15v4"/></svg><span>Einstellungen</span></a>
+<div style="display:flex;align-items:center;gap:10px;padding:10px 10px 0"><div style="width:28px;height:28px;border-radius:50%;background:#eeeeec;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex:none">P</div><div>der Nutzer</div></div>
+</div>
+</aside>
+
+<main class="main" style="flex:1 1 0;min-width:0;box-sizing:border-box;padding:72px 24px 64px">
+<!-- Phone: Navigation klappt zur Leiste ein -->
+<div class="mbar" style="align-items:center;justify-content:space-between;gap:12px;height:48px;margin-bottom:12px">
+<div style="display:flex;align-items:center;gap:10px"><div style="width:28px;height:28px;border-radius:8px;background:#1b6e66;color:#ffffff;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="9" rx="2"/><rect x="13.5" y="3.5" width="7" height="5" rx="2"/><rect x="13.5" y="11.5" width="7" height="9" rx="2"/><rect x="3.5" y="15.5" width="7" height="5" rx="2"/></svg></div><span style="font-weight:600">Heute</span></div>
+<button type="button" aria-label="Menü öffnen" style="width:44px;height:44px;border-radius:12px;border:1px solid #d9d9d6;background:#ffffff;color:#1f201d;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+
+<div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:16px">
+
+<!-- Begrüßung -->
+<div style="display:flex;flex-direction:column;gap:14px;margin-bottom:34px">
+<h1 class="h1" style="margin:0;max-width:900px;font-family:'Instrument Serif',Georgia,serif;font-size:48px;line-height:1.08;font-weight:400;letter-spacing:-0.02em">{{greeting}}</h1>
+<p style="margin:0;font-size:16px;line-height:24px;color:#636361">{{subline}}</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+<label for="cmd" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Nachricht an den Assistenten</label>
+<input id="cmd" type="text" placeholder="Sag mir, was du brauchst…" style="flex:1 1 320px;max-width:520px;min-width:0;height:38px;box-sizing:border-box;padding:0 16px;border-radius:999px;border:1px solid #d9d9d6;background:#ffffff;color:#1f201d;font:400 14px 'Instrument Sans',Inter,sans-serif">
+<button type="button" aria-label="Senden" style="width:38px;height:38px;border-radius:50%;border:1px solid #d9d9d6;background:#ffffff;color:#1f201d;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+<sc-for list="{{prompts}}" as="p" hint-placeholder-count="3">
+<button type="button" style="height:38px;padding:0 14px;border-radius:999px;border:0;background:#f3f3f3;color:#3d3d3a;font:500 14px 'Instrument Sans',Inter,sans-serif;cursor:pointer">{{p}}</button>
+</sc-for>
+</div>
+</div>
+
+<!-- Zahlen-Kacheln: 4 x 3 Spalten -->
+<div class="g12" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="4">
+<div class="s3" style="grid-column:span 3;min-width:0;box-sizing:border-box;height:128px;padding:16px;border-radius:22px;background:#f9f9f9;display:flex;flex-direction:column;justify-content:space-between">
+<div style="color:#636361">{{t.label}}</div>
+<div style="font-size:32px;line-height:36px;font-weight:400;font-variant-numeric:tabular-nums">{{t.value}}</div>
+<div style="font-size:12px;line-height:16px;color:#636361">{{t.caption}}</div>
+</div>
+</sc-for>
+</div>
+
+<!-- Reihe 2: 9 + 3 -->
+<div class="g12" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch">
+
+<section class="s9" style="grid-column:span 9;min-width:0;box-sizing:border-box;padding:20px;border-radius:22px;background:#f9f9f9;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:8px">
+<h2 style="margin:0;font-size:14px;line-height:20px;font-weight:600">Heute in drei Kalendern</h2>
+<span style="display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;background:#ececea;color:#3d3d3a;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums">{{eventCount}}</span>
+<a href="#" style="margin-left:auto;font-size:12px;text-decoration:none">Woche ansehen</a>
+</div>
+<div style="background:#ffffff;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;gap:8px">
+<div style="width:44px;flex:none"></div>
+<sc-for list="{{lanes}}" as="l" hint-placeholder-count="3">
+<div style="flex:1 1 0;min-width:0;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500">
+<span style="width:20px;height:20px;border-radius:50%;background:{{l.bg}};color:{{l.ink}};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex:none">{{l.ch}}</span>
+<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{l.name}}</span>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;gap:8px">
+<div style="width:44px;flex:none;font-size:12px;line-height:16px;color:#636361;font-variant-numeric:tabular-nums">
+<sc-for list="{{hours}}" as="h" hint-placeholder-count="9"><div style="height:36px">{{h}}</div></sc-for>
+</div>
+<div style="flex:1 1 0;min-width:0;display:flex;gap:8px;height:324px;background-image:repeating-linear-gradient(to bottom,#f0f0ee 0,#f0f0ee 1px,transparent 1px,transparent 36px)">
+<sc-for list="{{lanes}}" as="l" hint-placeholder-count="3">
+<div style="flex:1 1 0;min-width:0;position:relative;height:324px">
+<sc-for list="{{l.events}}" as="e" hint-placeholder-count="2">
+<div style="position:absolute;left:0;right:0;top:{{e.top}}px;height:{{e.h}}px;box-sizing:border-box;padding:0 8px;display:flex;align-items:center;border-radius:6px;background:{{e.bg}};color:{{e.ink}};outline:2px solid {{e.ring}};font-size:12px;line-height:14px;font-weight:500;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">{{e.label}}</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+<sc-if value="{{hasConflict}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;min-height:63px;box-sizing:border-box;padding:10px 14px;background:#ffffff;border:1px solid #eaeaea;border-radius:14px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b42318" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3.5l9.5 16.5h-19L12 3.5zM12 10v4.5M12 17.5v.1"/></svg>
+<div style="flex:1 1 320px;min-width:0">
+<div style="font-weight:500">{{conflict.title}}</div>
+<div style="font-size:12px;line-height:16px;color:#636361">{{conflict.detail}}</div>
+</div>
+<button type="button" style="height:38px;padding:0 18px;border-radius:999px;border:0;background:#1d1f20;color:#ffffff;font:500 14px 'Instrument Sans',Inter,sans-serif;cursor:pointer;white-space:nowrap">{{conflict.action}}</button>
+</div>
+</sc-if>
+</section>
+
+<div class="s3" style="grid-column:span 3;min-width:0;display:flex;flex-direction:column;gap:16px">
+<!-- Fristen -->
+<section style="min-width:0;box-sizing:border-box;padding:20px;border-radius:22px;background:#f9f9f9;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:8px"><h2 style="margin:0;font-size:14px;line-height:20px;font-weight:600">Fristen</h2><span style="display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;background:#ececea;color:#3d3d3a;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums">{{openDeadlines}} offen</span></div>
+<sc-for list="{{deadlines}}" as="d" hint-placeholder-count="3">
+<div style="display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:63px;box-sizing:border-box;padding:10px 14px;background:#ffffff;border:1px solid #eaeaea;border-radius:14px">
+<div style="font-weight:500">{{d.title}}</div>
+<div style="display:flex;align-items:center;gap:8px;font-size:12px;line-height:16px;color:#636361"><span style="display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;background:{{d.bg}};color:{{d.ink}};font-weight:500;white-space:nowrap;flex:none">{{d.state}}</span><span style="min-width:0">{{d.note}}</span></div>
+</div>
+</sc-for>
+</section>
+<!-- Posteingang -->
+<section style="flex:1 1 auto;min-width:0;box-sizing:border-box;padding:20px;border-radius:22px;background:#f9f9f9;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:8px"><h2 style="margin:0;font-size:14px;line-height:20px;font-weight:600">Posteingang</h2><span style="display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;background:#ececea;color:#3d3d3a;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums">{{mailTotal}} sortiert</span></div>
+<sc-for list="{{mails}}" as="m" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:12px;min-height:63px;box-sizing:border-box;padding:10px 14px;background:#ffffff;border:1px solid #eaeaea;border-radius:14px">
+<div style="flex:1;min-width:0"><div style="font-weight:500">{{m.label}}</div><div style="font-size:12px;line-height:16px;color:#636361">{{m.note}}</div></div>
+<div style="font-size:20px;line-height:24px;font-variant-numeric:tabular-nums;text-align:right">{{m.count}}</div>
+</div>
+</sc-for>
+<button type="button" style="height:38px;padding:0 16px;border-radius:999px;border:1px solid #d9d9d6;background:#ffffff;color:#1f201d;font:500 14px 'Instrument Sans',Inter,sans-serif;cursor:pointer">Abmeldungen prüfen</button>
+</section>
+</div>
+</div>
+
+<!-- Reihe 3: 6 + 6 -->
+<div class="g12" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch">
+
+<section class="s6" style="grid-column:span 6;min-width:0;box-sizing:border-box;padding:20px;border-radius:22px;background:#f9f9f9;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:8px"><h2 style="margin:0;font-size:14px;line-height:20px;font-weight:600">Aufgaben heute</h2><span style="display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;background:#ececea;color:#3d3d3a;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums">{{taskCount}}</span><a href="#" style="margin-left:auto;font-size:12px;text-decoration:none">Alle ansehen</a></div>
+<sc-for list="{{tasks}}" as="t" hint-placeholder-count="5">
+<label style="display:flex;align-items:center;gap:12px;min-height:63px;box-sizing:border-box;padding:10px 14px;background:#ffffff;border:1px solid #eaeaea;border-radius:14px;cursor:pointer">
+<input type="checkbox" style="width:18px;height:18px;margin:0;accent-color:#1d1f20;flex:none">
+<span style="flex:1;min-width:0"><span style="display:block;font-weight:500">{{t.title}}</span><span style="display:block;font-size:12px;line-height:16px;color:#636361">{{t.meta}}</span></span>
+<span style="display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;background:{{t.bg}};color:{{t.ink}};font-size:12px;font-weight:500;white-space:nowrap;flex:none">{{t.ws}}</span>
+</label>
+</sc-for>
+</section>
+
+<div class="s6" style="grid-column:span 6;min-width:0;display:flex;flex-direction:column;gap:16px">
+<!-- Modell-Router -->
+<section style="flex:1 1 auto;min-width:0;box-sizing:border-box;padding:20px;border-radius:22px;background:#f9f9f9;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:8px"><h2 style="margin:0;font-size:14px;line-height:20px;font-weight:600">Modell-Router</h2><span style="margin-left:auto;font-size:12px;color:#636361">{{routerCaption}}</span></div>
+<div style="display:flex;gap:2px;height:12px;border-radius:6px;overflow:hidden">
+<sc-for list="{{models}}" as="r" hint-placeholder-count="3"><div style="flex:{{r.calls}} 1 0;background:{{r.col}}"></div></sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px 20px;font-size:12px;line-height:16px;color:#636361">
+<sc-for list="{{models}}" as="r" hint-placeholder-count="3"><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:{{r.col}}"></span><span style="color:#1f201d;font-weight:500">{{r.name}}</span><span style="font-variant-numeric:tabular-nums">{{r.pct}} % · {{r.use}}</span></span></sc-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;justify-content:space-between;font-size:12px;line-height:16px;color:#636361"><span>Tagesbudget</span><span style="font-variant-numeric:tabular-nums">{{budget.label}}</span></div>
+<div style="height:8px;border-radius:4px;background:#e6e6e3"><div style="width:{{budget.pct}}%;height:8px;border-radius:4px;background:#1b6e66"></div></div>
+</div>
+</section>
+<!-- Zeit und Rechnungen -->
+<section style="flex:1 1 auto;min-width:0;box-sizing:border-box;padding:20px;border-radius:22px;background:#f9f9f9;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:8px"><h2 style="margin:0;font-size:14px;line-height:20px;font-weight:600">Zeit und Rechnungen</h2></div>
+<div style="display:flex;gap:16px">
+<div style="flex:1;min-width:0"><div style="color:#636361">Diese Woche</div><div style="font-size:32px;line-height:36px;font-variant-numeric:tabular-nums">{{workHours}} h</div><div style="font-size:12px;line-height:16px;color:#636361">aus Kalender und Commits</div></div>
+<div style="flex:1;min-width:0"><div style="color:#636361">Offen</div><div style="font-size:32px;line-height:36px;font-variant-numeric:tabular-nums">{{openInvoices}}</div><div style="font-size:12px;line-height:16px;color:#636361">Rechnungen</div></div>
+</div>
+<div style="display:flex;align-items:center;gap:12px;min-height:63px;box-sizing:border-box;padding:10px 14px;background:#ffffff;border:1px solid #eaeaea;border-radius:14px">
+<div style="flex:1;min-width:0"><div style="font-weight:500">Entwurf für [KUNDE]</div><div style="font-size:12px;line-height:16px;color:#636361">Positionen aus den Zeiteinträgen übernommen</div></div>
+<button type="button" style="height:38px;padding:0 16px;border-radius:999px;border:1px solid #d9d9d6;background:#ffffff;color:#1f201d;font:500 14px 'Instrument Sans',Inter,sans-serif;cursor:pointer;white-space:nowrap">Prüfen</button>
+</div>
+</section>
+</div>
+</div>
+
+<!-- Reihe 4: 3 + 3 + 3 + 3 -->
+<div class="g12" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch">
+
+<section class="s3" style="grid-column:span 3;min-width:0;box-sizing:border-box;padding:20px;border-radius:22px;background:#f9f9f9;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:8px"><h2 style="margin:0;font-size:14px;line-height:20px;font-weight:600">Stellen</h2><span style="display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;background:#ececea;color:#3d3d3a;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums">{{jobCount}} neu</span></div>
+<sc-for list="{{jobs}}" as="j" hint-placeholder-count="3">
+<div style="display:flex;flex-direction:column;justify-content:center;min-height:63px;box-sizing:border-box;padding:10px 14px;background:#ffffff;border:1px solid #eaeaea;border-radius:14px"><div style="font-weight:500">{{j.title}}</div><div style="font-size:12px;line-height:16px;color:#636361">{{j.note}}</div></div>
+</sc-for>
+<div style="font-size:12px;line-height:16px;color:#636361">Quelle: LinkedIn-Mails und Daten-Export</div>
+</section>
+
+<section class="s3" style="grid-column:span 3;min-width:0;box-sizing:border-box;padding:20px;border-radius:22px;background:#f9f9f9;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:8px"><h2 style="margin:0;font-size:14px;line-height:20px;font-weight:600">Unterlagen</h2></div>
+<sc-for list="{{docs}}" as="d" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:12px;min-height:63px;box-sizing:border-box;padding:10px 14px;background:#ffffff;border:1px solid #eaeaea;border-radius:14px"><div style="flex:1;min-width:0;font-weight:500">{{d.title}}</div><div style="font-size:12px;color:#636361">{{d.meta}}</div></div>
+</sc-for>
+<button type="button" style="height:38px;padding:0 16px;border-radius:999px;border:1px solid #d9d9d6;background:#ffffff;color:#1f201d;font:500 14px 'Instrument Sans',Inter,sans-serif;cursor:pointer">Bewerbung zuschneiden</button>
+</section>
+
+<section class="s3" style="grid-column:span 3;min-width:0;box-sizing:border-box;padding:20px;border-radius:22px;background:#f9f9f9;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:8px"><h2 style="margin:0;font-size:14px;line-height:20px;font-weight:600">Gedächtnis</h2></div>
+<sc-for list="{{memory}}" as="m" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:8px;min-height:63px;box-sizing:border-box;padding:10px 6px 10px 14px;background:#ffffff;border:1px solid #eaeaea;border-radius:14px">
+<div style="flex:1;min-width:0"><div style="font-weight:500">{{m.text}}</div><div style="font-size:12px;line-height:16px;color:#636361">{{m.scope}}</div></div>
+<button type="button" aria-label="Eintrag bearbeiten" style="width:38px;height:38px;flex:none;border-radius:50%;border:0;background:transparent;color:#636361;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19l1-4 9.5-9.5 3 3L9 18l-4 1z"/></svg></button>
+</div>
+</sc-for>
+</section>
+
+<section class="s3" style="grid-column:span 3;min-width:0;box-sizing:border-box;padding:20px;border-radius:22px;background:#f9f9f9;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:8px"><h2 style="margin:0;font-size:14px;line-height:20px;font-weight:600">Freigaben</h2></div>
+<sc-for list="{{levels}}" as="v" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:63px;box-sizing:border-box;padding:10px 14px;background:#ffffff;border:1px solid #eaeaea;border-radius:14px"><span style="font-weight:500">{{v.what}}</span><span style="display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;background:{{v.bg}};color:{{v.ink}};font-size:12px;font-weight:500;white-space:nowrap;flex:none">{{v.rule}}</span></div>
+</sc-for>
+<div style="font-size:12px;line-height:16px;color:#636361">{{lastAction}}</div>
+</section>
+</div>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+renderVals() {
+const pad = (n) => String(n).padStart(2, '0');
+const fmt = (m) => pad(Math.floor(m / 60)) + ':' + pad(m % 60);
+const eur = (n) => n.toFixed(2).replace('.', ',') + ' €';
+const WS = {
+job: { name: 'Job', ch: 'J', bg: '#e2ebf6', ink: '#1e3a5f', dot: '#5b8bd0' },
+selb: { name: 'Selbstständigkeit', ch: 'S', bg: '#f6e3e6', ink: '#5f1e2c', dot: '#d0657a' },
+priv: { name: 'Privat', ch: 'P', bg: '#e1f0e6', ink: '#1d4a2c', dot: '#4fa36a' }
+};
+const PX = 36, START = 8 * 60;
+
+// Termine: eine Quelle für Kacheln, Raster und Konfliktzeile
+const raw = [
+{ id: 'job', ev: [ { t: 'Daily', a: 540, b: 570 }, { t: 'Sprint Planning', a: 630, b: 720 }, { t: 'Release-Review', a: 840, b: 900 } ] },
+{ id: 'selb', ev: [ { t: 'Angebot schreiben', a: 780, b: 840 }, { t: 'Kundencall', a: 930, b: 990 } ] },
+{ id: 'priv', ev: [ { t: 'Kontrolltermin', a: 660, b: 720 } ] }
+];
+const all = [];
+raw.forEach((l) => l.ev.forEach((e) => all.push({ lane: l.id, t: e.t, a: e.a, b: e.b })));
+let conflict = null;
+for (let i = 0; i < all.length; i++) {
+for (let j = i + 1; j < all.length; j++) {
+const x = all[i], y = all[j];
+if (x.lane !== y.lane && x.a < y.b && y.a < x.b) {
+conflict = { x, y, from: Math.max(x.a, y.a), to: Math.min(x.b, y.b) };
+x.hit = true; y.hit = true;
+}
+}
+}
+const lanes = raw.map((l) => ({
+name: WS[l.id].name, ch: WS[l.id].ch, bg: WS[l.id].bg, ink: WS[l.id].ink,
+events: all.filter((e) => e.lane === l.id).map((e) => ({
+label: fmt(e.a) + ' ' + e.t,
+top: Math.round((e.a - START) / 60 * PX) + 1,
+h: Math.round((e.b - e.a) / 60 * PX) - 2,
+bg: WS[l.id].bg, ink: WS[l.id].ink,
+ring: e.hit ? '#b42318' : 'transparent'
+}))
+}));
+const hours = [];
+for (let h = 8; h < 17; h++) hours.push(pad(h) + ':00');
+
+let greeting = 'Guten Morgen, der Nutzer. Heute überschneidet sich nichts.';
+let conf = { title: '', detail: '', action: '' };
+if (conflict) {
+greeting = 'Guten Morgen, der Nutzer. Um ' + fmt(conflict.from) + ' überschneiden sich zwei Termine.';
+const mover = conflict.x.lane === 'priv' ? conflict.x : conflict.y;
+const keep = mover === conflict.x ? conflict.y : conflict.x;
+const d = mover.b - mover.a;
+let slot = null;
+for (let s = conflict.to; s + d <= 17 * 60 && slot === null; s += 30) {
+const busy = all.some((e) => e !== mover && e.a < s + d && s < e.b);
+if (!busy) slot = s;
+}
+conf = {
+title: 'Überschneidung ' + fmt(conflict.from) + '–' + fmt(conflict.to) + ': ' + keep.t + ' (' + WS[keep.lane].name + ') und ' + mover.t + ' (' + WS[mover.lane].name + ')',
+detail: slot !== null ? 'Um ' + fmt(slot) + '–' + fmt(slot + d) + ' ist in allen drei Kalendern nichts eingetragen.' : 'Heute ist kein gemeinsamer freier Block mehr offen.',
+action: slot !== null ? mover.t + ' auf ' + fmt(slot) + ' verschieben' : 'Alternativen suchen'
+};
+}
+
+const tasks = [
+{ ws: 'job', title: 'Review: Blazor-Filterkomponente', meta: 'GitHub-Issue · Zyklus: fällig heute', due: true },
+{ ws: 'job', title: 'GraphQL-Schemaänderung abschätzen', meta: 'GitHub-Issue · Zyklus: diese Woche', due: false },
+{ ws: 'selb', title: 'Angebot Shopify-Relaunch fertigstellen', meta: 'aus Kundenmail · Fokusblock 13:00', due: true },
+{ ws: 'selb', title: 'Rechnung aus Zeiteinträgen versenden', meta: 'Entwurf liegt bereit', due: false },
+{ ws: 'priv', title: 'Bewerbungsfotos auswählen', meta: 'Unterlagen', due: false }
+].map((t) => ({ title: t.title, meta: t.meta, due: t.due, ws: WS[t.ws].name, bg: WS[t.ws].bg, ink: WS[t.ws].ink }));
+
+const NEG = { bg: '#fdecea', ink: '#7a1d14' }, POS = { bg: '#dcfae5', ink: '#04250e' };
+const deadlines = [
+{ title: 'Haaranalyse (MPU-Nachweis)', open: true, short: 'Haaranalyse', state: 'Termin fehlt', note: 'bald fällig' },
+{ title: 'Kontrolltermin nach OP', open: true, short: 'Kontrolltermin', state: 'Nachfragen', note: 'kein Folgetermin' },
+{ title: 'USt-Voranmeldung', open: false, short: 'USt', state: 'Im Kalender', note: '10. Dezember' }
+].map((d) => ({ title: d.title, open: d.open, short: d.short, state: d.state, note: d.note, bg: d.open ? NEG.bg : POS.bg, ink: d.open ? NEG.ink : POS.ink }));
+const open = deadlines.filter((d) => d.open);
+
+const mails = [
+{ label: 'Bewerbung und Kunden', count: 9, note: 'bleibt unangetastet' },
+{ label: 'Rechnungen und Belege', count: 3, note: 'wird abgelegt' },
+{ label: 'Newsletter', count: 12, note: '3 Abmeldungen vorgeschlagen' }
+];
+const mailTotal = mails.reduce((s, m) => s + m.count, 0);
+
+const models = [
+{ name: 'Haiku', calls: 31, col: '#1b6e66', use: 'Planen, Sortieren' },
+{ name: 'Sonnet', calls: 15, col: '#1f201d', use: 'Code, Entwürfe' },
+{ name: 'Opus', calls: 4, col: '#8c8c88', use: 'Architektur' }
+];
+const calls = models.reduce((s, m) => s + m.calls, 0);
+models.forEach((m) => { m.pct = Math.round(m.calls / calls * 100); });
+const spent = 2.4, limit = 5;
+
+const nav = [
+['Heute', 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'],
+['Kalender', 'M5.5 4.5h13A2.5 2.5 0 0121 7v11.5a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 18.5V7a2.5 2.5 0 012.5-2.5zM3 9.5h18M8 3v3M16 3v3'],
+['Aufgaben', 'M6.5 3.5h11a3 3 0 013 3v11a3 3 0 01-3 3h-11a3 3 0 01-3-3v-11a3 3 0 013-3zM8 12.5l3 3 5-6'],
+['Mails', 'M5 5h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2zM3.5 7l8.5 6 8.5-6'],
+['Fristen', 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7.5V12l3 2'],
+['Rechnungen', 'M6 3h12v18l-3-2-3 2-3-2-3 2V3zM9 8h6M9 12h6'],
+['Unterlagen', 'M3 7a2 2 0 012-2h4l2 2.5h8a2 2 0 012 2V18a2 2 0 01-2 2H5a2 2 0 01-2-2V7z'],
+['Stellen', 'M5 7h14a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9a2 2 0 012-2zM9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7M3 12.5h18']
+].map((n, i) => ({ label: n[0], d: n[1], bg: i === 0 ? '#eeeeec' : 'transparent', ink: '#1f201d', weight: i === 0 ? 500 : 400 }));
+
+const jobs = [
+{ title: '[STELLE] bei [FIRMA]', note: 'Passt zu deinem Profil' },
+{ title: '[STELLE] bei [FIRMA]', note: 'Passt zu deinem Profil' },
+{ title: '[STELLE] bei [FIRMA]', note: 'Passt zu deinem Profil' }
+];
+
+return {
+greeting,
+subline: 'Dienstag, 3. November. Dein ruhigster Block ist 08:00–09:00, davor ist noch nichts eingetragen.',
+prompts: ['Woche planen', 'Wochenreview', 'Was ist liegen geblieben?'],
+tiles: [
+{ label: 'Aufgaben', value: String(tasks.length), caption: tasks.filter((t) => t.due).length + ' davon heute fällig' },
+{ label: 'Termine', value: String(all.length), caption: conflict ? '1 Überschneidung um ' + fmt(conflict.from) : 'keine Überschneidung' },
+{ label: 'Offene Fristen', value: String(open.length), caption: open.map((d) => d.short).join(', ') },
+{ label: 'Mails sortiert', value: String(mailTotal), caption: '3 Abmeldungen warten auf dich' }
+],
+nav,
+workspaces: Object.keys(WS).map((k) => WS[k]),
+lanes, hours,
+eventCount: all.length + ' Termine',
+hasConflict: !!conflict,
+conflict: conf,
+deadlines, openDeadlines: open.length,
+mails, mailTotal,
+tasks, taskCount: tasks.length,
+models,
+routerCaption: calls + ' Anfragen heute',
+budget: { label: eur(spent) + ' von ' + eur(limit).replace(',00', ''), pct: Math.round(spent / limit * 100) },
+workHours: '11,5',
+openInvoices: 2,
+jobs, jobCount: jobs.length,
+docs: [
+{ title: 'Lebenslauf', meta: 'Version 3' },
+{ title: 'Anschreiben-Bausteine', meta: '8' },
+{ title: 'Zeugnisse', meta: 'Ordner' }
+],
+memory: [
+{ text: 'Morgenbrief kurz halten', scope: 'Global' },
+{ text: 'Fokusarbeit am liebsten vormittags', scope: 'Global' },
+{ text: 'Kundenanfragen binnen 24 Stunden beantworten', scope: 'Selbstständigkeit' }
+],
+levels: [
+{ what: 'Lesen', rule: 'frei', bg: '#dcfae5', ink: '#04250e' },
+{ what: 'Schreiben', rule: 'mit Bestätigung', bg: '#fffbeb', ink: '#92400e' },
+{ what: 'Senden, Löschen', rule: 'nie automatisch', bg: '#fdecea', ink: '#7a1d14' }
+],
+lastAction: 'Zuletzt: 07:02 Morgenbrief erstellt (Haiku)'
+};
+}
+}
+</script>
+</body>
+</html>

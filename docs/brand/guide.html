@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Harbor OS Style Guide</title>
+<style>
+@font-face{font-family:"Instrument Sans";font-weight:400;src:url("fonts/instrument-sans-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:500;src:url("fonts/instrument-sans-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:600;src:url("fonts/instrument-sans-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;src:url("fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;src:url("fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2")}
+
+@page { size: A4 landscape; margin: 0; }
+
+:root {
+  --ink: #121726;
+  --paper: #f3f5fa;
+  --white: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #f7f8fc;
+  --line: #e4e8f1;
+  --muted: #687089;
+  --blue: #2f62f0;
+  --blue-soft: #e8eeff;
+  --ok: #1f9d55;
+  --warn: #c27a00;
+  --bad: #d23c3c;
+  --job: #dbe6ff; --job-ink: #2c4a9a;
+  --self: #f8e1e4; --self-ink: #93364a;
+  --priv: #dcf1e2; --priv-ink: #23663b;
+  --f-ui: "Instrument Sans", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: var(--f-ui); color: var(--ink); background: var(--white); font-size: 12.5px; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.page {
+  width: 297mm; height: 210mm; position: relative; overflow: hidden;
+  padding: 16mm 18mm 16mm 18mm; background: var(--white);
+  page-break-after: always; break-after: page;
+  display: flex; flex-direction: column; gap: 6mm;
+}
+.page:last-child { page-break-after: auto; }
+.page.paper { background: var(--paper); }
+.page.dark { background: var(--ink); color: #e9edf7; }
+
+.kicker { font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.dark .kicker { color: #9aa3bb; }
+h1 { font-size: 34px; font-weight: 500; letter-spacing: -.01em; margin: 0; line-height: 1.1; }
+h2 { font-size: 20px; font-weight: 500; margin: 0; letter-spacing: -.005em; }
+h3 { font-size: 13px; font-weight: 600; margin: 0 0 4px; }
+p { margin: 0; max-width: 150mm; }
+.lead { font-size: 15px; line-height: 1.5; color: var(--muted); max-width: 170mm; }
+.dark .lead { color: #9aa3bb; }
+.mono { font-family: var(--f-mono); font-size: 10.5px; }
+.grid { display: grid; gap: 5mm; }
+.g2 { grid-template-columns: 1fr 1fr; }
+.g3 { grid-template-columns: 1fr 1fr 1fr; }
+.g4 { grid-template-columns: repeat(4, 1fr); }
+.panel { border: 1px solid var(--line); border-radius: 4mm; padding: 5mm; background: var(--panel); }
+.foot { position: absolute; left: 18mm; right: 18mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 9px; color: var(--muted); }
+.dark .foot { color: #6a7390; }
+
+/* Logo */
+.mark-svg { display: block; }
+.lockup { display: flex; align-items: center; gap: 4mm; }
+.wordmark { font-weight: 600; letter-spacing: .24em; font-size: 22px; line-height: 1; }
+
+/* Farben */
+.swatch { border-radius: 4mm; overflow: hidden; border: 1px solid var(--line); }
+.swatch .c { height: 30mm; padding: 4mm; display: flex; flex-direction: column; justify-content: flex-end; }
+.swatch .c b { font-weight: 600; font-size: 13px; }
+.swatch .c span { font-family: var(--f-mono); font-size: 10px; opacity: .85; }
+.swatch .meta { padding: 3mm 4mm; font-size: 10.5px; color: var(--muted); background: var(--white); }
+.swatch .meta b { color: var(--ink); font-weight: 500; }
+table { width: 100%; border-collapse: collapse; font-size: 11px; }
+th, td { text-align: left; padding: 2.2mm 2mm; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { font-weight: 500; color: var(--muted); font-size: 10px; letter-spacing: .04em; text-transform: uppercase; }
+td.num, th.num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; text-align: right; }
+.pill { display: inline-block; font-size: 10px; padding: 1px 7px; border-radius: 999px; font-weight: 500; }
+.ok-t { color: var(--ok); } .warn-t { color: var(--warn); } .bad-t { color: var(--bad); }
+
+/* Typo */
+.scale > div { display: flex; align-items: baseline; gap: 6mm; border-bottom: 1px solid var(--line); padding: 1.6mm 0; }
+.scale .spec { width: 42mm; font-family: var(--f-mono); font-size: 9.5px; color: var(--muted); flex: none; }
+
+/* Komponenten */
+.btn { display: inline-flex; align-items: center; height: 10mm; padding: 0 5mm; border-radius: 2.5mm; font-weight: 600; font-size: 12px; border: 1px solid var(--line); background: var(--white); }
+.btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn.ghost { background: transparent; }
+.field { height: 10mm; border: 1px solid var(--line); border-radius: 2.5mm; background: var(--panel-2); display: flex; align-items: center; padding: 0 4mm; color: var(--muted); font-size: 12px; }
+.chip { display: inline-block; font-size: 10.5px; padding: 1px 8px; border-radius: 999px; }
+.nametag { display: inline-block; background: rgba(14,18,30,.62); color: #fff; border-radius: 6px; padding: 4px 9px 5px; font-size: 11.5px; line-height: 1.2; }
+.nametag .n { display: flex; gap: 6px; align-items: center; font-weight: 600; }
+.nametag .s { display: block; font-family: var(--f-mono); font-size: 10px; opacity: .72; margin-top: 2px; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.approval { border: 1px solid var(--line); border-radius: 4mm; padding: 4mm; background: var(--white); }
+.approval .row { display: grid; grid-template-columns: 6mm 1fr auto; gap: 3mm; align-items: center; padding: 2mm 0; font-size: 11px; border-bottom: 1px solid var(--line); }
+.approval .row:last-child { border-bottom: 0; }
+.empty { border: 1px dashed #d4dae6; border-radius: 3mm; padding: 4mm; color: var(--muted); font-size: 11px; }
+.empty b { color: var(--ink); font-weight: 500; display: block; margin-bottom: 1mm; font-size: 12px; }
+
+.dont { border: 1px solid #f1c9c9; border-radius: 3mm; padding: 3mm; font-size: 10.5px; background: #fff7f7; }
+.do { border: 1px solid #cfe7d8; border-radius: 3mm; padding: 3mm; font-size: 10.5px; background: #f6fbf8; }
+.tag-do { font-weight: 600; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+.do .tag-do { color: var(--ok); } .dont .tag-do { color: var(--bad); }
+</style>
+</head>
+<body>
+
+<!-- 1 Titel -->
+<section class="page dark">
+  <div class="kicker">Style Guide · Version 1.0 · November 2026</div>
+  <div style="margin-top:auto">
+    <div class="lockup">
+      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#f3f5fa"/><path d="M32 40 L14 18" stroke="#2f62f0" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".55"/><path d="M32 40 L50 18" stroke="#2f62f0" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".55"/><path d="M12 46 H52" stroke="#121726" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="32" cy="40" r="6" fill="#2f62f0"/><circle cx="32" cy="40" r="2.2" fill="#121726"/></svg>
+      <div class="wordmark">HARBOR OS</div>
+    </div>
+    <h1 style="font-size:58px;margin-top:12mm;max-width:200mm;line-height:1.05">Der sichere Hafen für Arbeit und Leben.</h1>
+    <p class="lead" style="margin-top:6mm;color:#9aa3bb">Ein persönlicher Assistent, der Abläufe ruhig überblickt, Schreibaktionen erst nach Freigabe ausführt und im Privaten beim Wachsen hilft.</p>
+  </div>
+  <div class="foot"><span>Harbor OS</span><span>1 / 11</span></div>
+</section>
+
+<!-- 2 Idee -->
+<section class="page">
+  <div class="kicker">01 · Idee</div>
+  <h2>Was Harbor OS ist</h2>
+  <p class="lead">Harbor OS ist der Hafen für deine Arbeit und dein Leben. Wie ein Hafenmeister sieht es alle Schiffe, weiß, wo sie liegen, und lässt nichts ohne Freigabe ein- oder auslaufen. Du entscheidest, was es tun darf.</p>
+  <div class="grid g3" style="margin-top:4mm">
+    <div class="panel"><h3>Getrennt</h3><p>Job, Selbstständigkeit und Privat sind getrennte Bereiche. Inhalte wandern nie von einem in den anderen. Nur Zeitblöcke sind übergreifend.</p></div>
+    <div class="panel"><h3>Freigegeben</h3><p>Lesen ist frei. Schreiben braucht ein Ja. Senden und Löschen passieren nie von selbst.</p></div>
+    <div class="panel"><h3>Im Gleichgewicht</h3><p>Arbeit und Leben gehören zusammen. Der Privatbereich hilft beim Wachsen, ohne Druck und ohne Diagnosen.</p></div>
+  </div>
+  <div class="foot"><span>Harbor OS · Style Guide</span><span>2 / 11</span></div>
+</section>
+
+<!-- 3 Logo -->
+<section class="page paper">
+  <div class="kicker">02 · Logo</div>
+  <h2>Das Leuchtfeuer</h2>
+  <p class="lead" style="max-width:200mm">Das Zeichen zeigt ein Leuchtfeuer: ein Punkt mit zwei Strahlen über dem Horizont. Ein Hafen hat so ein Licht, damit Schiffe den Weg finden. Unter 32 px zeigt Harbor OS eine vereinfachte Variante ohne Strahlen, für Browser-Tab und Icons.</p>
+  <div class="grid" style="grid-template-columns: 1.3fr 1fr 1fr; align-items:stretch; margin-top:3mm">
+    <div class="panel" style="display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6mm;padding:10mm">
+      <div class="lockup">
+        <svg width="72" height="72" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#121726"/><path d="M32 40 L14 18" stroke="#8fb0ff" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".55"/><path d="M32 40 L50 18" stroke="#8fb0ff" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".55"/><path d="M12 46 H52" stroke="#f3f5fa" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="32" cy="40" r="6" fill="#2f62f0"/><circle cx="32" cy="40" r="2.2" fill="#f3f5fa"/></svg>
+        <div class="wordmark" style="font-size:26px">HARBOR OS</div>
+      </div>
+      <div class="mono" style="color:var(--muted)">Hauptlogo: Zeichen links, Wortmarke rechts, Abstand = Breite des Leuchtpunkts × 3</div>
+    </div>
+    <div class="panel" style="background:var(--ink);border-color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4mm">
+      <svg width="54" height="54" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#f3f5fa"/><path d="M32 40 L14 18" stroke="#2f62f0" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".55"/><path d="M32 40 L50 18" stroke="#2f62f0" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".55"/><path d="M12 46 H52" stroke="#121726" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="32" cy="40" r="6" fill="#2f62f0"/><circle cx="32" cy="40" r="2.2" fill="#121726"/></svg>
+      <div class="mono" style="color:#9aa3bb">Umkehrung auf Dunkel</div>
+    </div>
+    <div class="panel" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4mm">
+      <div style="display:flex;gap:4mm;align-items:flex-end">
+        <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#121726"/><path d="M32 40 L14 18" stroke="#8fb0ff" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".55"/><path d="M32 40 L50 18" stroke="#8fb0ff" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".55"/><path d="M12 46 H52" stroke="#f3f5fa" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="32" cy="40" r="6" fill="#2f62f0"/><circle cx="32" cy="40" r="2.2" fill="#f3f5fa"/></svg>
+        <svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#121726"/><path d="M32 40 L14 18" stroke="#8fb0ff" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".55"/><path d="M32 40 L50 18" stroke="#8fb0ff" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".55"/><path d="M12 46 H52" stroke="#f3f5fa" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="32" cy="40" r="6" fill="#2f62f0"/><circle cx="32" cy="40" r="2.2" fill="#f3f5fa"/></svg>
+        <svg width="16" height="16" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#121726"/><path d="M10 44 H54" stroke="#f3f5fa" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="32" cy="30" r="10" fill="#2f62f0"/><circle cx="32" cy="30" r="4" fill="#f3f5fa"/></svg>
+      </div>
+      <div class="mono" style="color:var(--muted)">Kleinste Größe: 16 px, vereinfachte Variante ohne Strahlen</div>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:2mm">
+    <div class="dont"><div class="tag-do">Nicht</div>Den Horizont nicht drehen, kippen oder in einen Verlauf tauchen.</div>
+    <div class="dont"><div class="tag-do">Nicht</div>Den Leuchtpunkt nicht in eine andere Farbe setzen als Blau.</div>
+    <div class="dont"><div class="tag-do">Nicht</div>Keinen Schatten, Glow oder Rahmen um das Zeichen legen.</div>
+  </div>
+  <div class="foot"><span>Harbor OS · Style Guide</span><span>3 / 11</span></div>
+</section>
+
+<!-- 4 Farben -->
+<section class="page">
+  <div class="kicker">03 · Farben</div>
+  <h2>Primärpalette</h2>
+  <div class="grid g4" style="grid-template-columns:repeat(4,1fr)">
+    <div class="swatch"><div class="c" style="background:#121726;color:#f3f5fa"><b>Ink</b><span>#121726</span></div><div class="meta"><b>Text und Logo.</b> Dunkle Flächen, Leitsatz.</div></div>
+    <div class="swatch"><div class="c" style="background:#f3f5fa;color:#121726"><b>Paper</b><span>#f3f5fa</span></div><div class="meta"><b>Seitenhintergrund.</b> Ruhige, helle Fläche.</div></div>
+    <div class="swatch"><div class="c" style="background:#2f62f0;color:#fff"><b>Stellblau</b><span>#2f62f0</span></div><div class="meta"><b>Akzent.</b> Primärbutton, Auswahl, Leuchtpunkt. Unter 5 % der Fläche.</div></div>
+    <div class="swatch"><div class="c" style="background:#ffffff;color:#121726"><b>Weiß</b><span>#ffffff</span></div><div class="meta"><b>Panels.</b> Karten und Eingabefelder.</div></div>
+  </div>
+  <div class="grid g3" style="grid-template-columns:1fr 1fr 1fr;margin-top:2mm">
+    <div class="panel"><h3>Status</h3>
+      <div style="display:flex;gap:4mm;margin-top:2mm;font-size:11px"><span><span class="dot" style="background:#1f9d55"></span> Gut <span class="mono" style="color:var(--muted)">#1f9d55</span></span></div>
+      <div style="display:flex;gap:4mm;margin-top:2mm;font-size:11px"><span><span class="dot" style="background:#c27a00"></span> Achtung <span class="mono" style="color:var(--muted)">#c27a00</span></span></div>
+      <div style="display:flex;gap:4mm;margin-top:2mm;font-size:11px"><span><span class="dot" style="background:#d23c3c"></span> Fehler <span class="mono" style="color:var(--muted)">#d23c3c</span></span></div>
+      <p style="margin-top:3mm;font-size:10.5px;color:var(--muted)">Rot nur für den fehlerhaften Fakt, nie als Dekoration.</p>
+    </div>
+    <div class="panel"><h3>Dunkler Modus</h3>
+      <table>
+        <tr><td>Panel</td><td class="num">#141a28</td></tr>
+        <tr><td>Text</td><td class="num">#e9edf7</td></tr>
+        <tr><td>Akzent</td><td class="num">#6d93ff</td></tr>
+        <tr><td>Boden</td><td class="num">#0d111b</td></tr>
+      </table>
+    </div>
+    <div class="panel"><h3>Verwendung</h3>
+      <p style="font-size:11px">Ein gefüllter Primärbutton je Bildschirm. Farbe trägt Bedeutung, nie allein: Status steht zusätzlich als Text oder Symbol.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Harbor OS · Style Guide</span><span>4 / 11</span></div>
+</section>
+
+<!-- 5 Kontrast -->
+<section class="page paper">
+  <div class="kicker">04 · Kontrast</div>
+  <h2>Was lesbar ist, und was nicht</h2>
+  <p class="lead" style="max-width:200mm">Jede Textfarbe ist gegen ihren Hintergrund gemessen (WCAG-Kontrast). Mindestens 4,5 zu 1 für Fließtext. Wo eine Farbe darunter liegt, steht sie nur als Fläche oder Symbol, nicht als Text.</p>
+  <div class="grid" style="grid-template-columns:1.25fr 1fr;margin-top:2mm">
+    <div class="panel" style="padding:3mm 5mm">
+      <table>
+        <thead><tr><th>Paarung</th><th>Vorder</th><th>Hinter</th><th class="num">Verhältnis</th><th>Einstufung</th></tr></thead>
+        <tbody>
+          <tr><td>Text auf Paper</td><td class="mono">#121726</td><td class="mono">#f3f5fa</td><td class="num">16,4</td><td class="ok-t">Gut</td></tr>
+          <tr><td>Gedämpfter Text auf Weiß</td><td class="mono">#687089</td><td class="mono">#ffffff</td><td class="num">4,9</td><td class="ok-t">Gut</td></tr>
+          <tr><td>Weiß auf Stellblau</td><td class="mono">#ffffff</td><td class="mono">#2f62f0</td><td class="num">5,1</td><td class="ok-t">Gut</td></tr>
+          <tr><td>Fehler als Text</td><td class="mono">#d23c3c</td><td class="mono">#ffffff</td><td class="num">4,7</td><td class="ok-t">Gut</td></tr>
+          <tr><td>Gut als Text</td><td class="mono">#1f9d55</td><td class="mono">#ffffff</td><td class="num">3,5</td><td class="warn-t">Nur groß</td></tr>
+          <tr><td>Achtung als Text</td><td class="mono">#c27a00</td><td class="mono">#ffffff</td><td class="num">3,5</td><td class="warn-t">Nur groß</td></tr>
+          <tr><td>Gedämpft hell auf Weiß</td><td class="mono">#9aa1b5</td><td class="mono">#ffffff</td><td class="num">2,6</td><td class="bad-t">Nicht als Text</td></tr>
+          <tr><td>Gold als Text</td><td class="mono">#c9a227</td><td class="mono">#ffffff</td><td class="num">2,4</td><td class="bad-t">Nicht als Text</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel" style="display:flex;flex-direction:column;gap:3mm">
+      <h3>Konsequenz für die Oberfläche</h3>
+      <p style="font-size:11px">Statusfarben bekommen einen hellen Hintergrund mit dunkler Tinte, wie die Workspace-Chips. So erreicht Text in Statusfarbe die 4,5 zu 1.</p>
+      <div style="display:flex;gap:3mm;flex-wrap:wrap;margin-top:1mm">
+        <span class="chip" style="background:#dcf1e2;color:#1f6b3b">Gut</span>
+        <span class="chip" style="background:#fbf0d9;color:#7a4b00">Achtung</span>
+        <span class="chip" style="background:#fbe3e3;color:#9a2222">Fehler</span>
+      </div>
+      <p style="font-size:10.5px;color:var(--muted);margin-top:auto">Hinweis zum Prototyp: Die Bereichsüberschriften dort nutzen die gedämpfte Hellfarbe. Das ist für Harbor OS-Oberflächen zu hell und wird vor der Umsetzung nachgezogen.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Harbor OS · Style Guide</span><span>5 / 11</span></div>
+</section>
+
+<!-- 6 Workspaces und Squad -->
+<section class="page">
+  <div class="kicker">05 · Workspaces und Squad</div>
+  <h2>Drei Bereiche, sieben Agenten</h2>
+  <div class="grid g3" style="margin-top:2mm">
+    <div class="panel">
+      <div style="display:flex;align-items:center;gap:3mm"><span style="width:9mm;height:9mm;border-radius:2.5mm;background:var(--job);color:var(--job-ink);display:grid;place-items:center;font-weight:600">J</span><h3 style="margin:0">Job</h3></div>
+      <p style="margin-top:3mm;font-size:11px">Arbeit beim Arbeitgeber. Blaue Identität, nur für Initialen und Chips.</p>
+      <div style="margin-top:3mm;display:flex;gap:2mm"><span class="chip" style="background:var(--job);color:var(--job-ink)">Job</span><span class="mono" style="color:var(--muted)">#dbe6ff / #2c4a9a</span></div>
+    </div>
+    <div class="panel">
+      <div style="display:flex;align-items:center;gap:3mm"><span style="width:9mm;height:9mm;border-radius:2.5mm;background:var(--self);color:var(--self-ink);display:grid;place-items:center;font-weight:600">S</span><h3 style="margin:0">Selbstständigkeit</h3></div>
+      <p style="margin-top:3mm;font-size:11px">Agentur und Kunden. Rosé Identität.</p>
+      <div style="margin-top:3mm;display:flex;gap:2mm"><span class="chip" style="background:var(--self);color:var(--self-ink)">Selbstständig</span><span class="mono" style="color:var(--muted)">#f8e1e4 / #93364a</span></div>
+    </div>
+    <div class="panel">
+      <div style="display:flex;align-items:center;gap:3mm"><span style="width:9mm;height:9mm;border-radius:2.5mm;background:var(--priv);color:var(--priv-ink);display:grid;place-items:center;font-weight:600">P</span><h3 style="margin:0">Privat</h3></div>
+      <p style="margin-top:3mm;font-size:11px">Persönliches, Journal und Alltag. Grüne Identität.</p>
+      <div style="margin-top:3mm;display:flex;gap:2mm"><span class="chip" style="background:var(--priv);color:var(--priv-ink)">Privat</span><span class="mono" style="color:var(--muted)">#dcf1e2 / #23663b</span></div>
+    </div>
+  </div>
+  <h3 style="margin-top:5mm">Der Squad</h3>
+  <div class="grid" style="grid-template-columns:repeat(7,1fr);gap:3mm">
+    <div class="panel" style="padding:3mm"><span class="dot" style="background:#c9a227;width:12px;height:12px"></span><div style="font-weight:600;margin-top:2mm">Gold</div><div style="font-size:10px;color:var(--muted)">Lead · Opus</div><div class="mono" style="font-size:9px;color:var(--muted);margin-top:1mm">#c9a227</div></div>
+    <div class="panel" style="padding:3mm"><span class="dot" style="background:#3b6fd8;width:12px;height:12px"></span><div style="font-weight:600;margin-top:2mm">Blue</div><div style="font-size:10px;color:var(--muted)">Builder · Sonnet</div><div class="mono" style="font-size:9px;color:var(--muted);margin-top:1mm">#3b6fd8</div></div>
+    <div class="panel" style="padding:3mm"><span class="dot" style="background:#e08a1e;width:12px;height:12px"></span><div style="font-weight:600;margin-top:2mm">Amber</div><div style="font-size:10px;color:var(--muted)">Scout · Haiku</div><div class="mono" style="font-size:9px;color:var(--muted);margin-top:1mm">#e08a1e</div></div>
+    <div class="panel" style="padding:3mm"><span class="dot" style="background:#e5735c;width:12px;height:12px"></span><div style="font-weight:600;margin-top:2mm">Coral</div><div style="font-size:10px;color:var(--muted)">Design · Sonnet</div><div class="mono" style="font-size:9px;color:var(--muted);margin-top:1mm">#e5735c</div></div>
+    <div class="panel" style="padding:3mm"><span class="dot" style="background:#64748b;width:12px;height:12px"></span><div style="font-weight:600;margin-top:2mm">Slate</div><div style="font-size:10px;color:var(--muted)">Tester · Sonnet</div><div class="mono" style="font-size:9px;color:var(--muted);margin-top:1mm">#64748b</div></div>
+    <div class="panel" style="padding:3mm"><span class="dot" style="background:#7c5cc4;width:12px;height:12px"></span><div style="font-weight:600;margin-top:2mm">Violet</div><div style="font-size:10px;color:var(--muted)">Wächter · Opus</div><div class="mono" style="font-size:9px;color:var(--muted);margin-top:1mm">#7c5cc4</div></div>
+    <div class="panel" style="padding:3mm"><span class="dot" style="background:#e9e4d4;width:12px;height:12px;box-shadow:inset 0 0 0 1px #c9c2ad"></span><div style="font-weight:600;margin-top:2mm">Ivory</div><div style="font-size:10px;color:var(--muted)">Chronist · Haiku</div><div class="mono" style="font-size:9px;color:var(--muted);margin-top:1mm">#e9e4d4</div></div>
+  </div>
+  <p style="margin-top:3mm;font-size:10.5px;color:var(--muted)">Die Kennfarben stehen nur als Punkt oder Figur. Als Textfarbe sind sie zu hell (siehe Kontrast). Im Textbeispiel nimmt Ivory die dunklere Tinte #a0957a.</p>
+  <div class="foot"><span>Harbor OS · Style Guide</span><span>6 / 11</span></div>
+</section>
+
+<!-- 7 Typografie -->
+<section class="page paper">
+  <div class="kicker">06 · Typografie</div>
+  <h2>Zwei Schriften, eine Skala</h2>
+  <div class="grid g2" style="grid-template-columns:1fr 1fr;align-items:start">
+    <div>
+      <div style="font-size:52px;font-weight:500;line-height:1">Instrument Sans</div>
+      <p style="margin-top:4mm;font-size:12px">Für Überschriften, Text und Oberflächen. Gewichte 400, 500 und 600. Zahlen mit tabellarischen Ziffern.</p>
+      <div style="font-size:15px;margin-top:5mm;font-weight:400">Abcdefghijklmnopqrstuvwxyz ÄÖÜäöüß 0123456789</div>
+    </div>
+    <div>
+      <div style="font-family:var(--f-mono);font-size:40px;line-height:1">JetBrains Mono</div>
+      <p style="margin-top:4mm;font-size:12px">Für Daten, Pfade, Ereignisstrom und Schritte im Namensschild. Nie für Fließtext.</p>
+      <div class="mono" style="font-size:13px;margin-top:5mm">11:31:27  Blue  [OK]  #12 Kachel Termine gebaut</div>
+    </div>
+  </div>
+  <div class="scale" style="margin-top:3mm">
+    <div><span class="spec">Titel · 42 · 500</span><span style="font-size:42px;font-weight:500;letter-spacing:-.01em">Die Zentrale</span></div>
+        <div><span class="spec">Abschnitt · 20 / 1.2 · 500</span><span style="font-size:20px;font-weight:500">Heute</span></div>
+    <div><span class="spec">Lead · 15 / 1.5 · 400</span><span style="font-size:15px;color:var(--muted)">Noch keine Aufgaben. Fang mit einer an.</span></div>
+    <div><span class="spec">Text · 14 / 1.45 · 400</span><span style="font-size:14px">Schreib die Aufgabe in den Satz, den du heute schaffen willst.</span></div>
+    <div><span class="spec">Beschriftung · 11 · 600 · Großbuchstaben</span><span style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase">Workspaces</span></div>
+    <div><span class="spec">Daten · 12 / 1.4 · JetBrains Mono</span><span class="mono" style="font-size:12px">docs/wochenreview-kw45.md</span></div>
+  </div>
+  <div class="foot"><span>Harbor OS · Style Guide</span><span>7 / 11</span></div>
+</section>
+
+<!-- 8 Form und Komponenten -->
+<section class="page">
+  <div class="kicker">07 · Komponenten</div>
+  <h2>Bausteine</h2>
+  <div class="grid g2" style="grid-template-columns:1fr 1fr;align-items:start">
+    <div class="panel" style="display:flex;flex-direction:column;gap:5mm">
+      <h3 style="margin:0">Schaltflächen und Eingaben</h3>
+      <div style="display:flex;gap:3mm;align-items:center"><span class="btn primary">Freigeben</span><span class="btn">Ablehnen</span><span class="btn ghost">Später</span></div>
+      <div class="field">Was muss heute passieren?</div>
+      <p style="font-size:10.5px;color:var(--muted)">Ein Primärbutton je Bildschirm. Mindestens 44 px hoch, Radius 10 px. Verben statt „OK“.</p>
+    </div>
+    <div class="panel" style="display:flex;flex-direction:column;gap:4mm">
+      <h3 style="margin:0">Namensschild am Agenten</h3>
+      <div style="display:flex;gap:6mm;align-items:center">
+        <span class="nametag"><span class="n"><span class="dot" style="background:#3b6fd8;width:8px;height:8px"></span>Blue</span><span class="s">#15 · wartet auf dich</span></span>
+        <span class="nametag"><span class="n"><span class="dot" style="background:#e08a1e;width:8px;height:8px"></span>Amber</span><span class="s">#12 · fragt Graph</span></span>
+      </div>
+      <p style="font-size:10.5px;color:var(--muted)">Schwarz mit 62 % Deckkraft, Radius 6 px. Der Schritt steht in Mono. Wartet ein Agent, bekommt das Schild einen Rand in Bernstein.</p>
+    </div>
+    <div class="panel" style="display:flex;flex-direction:column;gap:4mm">
+      <h3 style="margin:0">Chips und Status</h3>
+      <div style="display:flex;gap:3mm;flex-wrap:wrap">
+        <span class="chip" style="background:#dcf1e2;color:#1f6b3b">Gut</span>
+        <span class="chip" style="background:#fbf0d9;color:#7a4b00">Achtung</span>
+        <span class="chip" style="background:#fbe3e3;color:#9a2222">Fehler</span>
+        <span class="chip" style="background:var(--blue-soft);color:var(--blue)">Aktiv</span>
+        <span class="chip" style="border:1px solid var(--line);color:var(--muted)">Nur Privat</span>
+      </div>
+      <p style="font-size:10.5px;color:var(--muted)">Pillenform, 10 px Schrift, Status steht immer als Wort dabei.</p>
+    </div>
+    <div class="panel" style="display:flex;flex-direction:column;gap:4mm">
+      <h3 style="margin:0">Leerzustand</h3>
+      <div class="empty"><b>Noch keine Aufgabe für heute.</b>Schreib eine Aufgabe oben rein. Höchstens fünf Hauptaufgaben, der Rest wartet.</div>
+      <p style="font-size:10.5px;color:var(--muted)">Jeder leere Bereich nennt, was dort erscheint, und den nächsten Schritt. Gestrichelter Rand.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Harbor OS · Style Guide</span><span>8 / 11</span></div>
+</section>
+
+<!-- 9 Freigabe-Karte -->
+<section class="page paper">
+  <div class="kicker">08 · Freigabe</div>
+  <h2>Hand heben, bevor etwas passiert</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;align-items:start;margin-top:2mm">
+    <div>
+      <p class="lead" style="max-width:none">Schreibt ein Agent, legt er eine Karte vor. Du siehst, was er tun will, warum und wie lange es dauert. Erst Freigeben führt den Schritt aus. Senden und Löschen erscheinen nie als Knopf, sie sind gesperrt.</p>
+      <div style="margin-top:6mm;font-size:11px;color:var(--muted)">Ablauf: Prüfen, Freigeben, Ausführen. Jeder Schritt ist als Zahl und als Wort sichtbar.</div>
+    </div>
+    <div class="approval" style="background:var(--white)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3mm"><b style="font-size:13px;font-weight:600">Freigabe</b><span class="chip" style="background:#fbf0d9;color:#7a4b00">wartet</span></div>
+      <div class="row"><span style="width:5mm;height:5mm;border-radius:1.5mm;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-size:9px;font-weight:700">S</span><span>Datei anlegen</span><span class="mono" style="color:var(--muted);font-size:9.5px">docs/wochenreview-kw45.md</span></div>
+      <div class="row"><span style="width:5mm;height:5mm;border-radius:1.5mm;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-size:9px;font-weight:700">S</span><span>Aufgaben verschieben</span><span class="mono" style="color:var(--muted);font-size:9.5px">3 von Di auf Do</span></div>
+      <div class="row" style="opacity:.6"><span style="width:5mm;height:5mm;border-radius:1.5mm;background:var(--line);color:var(--muted);display:grid;place-items:center;font-size:9px">×</span><span>Mail an Kunde senden</span><span class="mono" style="color:var(--muted);font-size:9.5px">gesperrt</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:3mm;margin-top:4mm"><span class="btn" style="justify-content:center">Ablehnen</span><span class="btn primary" style="justify-content:center">Freigeben</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Harbor OS · Style Guide</span><span>9 / 11</span></div>
+</section>
+
+<!-- 10 Oberfläche -->
+<section class="page">
+  <div class="kicker">09 · Oberfläche</div>
+  <h2>So sieht es aus</h2>
+  <p style="font-size:11px;color:var(--muted)">Leerer Zustand, ohne Daten. Ein Bildschirm, drei Bereiche, ein Akzent. Die Oberfläche folgt dem Gerüst aus dem Prototyp.</p>
+  <img src="prototype.png" style="width:100%;border:1px solid var(--line);border-radius:4mm;margin-top:2mm;max-height:128mm;object-fit:cover;object-position:top" alt="Harbor OS Prototyp, leerer Zustand">
+  <div class="foot"><span>Harbor OS · Style Guide</span><span>10 / 11</span></div>
+</section>
+
+<!-- 11 Sprache und Regeln -->
+<section class="page dark">
+  <div class="kicker">10 · Sprache und Regeln</div>
+  <h2 style="color:#fff">So klingt Harbor OS</h2>
+  <div class="grid g2" style="grid-template-columns:1fr 1fr;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:3mm">
+      <div class="do" style="background:#17302a;border-color:#24503f;color:#d6f2e4"><div class="tag-do" style="color:#6fd49a">Ja</div>„Freigeben“ und „Ablehnen“ auf den Knöpfen. „Noch keine Aufgabe für heute.“</div>
+      <div class="do" style="background:#17302a;border-color:#24503f;color:#d6f2e4"><div class="tag-do" style="color:#6fd49a">Ja</div>Aktive Sätze. Sagen, was passiert und warum.</div>
+      <div class="dont" style="background:#2a1a1f;border-color:#5a2a33;color:#f3d6dc"><div class="tag-do" style="color:#ff8c8c">Nein</div>„Herzlich willkommen zurück!“, Emojis, Ausrufezeichen, Lob für Selbstverständliches.</div>
+      <div class="dont" style="background:#2a1a1f;border-color:#5a2a33;color:#f3d6dc"><div class="tag-do" style="color:#ff8c8c">Nein</div>Diagnosen, Schuldgefühle, Serien, die beim Verpassen bestrafen.</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:3mm;font-size:11px;color:#c5cbdc">
+      <p style="max-width:none;color:#c5cbdc"><b style="color:#fff;font-weight:600">Deutsch</b> in allen Oberflächen und Texten. Code-Bezeichner bleiben englisch.</p>
+      <p style="max-width:none;color:#c5cbdc"><b style="color:#fff;font-weight:600">Privat ist ruhig.</b> Im Privatbereich hilft Harbor OS beim Wachsen, aber es erzieht nicht. Keine Diagnosen, und bei Krisenzeichen verweist es auf Menschen.</p>
+      <p style="max-width:none;color:#c5cbdc"><b style="color:#fff;font-weight:600">Eigenständig.</b> Harbor OS übernimmt keine Namen, Logos oder Figuren anderer Produkte. Die Roboter-Figuren im Raum sind eigene Zeichnungen.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Harbor OS · Style Guide · Version 1.0</span><span>11 / 11</span></div>
+</section>
+
+</body>
+</html>

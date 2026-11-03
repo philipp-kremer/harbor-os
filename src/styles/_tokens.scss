@@ -1,0 +1,41 @@
+// Tokens des Stils Studio (docs/design/studio-sheet.md).
+// Liegt in src/styles/_tokens.scss (#1). Ausgabe als CSS-Variablen,
+// damit Theme-Wechsel zur Laufzeit geht und three.js dieselben Werte liest.
+
+$light: (
+  bg: #f3f5fa, wash: #dfe7ff, panel: #ffffff, panel-2: #f7f8fc, line: #e4e8f1,
+  text: #121726, muted: #687089, faint: #9aa1b5, accent: #2f62f0, accent-soft: #e8eeff,
+  ok: #1f9d55, warn: #c27a00, bad: #d23c3c, tag-bg: rgba(14, 18, 30, .62),
+  floor: #f6f7fa, wall: #fbfcfe, wall-edge: #e9ecf3,
+);
+
+$dark: (
+  bg: #0d111b, wash: #16244d, panel: #141a28, panel-2: #192033, line: #242c40,
+  text: #e9edf7, muted: #9aa3bb, faint: #6a7390, accent: #6d93ff, accent-soft: #1c2950,
+  ok: #3fc27a, warn: #e6a43a, bad: #ef6b6b, tag-bg: rgba(5, 8, 15, .72),
+  floor: #1d2333, wall: #222a3d, wall-edge: #2c354b,
+);
+
+$squad: (
+  "gold": #c9a227, "blue": #3b6fd8, "amber": #e08a1e, "coral": #e5735c,
+  "slate": #64748b, "violet": #7c5cc4, "ivory": #e9e4d4,
+);
+
+$radius: (panel: 16px, card: 12px, tag: 6px);
+$font-ui: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+$font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+
+@mixin vars($map) {
+  @each $name, $value in $map { --#{$name}: #{$value}; }
+}
+
+:root {
+  @include vars($light);
+  @each $name, $value in $squad { --squad-#{$name}: #{$value}; }
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { @include vars($dark); color-scheme: dark; }
+}
+:root[data-theme="dark"] { @include vars($dark); color-scheme: dark; }
+
+// Verwendung in Komponenten: var(--panel), map.get($radius, panel)
