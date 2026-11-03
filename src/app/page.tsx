@@ -2,7 +2,8 @@ import { EREIGNIS_LIMIT } from "../domain/ereignisse.ts";
 import { WORKSPACE_KINDS } from "../domain/workspace.ts";
 import type { Todo } from "../domain/todo.ts";
 import { createPool } from "../db/client.ts";
-import { ereignisseFuer, freigabenFuer, schrittenFuer } from "../db/listen.ts";
+import { ereignisseFuer, schrittenFuer } from "../db/listen.ts";
+import { wartendeFuer } from "../db/freigaben.ts";
 import { listeFuer } from "../db/todos.ts";
 import { Startseite, type Daten } from "./Startseite.tsx";
 
@@ -19,11 +20,11 @@ async function laden(): Promise<Daten> {
     try {
       const d: Daten = { ereignisse: [], handzeichen: [], todos: [] };
       for (const w of WORKSPACE_KINDS) {
-        const [ev, st, hz, td] = await Promise.all([ereignisseFuer(pool, w, EREIGNIS_LIMIT), schrittenFuer(pool, w), freigabenFuer(pool, w), listeFuer(pool, w)]);
+        const [ev, st, hz, td] = await Promise.all([ereignisseFuer(pool, w, EREIGNIS_LIMIT), schrittenFuer(pool, w), wartendeFuer(pool, w), listeFuer(pool, w)]);
         const ids = new Set(ev.map((e) => e.id));
         d.ereignisse.push(...ev, ...st.filter((e) => !ids.has(e.id)));
         d.handzeichen.push(...hz);
-        d.todos.push(...td.map((t, i): Todo => ({ id: d.todos.length + i, workspace: w, text: t.text, done: t.erledigt })));
+        d.todos.push(...td.map((t): Todo => ({ id: t.id, workspace: w, text: t.text, done: t.erledigt })));
       }
       return d;
     } finally {

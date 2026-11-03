@@ -1,22 +1,22 @@
 import type { WorkspaceKind } from "./workspace.ts";
 
-// shortcut: nur reine Funktionen auf einer Liste im Speicher. Speicherung (Datenbank) folgt in einem eigenen Schritt von #53.
+// Reine Funktionen auf einer Liste im Speicher, id ist die uuid aus der Datenbank (#63). Die Speicherung steht in src/db/todos.ts.
 // Jede Funktion arbeitet nur im übergebenen Workspace (Isolationsregel, #2).
-export type Todo = { readonly id: number; readonly workspace: WorkspaceKind; readonly text: string; readonly done: boolean };
+export type Todo = { readonly id: string; readonly workspace: WorkspaceKind; readonly text: string; readonly done: boolean };
 
 export const PLAN_LIMIT = 5;
 
 // Leere Eingaben ändern nichts. Die Liste wird nie verändert, sondern neu zurückgegeben.
-export function addTodo(list: readonly Todo[], workspace: WorkspaceKind, text: string, id: number): Todo[] {
+export function addTodo(list: readonly Todo[], workspace: WorkspaceKind, text: string, id: string): Todo[] {
   const clean = text.trim();
   return clean ? [...list, { id, workspace, text: clean, done: false }] : [...list];
 }
 
-export function toggleTodo(list: readonly Todo[], workspace: WorkspaceKind, id: number): Todo[] {
+export function toggleTodo(list: readonly Todo[], workspace: WorkspaceKind, id: string): Todo[] {
   return list.map((t) => (t.workspace === workspace && t.id === id ? { ...t, done: !t.done } : t));
 }
 
-export function removeTodo(list: readonly Todo[], workspace: WorkspaceKind, id: number): Todo[] {
+export function removeTodo(list: readonly Todo[], workspace: WorkspaceKind, id: string): Todo[] {
   return list.filter((t) => !(t.workspace === workspace && t.id === id));
 }
 
