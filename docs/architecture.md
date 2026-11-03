@@ -79,3 +79,7 @@ Wiederkehrende Fristen sind Regeln (`deadline_rule`: Intervall, Vorlauf, Erinner
 ## Tagesplanung und To-do-Liste (#53)
 
 Die To-do-Logik liegt als reine Funktionen in `src/domain/todo.ts`. Aufgaben tragen ihren Workspace, jede Funktion filtert darauf. `planToday` nimmt höchstens fünf offene Hauptaufgaben, der Rest bleibt darunter sichtbar. Nichts erledigt oder löscht sich von selbst. Die Startseite hält die Liste vorerst nur im Speicher, die Speicherung in der Datenbank folgt in einem eigenen Schritt.
+
+## Fokus- und Energieplanung (#14)
+
+`src/domain/fokus.ts` verteilt Aufgaben (Dauer in Minuten, Schwere hoch, mittel, niedrig) auf Zeitfenster `{ start, ende, energie }`. Die Energie (1 bis 5) gibt der Nutzer selbst als Zahl ein, es gibt keine Deutung. Schwere Aufgaben kommen zuerst in die Fenster mit der höchsten Energie, Fenster ohne gültige Energie zählen nicht. Aufgaben werden nie geteilt oder gekürzt: was nicht passt, steht in `rest`. Die Funktionen sind rein, ohne Kalender und ohne Datenbank, eine Migration gibt es nicht.
