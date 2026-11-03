@@ -34,7 +34,7 @@ Regeln:
 ## Arbeitsweise
 
 - Branches, Commits und Releases laufen nach dem Skills-Repository: `<type>/<issue>-<beschreibung>`, Commits `<type>(#<issue>): <beschreibung>`, Autor ausschließlich der Repo-Eigentümer.
-- Styles nur in SCSS (Sass), nie in reinem CSS. Komponenten als `*.module.scss`, Tokens aus `_tokens.scss` als CSS-Variablen (Vorlage `docs/design/studio-tokens.scss`).
+- Styles nur in SCSS (Sass), nie in reinem CSS. Komponenten als `*.module.scss`, Tokens aus `src/styles/_tokens.scss` als CSS-Variablen.
 - Design-Arbeit mit den Skills `design-taste-frontend` und `impeccable`. Die App folgt dem Stil Studio (`docs/design/studio-sheet.md`).
 
 ## Squad
