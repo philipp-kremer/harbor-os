@@ -64,7 +64,11 @@ TypeScript mit Next.js, Postgres mit pgvector, Claude API, three.js für den Rau
 ## Entschieden
 
 - **Ausführung (#4, #5):** Die Agenten laufen als Claude-Code-Sitzungen auf dem eigenen Rechner mit dem normalen Login. Harbor OS startet und beobachtet sie. Es gibt keine API-Keys und keine Euro-Beträge je Aufruf. Das Kostenlimit ist eine Nutzungsanzeige mit Herunterstufen bei hohem Verbrauch. Vor dem Bau der Laufzeit wird geprüft, ob das Abo-Login für ein eigenes Werkzeug zulässig ist.
-- **Datenweg Journal und Reflexion (#46, #49):** Standard ist lokale Verarbeitung auf dem Gerät. Eine Auswertung über die Claude API geht nur nach ausdrücklicher Freigabe je Eintrag.
+- **Datenweg Journal und Reflexion (#46, #49):**
+  - Q1: Journal-Einträge sind verschlüsselt auf dem Gerät gespeichert, mit einem Schlüssel, der nur beim Nutzer liegt. Nie im Klartext in Repos, Logs oder dem Graphen. Wiederherstellung über eine Sicherung, die der Nutzer selbst verwahrt.
+  - Q2: Auswertung nur lokal, mit einem Modell auf dem eigenen Server. Eine Auswertung über Claude ist ausdrücklich nur pro Eintrag freigegeben. Ohne Freigabe findet sie nicht statt.
+  - Q3: Stimmung, Energie und Erledigtes werden als Zahlen ausgewertet, Durchschnitt und Trend, ohne Sprachmodell. Der Assistent zeigt Kurven, er deutet sie nicht.
+  - Q4: Journal-Inhalte gelangen nie in eine Agenten-Sitzung oder ein Transkript. Agenten sehen nur Zahlen aus der Auswertung.
 
 ## Offene Entscheidungen
 

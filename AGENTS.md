@@ -77,3 +77,8 @@ Offene Entscheidungen klären wir mit dem Skill `/grill-me` (installiert aus `ma
 - Fakten, die sich aus Code, Docs oder Umgebung klären lassen, werden selbst recherchiert, nicht gefragt.
 - Entscheidungen trifft der Nutzer. Nach jeder Runde wartet der Agent auf die Antworten.
 
+## Journal
+
+- Journal-Inhalte gelangen nie in eine Agenten-Sitzung, ein Transkript, ein Log, einen Commit oder den Graphen.
+- Agenten bekommen nur Zahlen aus der Auswertung (Durchschnitt, Trend), nie den Text.
+
