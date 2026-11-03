@@ -84,8 +84,8 @@
     "semantic_hash": ""
   },
   "docs/architecture.md": {
-    "mtime": 1793712782.427716,
-    "seen": 1793712794.9533947,
+    "mtime": 1793712796.8437169,
+    "seen": 1793712815.647458,
     "ast_hash": "753cae522430e5e35da414c280141b52",
     "semantic_hash": ""
   },
@@ -408,15 +408,27 @@
     "semantic_hash": ""
   },
   "src/domain/budget.test.ts": {
-    "mtime": 1793712782.427716,
-    "seen": 1793712794.9533558,
+    "mtime": 1793712796.8437169,
+    "seen": 1793712815.6468396,
     "ast_hash": "edd10b2c465f8d8d2c02c9d38811a26e",
     "semantic_hash": ""
   },
   "src/domain/budget.ts": {
-    "mtime": 1793712782.427716,
-    "seen": 1793712794.953357,
+    "mtime": 1793712796.8437169,
+    "seen": 1793712815.646841,
     "ast_hash": "4093b480b8a7d301be92c6b2c5165427",
+    "semantic_hash": ""
+  },
+  "src/domain/router.test.ts": {
+    "mtime": 1793712803.2517173,
+    "seen": 1793712815.6468427,
+    "ast_hash": "1c6246a98dde7a42e87a6c4087ffc3d4",
+    "semantic_hash": ""
+  },
+  "src/domain/router.ts": {
+    "mtime": 1793712803.2517173,
+    "seen": 1793712815.646844,
+    "ast_hash": "14748d3e61de1d28eca5a841d514ade1",
     "semantic_hash": ""
   }
 }
