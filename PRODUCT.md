@@ -32,6 +32,15 @@ Zeigen, was gerade passiert, und der Nutzer die Kontrolle lassen. Schreibaktione
 - **Ehrlich über Kosten.** Modelle und Tagesbudget stehen immer sichtbar.
 - **Sprache:** Deutsch, in Oberflächen und Docs. Code-Bezeichner englisch.
 
+## Ausführung der Agenten (Vorschlag, noch zu bestätigen)
+
+Stellwerk ruft die Claude API nicht mit eigenen API-Keys auf. Die Agenten laufen als Claude-Code-Sitzungen auf dem eigenen Rechner, mit dem normalen Login. Stellwerk startet diese Sitzungen, liest ihre Ereignisse über Hooks und zeigt sie im Raum. Schreibaktionen gehen über eine Freigabe-Karte, die Stellwerk über einen Hook auslöst.
+
+- Jeder Workspace hat seinen eigenen Squad, eigene Räume, eigenen Gedächtnis-Ordner und eigene CLAUDE.md. Sitzungen starten im Ordner des Workspaces, mit einem eigenen Konfigurationsverzeichnis (`CLAUDE_CONFIG_DIR`, vor der Umsetzung prüfen).
+- Job-Agenten laufen nur, wenn der Arbeitgeber es erlaubt (#7).
+- Folge: Es gibt keine Kosten in Euro je Aufruf. Das Kostenlimit (#4, #5) wird zu einer Nutzungsanzeige (Limits, Verbrauch, Herunterstufen bei hohem Verbrauch). Ob das so gewollt ist, bestätigt der Nutzer.
+- Vor dem Bau von Stellwerk-Laufzeit prüfe ich die aktuellen Nutzungsbedingungen, ob ein eigenes Werkzeug die Anmeldung über das Abo nutzen darf. Für den persönlichen Gebrauch von Claude Code auf dem eigenen Rechner ist das der vorgesehene Weg.
+
 ## Stil
 
 Stil Studio, siehe `docs/design/studio-sheet.md`. Prototyp: `docs/design/studio-prototype.html`. Styles in SCSS, Tokens in `_tokens.scss` (#42). Die Figuren des Squads heißen nach Farben und stehen für echte Rollen.
@@ -54,5 +63,6 @@ TypeScript mit Next.js, Postgres mit pgvector, Claude API, three.js für den Rau
 
 ## Offene Entscheidungen
 
+- Ausführung: Claude Code auf dem eigenen Rechner statt API-Keys, und Kostenlimit als Nutzungsanzeige. Bestätigen oder anders festlegen.
 - Datenweg für Journal und Reflexion: rein lokal, oder über die Claude API nach Freigabe je Vorgang. Die Antwort bestimmt, was in #46 und #49 gebaut wird.
 - Ob die Ansicht „Heute“ die Serif-Begrüßung aus `editorial-greeting` behält.

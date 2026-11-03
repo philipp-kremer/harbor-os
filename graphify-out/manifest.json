@@ -78,20 +78,20 @@
     "semantic_hash": ""
   },
   "docs/README.md": {
-    "mtime": 1793707884.4744523,
-    "seen": 1793707908.151012,
-    "ast_hash": "7e0b1244ed451265849f27f3b87246e1",
+    "mtime": 1793708222.528539,
+    "seen": 1793708223.0927556,
+    "ast_hash": "0e03806521a4d317394883c5dcb082ce",
     "semantic_hash": ""
   },
   "docs/architecture.md": {
-    "mtime": 1793707907.5907316,
-    "seen": 1793707908.1510136,
-    "ast_hash": "1f7afb1c0b5da78d9e43a63e557f47f0",
+    "mtime": 1793708222.5283759,
+    "seen": 1793708223.0927572,
+    "ast_hash": "820f12ba63c415eb3c4c1762a9e5c814",
     "semantic_hash": ""
   },
   "docs/backlog.md": {
-    "mtime": 1793707907.5905824,
-    "seen": 1793707908.1510153,
+    "mtime": 1793707910.0285654,
+    "seen": 1793708223.0927591,
     "ast_hash": "942d04bba5986ac3401b256df5dc4dfc",
     "semantic_hash": ""
   },
@@ -204,9 +204,15 @@
     "semantic_hash": ""
   },
   "PRODUCT.md": {
-    "mtime": 1793707907.590812,
-    "seen": 1793707908.1510072,
-    "ast_hash": "06ad20239a4666ee8fd3d3a58b3cbf1c",
+    "mtime": 1793708222.528202,
+    "seen": 1793708223.0927432,
+    "ast_hash": "27c3f20e336af2593f90b07848deefdb",
+    "semantic_hash": ""
+  },
+  "docs/design/stellwerk-leer.html": {
+    "mtime": 1793708204.3864713,
+    "seen": 1793708223.092765,
+    "ast_hash": "2af0977b42139ccd51257da17126a9b2",
     "semantic_hash": ""
   }
 }

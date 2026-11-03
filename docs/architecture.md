@@ -26,6 +26,10 @@ Innerhalb eines Workspaces gibt es frei benannte Räume (Projekte) mit Quellen: 
 
 Jede Aktion landet im Aktionslog: Zeit, Workspace, Agent (Squad-Name), Modell, Kosten.
 
+## Agenten-Ausführung
+
+Stellwerk startet und beobachtet Claude-Code-Sitzungen je Workspace, statt die API mit Schlüsseln aufzurufen. Jeder Workspace hat eigenen Ordner, eigene CLAUDE.md und eigenes Konfigurationsverzeichnis. Hooks melden Ereignisse an den Ereignisstrom (#31) und lösen Freigaben aus (#33). Details und offene Punkte: `PRODUCT.md`.
+
 ## Modell-Router (#4, #5)
 
 Regelbasiert nach Aufgabentyp, später mit Haiku-Klassifizierer. Haiku für Planen, Sortieren, Zusammenfassen, Sonnet als Standard, Opus für Architektur und wichtige Texte. Tagesbudget, Warnung bei 80 %, bei 100 % herunterstufen statt abbrechen.
