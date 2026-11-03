@@ -1,8 +1,137 @@
+"use client";
+
+import { useEffect, useState, type FormEvent } from "react";
+import { WORKSPACE_KINDS, type WorkspaceKind } from "../domain/workspace.ts";
+import { WORKSPACE_LABELS, addTodo, formatDate, greeting, openCount, removeTodo, todosFor, toggleTodo, type Todo } from "./heute.ts";
+import s from "./page.module.scss";
+
 export default function Home() {
+  const [workspace, setWorkspace] = useState<WorkspaceKind>("selbststaendig");
+  // shortcut: Aufgaben liegen nur im Speicher der Seite und sind beim Neuladen weg. Persistenz folgt in #53.
+  const [todos, setTodos] = useState<Todo[]>([]);
+  const [text, setText] = useState("");
+  // Uhrzeit erst im Browser setzen, sonst passt das Server-HTML nicht zur Zeitzone des Nutzers.
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => setNow(new Date()), []);
+
+  const list = todosFor(todos, workspace);
+  const label = WORKSPACE_LABELS[workspace];
+
+  function submit(e: FormEvent) {
+    e.preventDefault();
+    setTodos(addTodo(todos, workspace, text, Date.now() + Math.random()));
+    setText("");
+  }
+
   return (
-    <main>
-      <h1>Harbor OS</h1>
-      <p>Noch ohne Daten. Das Gerüst steht, die Oberfläche folgt in den Issues #12 und #40.</p>
-    </main>
+    <div className={s.wrap}>
+      <header className={s.header}>
+        <div className={s.brand}>
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="#121726" />
+            <path d="M10 44 H54" stroke="#f3f5fa" strokeWidth="7" strokeLinecap="round" fill="none" />
+            <circle cx="32" cy="30" r="10" fill="#2f62f0" />
+            <circle cx="32" cy="30" r="4" fill="#f3f5fa" />
+          </svg>
+          <div>
+            <b>Harbor OS</b>
+            <small>Noch ohne Daten</small>
+          </div>
+        </div>
+        <nav className={s.switch} aria-label="Workspace">
+          {WORKSPACE_KINDS.map((k) => (
+            <button key={k} type="button" aria-pressed={k === workspace} onClick={() => setWorkspace(k)}>
+              {WORKSPACE_LABELS[k]}
+            </button>
+          ))}
+        </nav>
+      </header>
+
+      <main className={s.main}>
+        <section className={s.hello} aria-live="polite">
+          <p>{now ? formatDate(now) : "Heute"}</p>
+          <h1>{now ? greeting(now.getHours()) : "Hallo."}</h1>
+          {list.length === 0 && <p>Noch keine Aufgaben, keine Termine und keine Agenten. Fang mit einer Aufgabe an.</p>}
+        </section>
+
+        <div className={s.grid}>
+          <div className={s.stack}>
+            <section className={s.panel} aria-labelledby="todo-h">
+              <h2 id="todo-h">
+                Heute <span>{openCount(list)} offen</span>
+              </h2>
+              <form className={s.add} onSubmit={submit}>
+                <label htmlFor="todo-in" className="sr-only">Neue Aufgabe</label>
+                <input id="todo-in" value={text} onChange={(e) => setText(e.target.value)} placeholder="Was muss heute passieren?" autoComplete="off" />
+                <button className={s.btn} type="submit">Hinzufügen</button>
+              </form>
+              {list.length === 0 ? (
+                <div className={s.empty}>
+                  <b>Noch keine Aufgabe für heute.</b>
+                  <small>Schreib eine Aufgabe oben rein. Höchstens fünf Hauptaufgaben, der Rest wartet.</small>
+                </div>
+              ) : (
+                <ul className={s.todos}>
+                  {list.map((t) => (
+                    <li key={t.id} className={t.done ? s.done : undefined}>
+                      <label>
+                        <span className="sr-only">{t.text} erledigt</span>
+                        <input type="checkbox" checked={t.done} onChange={() => setTodos(toggleTodo(todos, t.id))} />
+                      </label>
+                      <span>{t.text}</span>
+                      <button type="button" aria-label={`Aufgabe streichen: ${t.text}`} onClick={() => setTodos(removeTodo(todos, t.id))}>✕</button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+
+            <section className={s.panel} aria-labelledby="appr-h">
+              <h2 id="appr-h">Freigaben <span>0 offen</span></h2>
+              <div className={s.empty}>
+                <b>Nichts wartet auf dich.</b>
+                <small>Schreibaktionen der Agenten erscheinen hier als Karten. Senden und Löschen bleiben immer gesperrt.</small>
+              </div>
+            </section>
+          </div>
+
+          <div className={s.stack}>
+            <section className={s.panel} aria-labelledby="team-h">
+              <h2 id="team-h">Agententeam <span>{label}</span></h2>
+              <div className={s.empty}>
+                <b>Noch kein Agent aktiv.</b>
+                <small>Der Squad arbeitet, sobald ein Ziel da ist. Gib ein Ziel ein, zum Beispiel:</small>
+                <code>Website-Relaunch für Kunde planen</code>
+              </div>
+            </section>
+
+            <div className={s.row2}>
+              <section className={s.panel} aria-labelledby="weather-h">
+                <h2 id="weather-h">Wetter</h2>
+                <div className={s.empty}>
+                  <b>Kein Ort festgelegt.</b>
+                  <small>Standort nur auf Wunsch. Sonst gilt Standardort.</small>
+                </div>
+              </section>
+              <section className={s.panel} aria-labelledby="trip-h">
+                <h2 id="trip-h">Nächste Reise</h2>
+                <div className={s.empty}>
+                  <b>Keine Reise geplant.</b>
+                  <small>Eine Reise mit Datum zeigt den Countdown.</small>
+                </div>
+              </section>
+            </div>
+
+            <section className={s.panel} aria-labelledby="spruch-h">
+              <h2 id="spruch-h">Spruch des Tages</h2>
+              <div className={s.empty}>
+                <b>Noch kein eigener Satz.</b>
+                <small>Schreib einen Satz, der dir Mut macht, oder speichere ein Zitat mit Quelle. Abschaltbar.</small>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
   );
 }
