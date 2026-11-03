@@ -48,6 +48,11 @@
 .todos .done span { text-decoration: line-through; color: var(--muted); }
 .todos button { border: 0; background: transparent; color: var(--muted); cursor: pointer; min-height: 44px; min-width: 44px; border-radius: 8px; font-size: 16px; }
 
+.events { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; font-family: var(--font-mono); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.events li { display: grid; grid-template-columns: 12ch minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.events li:last-child { border-bottom: 0; }
+.events time { color: var(--muted); }
+.events span { overflow-wrap: anywhere; }
 
 @media (max-width: 900px) {
   .grid, .row2 { grid-template-columns: minmax(0, 1fr); }
