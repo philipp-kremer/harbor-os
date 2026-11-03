@@ -14,6 +14,7 @@ import { Shell } from "./shell/Shell.tsx";
 import { TopBar, type Ansicht } from "./shell/TopBar.tsx";
 import { Explorer } from "./shell/Explorer.tsx";
 import { GitHubSeite } from "./github/GitHubSeite.tsx";
+import { AnbindungenSeite } from "./anbindungen/AnbindungenSeite.tsx";
 import s from "./page.module.scss";
 
 const SQUAD = ["Gold", "Blue", "Amber", "Coral", "Slate", "Violet", "Ivory"];
@@ -89,6 +90,7 @@ export function Startseite({ ereignisse: EREIGNISSE, handzeichen: HANDZEICHEN, t
   const topbar = <TopBar ansicht={ansicht} onAnsicht={setAnsicht} />;
   const explorer = <Explorer workspace={workspace} onWorkspace={setWorkspace} />;
   if (ansicht === "github") return <GitHubSeite workspace={workspace} onWorkspace={setWorkspace} topbar={topbar} explorer={explorer} />;
+  if (ansicht === "anbindungen") return <AnbindungenSeite topbar={topbar} explorer={explorer} />;
 
   return (
     <Shell
