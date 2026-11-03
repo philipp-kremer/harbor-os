@@ -7,6 +7,7 @@ import { sitzungsBefehl, HINWEIS_GEKUERZT } from "../domain/chat.ts";
 import { ereignisseFor, formatEreignis, type EreignisZeile } from "../domain/ereignisse.ts";
 import { schrittLinie } from "../domain/schritte.ts";
 import { freigabeKarten, type Handzeichen } from "../domain/freigabe-karte.ts";
+import { freigeben, ablehnen } from "./freigabe-actions.ts";
 import { WORKSPACE_LABELS, formatDate, greeting } from "./heute.ts";
 import { Shell } from "./shell/Shell.tsx";
 import { TopBar } from "./shell/TopBar.tsx";
@@ -20,6 +21,15 @@ export type Daten = { ereignisse: EreignisZeile[]; handzeichen: Handzeichen[]; t
 
 export function Startseite({ ereignisse: EREIGNISSE, handzeichen: HANDZEICHEN, todos: anfang }: Daten) {
   const [workspace, setWorkspace] = useState<WorkspaceKind>("selbststaendig");
+  // Die Karten kommen aus der Datenbank. Freigeben und Ablehnen rufen Server Actions, die nur den Zustand setzen, nichts ausführen.
+  const [handzeichen, setHandzeichen] = useState<Handzeichen[]>(HANDZEICHEN);
+  const [freigabeFehler, setFreigabeFehler] = useState("");
+  async function entscheiden(aktion: typeof freigeben, id: string) {
+    const r = await aktion(workspace, id);
+    if (r.ok === false) return setFreigabeFehler(r.fehler);
+    setFreigabeFehler("");
+    setHandzeichen(handzeichen.filter((h) => h.id !== id));
+  }
   // shortcut: Die Aufgaben starten aus der Datenbank, Änderungen auf der Seite bleiben im Speicher. Die Schreibwege stehen in src/db/todos.ts, die Anbindung der Knöpfe folgt.
   const [todos, setTodos] = useState<Todo[]>(anfang);
   const [text, setText] = useState("");
@@ -31,7 +41,7 @@ export function Startseite({ ereignisse: EREIGNISSE, handzeichen: HANDZEICHEN, t
   const { plan, rest } = planToday(todos, workspace);
   const done = list.filter((t) => t.done);
   const label = WORKSPACE_LABELS[workspace];
-  const karten = freigabeKarten(HANDZEICHEN, workspace);
+  const karten = freigabeKarten(handzeichen, workspace);
   const wartend = karten.filter((k) => k.zustand === "wartet").length;
   const ereignisse = ereignisseFor(EREIGNISSE, workspace).map(formatEreignis);
   const agenten = SQUAD.filter((a) => EREIGNISSE.some((e) => e.workspace === workspace && e.agent === a));
@@ -166,6 +176,7 @@ export function Startseite({ ereignisse: EREIGNISSE, handzeichen: HANDZEICHEN, t
         <>
             <section className={s.panel} aria-labelledby="appr-h">
               <h2 id="appr-h">Freigaben <span>{wartend} offen</span></h2>
+              {freigabeFehler && <p role="alert">{freigabeFehler}</p>}
               {karten.length === 0 ? (
                 <div className={s.empty}>
                   <b>Nichts wartet auf dich.</b>
@@ -181,8 +192,8 @@ export function Startseite({ ereignisse: EREIGNISSE, handzeichen: HANDZEICHEN, t
                         <small>Gesperrt: {k.actionKind === "senden" ? "Senden" : "Löschen"} passiert nie automatisch.</small>
                       ) : (
                         <div className={s.actions}>
-                          <button className={s.btn} type="button">Freigeben</button>
-                          <button className={s.btn2} type="button">Ablehnen</button>
+                          <button className={s.btn} type="button" onClick={() => entscheiden(freigeben, k.id)}>Freigeben</button>
+                          <button className={s.btn2} type="button" onClick={() => entscheiden(ablehnen, k.id)}>Ablehnen</button>
                         </div>
                       )}
                     </li>
