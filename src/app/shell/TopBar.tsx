@@ -1,7 +1,7 @@
 import s from "./TopBar.module.scss";
 
-export type Ansicht = "heute" | "github";
-const ANSICHTEN: readonly [Ansicht, string][] = [["heute", "Heute"], ["github", "GitHub"]];
+export type Ansicht = "heute" | "github" | "anbindungen";
+const ANSICHTEN: readonly [Ansicht, string][] = [["heute", "Heute"], ["github", "GitHub"], ["anbindungen", "Anbindungen"]];
 
 type Props = { ansicht?: Ansicht; onAnsicht?: (a: Ansicht) => void };
 
