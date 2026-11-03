@@ -19,7 +19,7 @@ der Nutzer arbeitet beruflich mit .NET, GraphQL und Blazor und kennt Web-Technik
 - **Freigaben:** Lesen frei, Schreiben mit Bestätigung, Senden und Löschen nie automatisch. Jede Aktion kommt ins Aktionslog (Zeit, Workspace, Modell, Kosten).
 - **Gedächtnis:** strukturierte Einträge je Workspace (sichtbar, editierbar) plus Vektorsuche über Dokumente und Mails.
 - **Styles:** SCSS (Sass), nie reines CSS (#42).
-- **Stack-Vorschlag:** Next.js (TypeScript), Postgres mit pgvector, Claude API mit Tool Use, Anbindungen über OAuth oder MCP je Workspace. Offen: .NET statt TypeScript wäre möglich.
+- **Stack (entschieden):** TypeScript mit Next.js, Postgres mit pgvector, Claude API mit Tool Use, Anbindungen über OAuth oder MCP je Workspace. Three.js für den Raum. Umsetzung in #1.
 - **Newsletter-Abmeldung** nur als Vorschlag mit Bestätigung. Bewerbungs-Mails werden nie automatisch archiviert.
 - **Sensible Daten** (Gesundheit, Fristen, Nachweise): verschlüsselt speichern, nicht an Dritttools geben, nicht in andere Workspaces.
 - **LinkedIn:** keine offene API für Jobsuche und Bewerbungsstatus. Weg über LinkedIn-Mails (Job-Alerts, Bestätigungen) und Daten-Export. Browser-Automatisierung erst nach Prüfung der Nutzungsbedingungen.

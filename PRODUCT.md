@@ -32,8 +32,11 @@ Stil Studio, siehe `docs/design/studio-sheet.md`. Prototyp: `docs/design/studio-
 - Keine automatische Newsletter-Abmeldung und keine automatische Archivierung von Bewerbungs-Mails.
 - Kein Ersatz für ein Projektmanagement-Tool des Arbeitgebers.
 
+## Stack
+
+TypeScript mit Next.js, Postgres mit pgvector, Claude API, three.js für den Raum.
+
 ## Offene Entscheidungen
 
 - Produktname (noch „Assistent“, Arbeitsname).
-- TypeScript oder .NET als Stack.
 - Ob die Ansicht „Heute“ die Serif-Begrüßung aus `editorial-greeting` behält.
