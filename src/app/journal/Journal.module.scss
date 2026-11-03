@@ -1,0 +1,23 @@
+// Journal und Wochenreflexion (#46), nur im Workspace Privat.
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-panel); box-shadow: var(--shadow); padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.panel h2 { font-size: 14px; font-weight: 600; margin: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.panel h2 span { color: var(--muted); font-weight: 400; font-size: 12.5px; }
+.panel form { display: flex; flex-direction: column; gap: 12px; }
+.hinweis { margin: 0; color: var(--muted); font-size: 12.5px; }
+.panel textarea { font: inherit; min-height: 96px; resize: vertical; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); padding: 10px 12px; width: 100%; box-sizing: border-box; }
+.panel textarea::placeholder { color: var(--muted); opacity: 1; }
+.stimmung { display: flex; gap: 8px; }
+.stimmung button { flex: 1; min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); cursor: pointer; font-variant-numeric: tabular-nums; font-weight: 500; }
+.stimmung button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.btn { min-height: 44px; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); padding: 0 14px; font-weight: 600; cursor: pointer; }
+.btn:disabled { background: var(--panel-2); border-color: var(--line); color: var(--muted); cursor: not-allowed; }
+.panel form small { color: var(--muted); font-size: 12.5px; }
+.empty { border: 1px dashed var(--line); border-radius: var(--radius-card); padding: 16px; color: var(--muted); }
+.empty b { color: var(--text); font-weight: 500; }
+.zahlen { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.zahlen div { border: 1px solid var(--line); border-radius: var(--radius-card); padding: 12px; }
+.zahlen dt { color: var(--muted); font-size: 12.5px; }
+.zahlen dd { margin: 4px 0 0; font-size: 20px; font-weight: 500; font-variant-numeric: tabular-nums; }
+@media (max-width: 599px) {
+  .minor { display: none; }
+}
