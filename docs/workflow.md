@@ -32,6 +32,20 @@ Hooks nie umgehen, kein `--no-verify`.
 - Betroffene Docs im selben Branch anpassen.
 - UI-Arbeit: Prüfungen aus `docs/session-context.md` Abschnitt 5.
 
+## Projekt
+
+Next.js mit TypeScript, Node 22.18 oder neuer. Befehle:
+
+```
+npm install
+npm run dev        # Entwicklung
+npm run build      # Produktionsbuild
+npm run typecheck  # TypeScript prüfen
+npm test           # Tests mit dem Node-Test-Runner
+```
+
+Schema: `db/migrations/`. Noch nicht gegen eine echte Postgres-Instanz geprüft (#1).
+
 ## Styles
 
 SCSS (Sass) statt reinem CSS. Next.js bringt Sass mit (`sass` als Dev-Abhängigkeit), Komponenten-Styles als `*.module.scss`. Tokens liegen in `_tokens.scss` und werden als CSS-Variablen ausgegeben, Vorlage: `docs/design/studio-tokens.scss`. Ausnahme: Artifact-Prototypen in `docs/design/` sind eine einzelne HTML-Datei und enthalten kompiliertes CSS.

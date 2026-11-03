@@ -60,15 +60,15 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1793705942.0519254,
-    "seen": 1793705968.184185,
-    "ast_hash": "94d36814e174b3ee4ef7b28bdcf9da40",
+    "mtime": 1793708651.2417085,
+    "seen": 1793708989.1047645,
+    "ast_hash": "89e1151b16fb532f49aa47dd450c63bd",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1793705923.4853945,
-    "seen": 1793705940.075402,
-    "ast_hash": "f2efdba5f0ef5abde7d08be19991c2f9",
+    "mtime": 1793708651.2417085,
+    "seen": 1793708989.1047657,
+    "ast_hash": "1253ce777695c736e38cceda0bee0fa6",
     "semantic_hash": ""
   },
   "README.md": {
@@ -78,15 +78,15 @@
     "semantic_hash": ""
   },
   "docs/README.md": {
-    "mtime": 1793708222.528539,
-    "seen": 1793708223.0927556,
+    "mtime": 1793708225.3864725,
+    "seen": 1793708989.1047828,
     "ast_hash": "0e03806521a4d317394883c5dcb082ce",
     "semantic_hash": ""
   },
   "docs/architecture.md": {
-    "mtime": 1793708222.5283759,
-    "seen": 1793708223.0927572,
-    "ast_hash": "820f12ba63c415eb3c4c1762a9e5c814",
+    "mtime": 1793708764.88324,
+    "seen": 1793708989.1047838,
+    "ast_hash": "353ac15d89ad00a86238a6cae23d4a81",
     "semantic_hash": ""
   },
   "docs/backlog.md": {
@@ -126,9 +126,9 @@
     "semantic_hash": ""
   },
   "docs/workflow.md": {
-    "mtime": 1793705942.0519254,
-    "seen": 1793705968.1842027,
-    "ast_hash": "64ffc51349d850b0ef2c8fff126ab653",
+    "mtime": 1793708988.2115107,
+    "seen": 1793708989.104942,
+    "ast_hash": "dd590eda0229c6370e78b60fc2dcbe83",
     "semantic_hash": ""
   },
   "docs/design/studio-prototype.html": {
@@ -150,9 +150,9 @@
     "semantic_hash": ""
   },
   "skills-lock.json": {
-    "mtime": 1793706769.8462305,
-    "seen": 1793707004.0069604,
-    "ast_hash": "0e6482b43b03c90fb1c2591a1917722b",
+    "mtime": 1793708651.2417085,
+    "seen": 1793708989.1044297,
+    "ast_hash": "2ae580aedd78060290da11738a5d1812",
     "semantic_hash": ""
   },
   ".agents/skills/caveman/README.md": {
@@ -204,15 +204,105 @@
     "semantic_hash": ""
   },
   "PRODUCT.md": {
-    "mtime": 1793708222.528202,
-    "seen": 1793708223.0927432,
-    "ast_hash": "27c3f20e336af2593f90b07848deefdb",
+    "mtime": 1793708764.88324,
+    "seen": 1793708989.1047666,
+    "ast_hash": "b6452912af1d70a1b7722b65f362a977",
     "semantic_hash": ""
   },
   "docs/design/stellwerk-leer.html": {
-    "mtime": 1793708204.3864713,
-    "seen": 1793708223.092765,
+    "mtime": 1793708225.3864725,
+    "seen": 1793708989.10484,
     "ast_hash": "2af0977b42139ccd51257da17126a9b2",
+    "semantic_hash": ""
+  },
+  "next.config.ts": {
+    "mtime": 1793708946.656056,
+    "seen": 1793708989.1043699,
+    "ast_hash": "732015c2eebe1a12773ec5580625e776",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1793708929.85872,
+    "seen": 1793708989.1043766,
+    "ast_hash": "9ebacb617db5736c41f13d5642fbf209",
+    "semantic_hash": ""
+  },
+  "src/app/layout.tsx": {
+    "mtime": 1793708946.6501226,
+    "seen": 1793708989.1044312,
+    "ast_hash": "cecbfd04300b190edc36a5255a70f55a",
+    "semantic_hash": ""
+  },
+  "src/app/page.tsx": {
+    "mtime": 1793708946.6532881,
+    "seen": 1793708989.1044326,
+    "ast_hash": "64edfac65c7a55f9588d83abc56d0ac5",
+    "semantic_hash": ""
+  },
+  "src/domain/workspace.test.ts": {
+    "mtime": 1793708946.6450987,
+    "seen": 1793708989.1044333,
+    "ast_hash": "4b71999dc04daff3e79031e943c7b7fd",
+    "semantic_hash": ""
+  },
+  "src/domain/workspace.ts": {
+    "mtime": 1793708946.644713,
+    "seen": 1793708989.1044347,
+    "ast_hash": "5cb820d575675001636cf9d3980013a8",
+    "semantic_hash": ""
+  },
+  "tsconfig.json": {
+    "mtime": 1793708967.9427223,
+    "seen": 1793708989.1044357,
+    "ast_hash": "040d98224963ee1ad5cdc92cbb5be231",
+    "semantic_hash": ""
+  },
+  ".agents/skills/grill-me/SKILL.md": {
+    "mtime": 1793708651.2387035,
+    "seen": 1793708989.1045048,
+    "ast_hash": "51ba9306293963bb76680d5e41525aea",
+    "semantic_hash": ""
+  },
+  ".agents/skills/grill-me/agents/openai.yaml": {
+    "mtime": 1793708651.241393,
+    "seen": 1793708989.104506,
+    "ast_hash": "aff7b6f7b10220e3b4537c42a2d08917",
+    "semantic_hash": ""
+  },
+  ".agents/skills/grilling/SKILL.md": {
+    "mtime": 1793708651.241393,
+    "seen": 1793708989.1045072,
+    "ast_hash": "431eb49c22103e8bb3978eb45dfeb427",
+    "semantic_hash": ""
+  },
+  ".agents/skills/grilling/agents/openai.yaml": {
+    "mtime": 1793708651.2415297,
+    "seen": 1793708989.1045082,
+    "ast_hash": "d419e97c73f1073f678e284cfdd904dc",
+    "semantic_hash": ""
+  },
+  ".claude/skills/grill-me/SKILL.md": {
+    "mtime": 1793708651.2415297,
+    "seen": 1793708989.1047213,
+    "ast_hash": "51ba9306293963bb76680d5e41525aea",
+    "semantic_hash": ""
+  },
+  ".claude/skills/grill-me/agents/openai.yaml": {
+    "mtime": 1793708651.2416198,
+    "seen": 1793708989.1047225,
+    "ast_hash": "aff7b6f7b10220e3b4537c42a2d08917",
+    "semantic_hash": ""
+  },
+  ".claude/skills/grilling/SKILL.md": {
+    "mtime": 1793708651.2416198,
+    "seen": 1793708989.1047232,
+    "ast_hash": "431eb49c22103e8bb3978eb45dfeb427",
+    "semantic_hash": ""
+  },
+  ".claude/skills/grilling/agents/openai.yaml": {
+    "mtime": 1793708651.2417085,
+    "seen": 1793708989.1047242,
+    "ast_hash": "d419e97c73f1073f678e284cfdd904dc",
     "semantic_hash": ""
   }
 }
