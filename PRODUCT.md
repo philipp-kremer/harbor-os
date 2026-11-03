@@ -1,8 +1,8 @@
-# PRODUCT: Stellwerk
+# PRODUCT: Harbor OS
 
 ## Was es ist
 
-Stellwerk ist ein persönlicher Assistent für eine einzelne Person. Er plant, sortiert, erinnert und baut Dinge, mit einem Squad aus sieben Agenten. Er begleitet die Arbeit und das Privatleben: Job, Selbstständigkeit und Privat sind getrennte Workspaces.
+Harbor OS ist ein persönlicher Assistent für eine einzelne Person. Er plant, sortiert, erinnert und baut Dinge, mit einem Squad aus sieben Agenten. Er begleitet die Arbeit und das Privatleben: Job, Selbstständigkeit und Privat sind getrennte Workspaces.
 
 ## Für wen
 
@@ -10,7 +10,7 @@ der Nutzer selbst, als Entwickler und Selbstständiger, der Web-Technik kennt. N
 
 ## Arbeit und Leben
 
-Stellwerk hilft beruflich und privat. Im Privat-Workspace unterstützt es Motivation, Reflexion, Selbstwert und Weiterentwicklung: Journal, Erinnerungen, ein Impuls am Morgen, Wochenreflexion (Epic K, #45–#49). Dazu Alltagshilfen wie Wetter am Standort und Reise-Countdown (Epic L, #50–#52). Diese Funktionen sind freiwillig, einzeln abschaltbar und sensibel behandelt.
+Harbor OS hilft beruflich und privat. Im Privat-Workspace unterstützt es Motivation, Reflexion, Selbstwert und Weiterentwicklung: Journal, Erinnerungen, ein Impuls am Morgen, Wochenreflexion (Epic K, #45–#49). Dazu Alltagshilfen wie Wetter am Standort und Reise-Countdown (Epic L, #50–#52). Diese Funktionen sind freiwillig, einzeln abschaltbar und sensibel behandelt.
 
 Für diesen Bereich gilt zusätzlich:
 - Keine Diagnosen und keine Therapie-Rolle. Der Assistent beschreibt Muster, deutet sie nicht.
@@ -34,12 +34,12 @@ Zeigen, was gerade passiert, und der Nutzer die Kontrolle lassen. Schreibaktione
 
 ## Ausführung der Agenten (Vorschlag, noch zu bestätigen)
 
-Stellwerk ruft die Claude API nicht mit eigenen API-Keys auf. Die Agenten laufen als Claude-Code-Sitzungen auf dem eigenen Rechner, mit dem normalen Login. Stellwerk startet diese Sitzungen, liest ihre Ereignisse über Hooks und zeigt sie im Raum. Schreibaktionen gehen über eine Freigabe-Karte, die Stellwerk über einen Hook auslöst.
+Harbor OS ruft die Claude API nicht mit eigenen API-Keys auf. Die Agenten laufen als Claude-Code-Sitzungen auf dem eigenen Rechner, mit dem normalen Login. Harbor OS startet diese Sitzungen, liest ihre Ereignisse über Hooks und zeigt sie im Raum. Schreibaktionen gehen über eine Freigabe-Karte, die Harbor OS über einen Hook auslöst.
 
 - Jeder Workspace hat seinen eigenen Squad, eigene Räume, eigenen Gedächtnis-Ordner und eigene CLAUDE.md. Sitzungen starten im Ordner des Workspaces, mit einem eigenen Konfigurationsverzeichnis (`CLAUDE_CONFIG_DIR`, vor der Umsetzung prüfen).
 - Job-Agenten laufen nur, wenn der Arbeitgeber es erlaubt (#7).
 - Folge: Es gibt keine Kosten in Euro je Aufruf. Das Kostenlimit (#4, #5) wird zu einer Nutzungsanzeige (Limits, Verbrauch, Herunterstufen bei hohem Verbrauch). Ob das so gewollt ist, bestätigt der Nutzer.
-- Vor dem Bau von Stellwerk-Laufzeit prüfe ich die aktuellen Nutzungsbedingungen, ob ein eigenes Werkzeug die Anmeldung über das Abo nutzen darf. Für den persönlichen Gebrauch von Claude Code auf dem eigenen Rechner ist das der vorgesehene Weg.
+- Vor dem Bau von Harbor OS-Laufzeit prüfe ich die aktuellen Nutzungsbedingungen, ob ein eigenes Werkzeug die Anmeldung über das Abo nutzen darf. Für den persönlichen Gebrauch von Claude Code auf dem eigenen Rechner ist das der vorgesehene Weg.
 
 ## Stil
 
@@ -55,7 +55,7 @@ Stil Studio, siehe `docs/design/studio-sheet.md`. Prototyp: `docs/design/studio-
 
 ## Name
 
-Stellwerk: die Zentrale, die Abläufe überwacht und Schreibaktionen freigibt. Vor einer Veröffentlichung Namensrechte und Domain prüfen. Es gibt andere Projekte mit diesem Namen auf GitHub.
+Harbor OS: die Zentrale, die Abläufe überwacht und Schreibaktionen freigibt. Vor einer Veröffentlichung Namensrechte und Domain prüfen. Es gibt andere Projekte mit diesem Namen auf GitHub.
 
 ## Stack
 
@@ -63,9 +63,9 @@ TypeScript mit Next.js, Postgres mit pgvector, Claude API, three.js für den Rau
 
 ## Entschieden
 
-- **Ausführung (#4, #5):** Die Agenten laufen als Claude-Code-Sitzungen auf dem eigenen Rechner mit dem normalen Login. Stellwerk startet und beobachtet sie. Es gibt keine API-Keys und keine Euro-Beträge je Aufruf. Das Kostenlimit ist eine Nutzungsanzeige mit Herunterstufen bei hohem Verbrauch. Vor dem Bau der Laufzeit wird geprüft, ob das Abo-Login für ein eigenes Werkzeug zulässig ist.
+- **Ausführung (#4, #5):** Die Agenten laufen als Claude-Code-Sitzungen auf dem eigenen Rechner mit dem normalen Login. Harbor OS startet und beobachtet sie. Es gibt keine API-Keys und keine Euro-Beträge je Aufruf. Das Kostenlimit ist eine Nutzungsanzeige mit Herunterstufen bei hohem Verbrauch. Vor dem Bau der Laufzeit wird geprüft, ob das Abo-Login für ein eigenes Werkzeug zulässig ist.
 - **Datenweg Journal und Reflexion (#46, #49):** Standard ist lokale Verarbeitung auf dem Gerät. Eine Auswertung über die Claude API geht nur nach ausdrücklicher Freigabe je Eintrag.
 
 ## Offene Entscheidungen
 
-- Keine offenen Grundsatzentscheidungen. Der Name Stellwerk gilt, Namensrechte und Domain vor einer Veröffentlichung prüfen.
+- Keine offenen Grundsatzentscheidungen. Der Name Harbor OS gilt, Namensrechte und Domain vor einer Veröffentlichung prüfen.

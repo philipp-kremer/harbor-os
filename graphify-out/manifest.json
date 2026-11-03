@@ -60,14 +60,14 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1793708651.2417085,
-    "seen": 1793708989.1047645,
+    "mtime": 1793709498.4085503,
+    "seen": 1793709558.3844938,
     "ast_hash": "89e1151b16fb532f49aa47dd450c63bd",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1793708651.2417085,
-    "seen": 1793708989.1047657,
+    "mtime": 1793709498.408718,
+    "seen": 1793709558.3844948,
     "ast_hash": "1253ce777695c736e38cceda0bee0fa6",
     "semantic_hash": ""
   },
@@ -78,20 +78,20 @@
     "semantic_hash": ""
   },
   "docs/README.md": {
-    "mtime": 1793708225.3864725,
-    "seen": 1793708989.1047828,
-    "ast_hash": "0e03806521a4d317394883c5dcb082ce",
+    "mtime": 1793709498.4062061,
+    "seen": 1793709558.3845387,
+    "ast_hash": "2d28ad424c5f32a3b7067ba2feb260f6",
     "semantic_hash": ""
   },
   "docs/architecture.md": {
-    "mtime": 1793708764.88324,
-    "seen": 1793708989.1047838,
-    "ast_hash": "353ac15d89ad00a86238a6cae23d4a81",
+    "mtime": 1793709498.4064324,
+    "seen": 1793709558.3845396,
+    "ast_hash": "f0ea60272e1cf61173ab92583212fcbe",
     "semantic_hash": ""
   },
   "docs/backlog.md": {
-    "mtime": 1793707910.0285654,
-    "seen": 1793708223.0927591,
+    "mtime": 1793709498.4066942,
+    "seen": 1793709558.3845406,
     "ast_hash": "942d04bba5986ac3401b256df5dc4dfc",
     "semantic_hash": ""
   },
@@ -114,38 +114,38 @@
     "semantic_hash": ""
   },
   "docs/session-context.md": {
-    "mtime": 1793707884.4744523,
-    "seen": 1793707908.151028,
+    "mtime": 1793709498.4069088,
+    "seen": 1793709558.3846254,
     "ast_hash": "31d7a2b4e047354c9e7f1aec608b52c5",
     "semantic_hash": ""
   },
   "docs/squad.md": {
-    "mtime": 1793705804.3240268,
-    "seen": 1793705911.9610596,
+    "mtime": 1793709498.4088988,
+    "seen": 1793709558.3846264,
     "ast_hash": "37ac2db4ba75b3a27c906f559b36f5d1",
     "semantic_hash": ""
   },
   "docs/workflow.md": {
-    "mtime": 1793708988.2115107,
-    "seen": 1793708989.104942,
+    "mtime": 1793709498.4074662,
+    "seen": 1793709558.3846273,
     "ast_hash": "dd590eda0229c6370e78b60fc2dcbe83",
     "semantic_hash": ""
   },
   "docs/design/studio-prototype.html": {
-    "mtime": 1793705804.3240268,
-    "seen": 1793705911.9610555,
+    "mtime": 1793709498.4083018,
+    "seen": 1793709558.3846028,
     "ast_hash": "b9ce0d999bf9579b605e7c7671322b76",
     "semantic_hash": ""
   },
   "docs/design/studio-sheet.md": {
-    "mtime": 1793705942.0519254,
-    "seen": 1793705968.1841972,
+    "mtime": 1793709498.4077604,
+    "seen": 1793709558.384604,
     "ast_hash": "943c69c80d8b07bc01fd354fb567b250",
     "semantic_hash": ""
   },
   "docs/rooms.md": {
-    "mtime": 1793706534.0480287,
-    "seen": 1793706767.9744842,
+    "mtime": 1793709498.40723,
+    "seen": 1793709558.3846245,
     "ast_hash": "9aeaedff4c786bd089b62a9c5cb8d670",
     "semantic_hash": ""
   },
@@ -204,56 +204,50 @@
     "semantic_hash": ""
   },
   "PRODUCT.md": {
-    "mtime": 1793708764.88324,
-    "seen": 1793708989.1047666,
-    "ast_hash": "b6452912af1d70a1b7722b65f362a977",
-    "semantic_hash": ""
-  },
-  "docs/design/stellwerk-leer.html": {
-    "mtime": 1793708225.3864725,
-    "seen": 1793708989.10484,
-    "ast_hash": "2af0977b42139ccd51257da17126a9b2",
+    "mtime": 1793709498.404205,
+    "seen": 1793709558.3844962,
+    "ast_hash": "a4187480206995f9fa5bd20d254bd08a",
     "semantic_hash": ""
   },
   "next.config.ts": {
-    "mtime": 1793708946.656056,
-    "seen": 1793708989.1043699,
+    "mtime": 1793709001.899859,
+    "seen": 1793709558.3838866,
     "ast_hash": "732015c2eebe1a12773ec5580625e776",
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1793708929.85872,
-    "seen": 1793708989.1043766,
-    "ast_hash": "9ebacb617db5736c41f13d5642fbf209",
+    "mtime": 1793709526.9987557,
+    "seen": 1793709558.3838882,
+    "ast_hash": "c5e75831051997dbab5002c6498ff466",
     "semantic_hash": ""
   },
   "src/app/layout.tsx": {
-    "mtime": 1793708946.6501226,
-    "seen": 1793708989.1044312,
-    "ast_hash": "cecbfd04300b190edc36a5255a70f55a",
+    "mtime": 1793709498.4047995,
+    "seen": 1793709558.3839526,
+    "ast_hash": "d215ec3a4e9f5b6825b967db994c4ae2",
     "semantic_hash": ""
   },
   "src/app/page.tsx": {
-    "mtime": 1793708946.6532881,
-    "seen": 1793708989.1044326,
-    "ast_hash": "64edfac65c7a55f9588d83abc56d0ac5",
+    "mtime": 1793709498.4044762,
+    "seen": 1793709558.3839536,
+    "ast_hash": "cbfee07b8d9737d26e17af6c41855ada",
     "semantic_hash": ""
   },
   "src/domain/workspace.test.ts": {
-    "mtime": 1793708946.6450987,
-    "seen": 1793708989.1044333,
+    "mtime": 1793709001.9016728,
+    "seen": 1793709558.3839552,
     "ast_hash": "4b71999dc04daff3e79031e943c7b7fd",
     "semantic_hash": ""
   },
   "src/domain/workspace.ts": {
-    "mtime": 1793708946.644713,
-    "seen": 1793708989.1044347,
+    "mtime": 1793709001.9018369,
+    "seen": 1793709558.3839562,
     "ast_hash": "5cb820d575675001636cf9d3980013a8",
     "semantic_hash": ""
   },
   "tsconfig.json": {
-    "mtime": 1793708967.9427223,
-    "seen": 1793708989.1044357,
+    "mtime": 1793709001.9018369,
+    "seen": 1793709558.3839571,
     "ast_hash": "040d98224963ee1ad5cdc92cbb5be231",
     "semantic_hash": ""
   },
@@ -303,6 +297,42 @@
     "mtime": 1793708651.2417085,
     "seen": 1793708989.1047242,
     "ast_hash": "d419e97c73f1073f678e284cfdd904dc",
+    "semantic_hash": ""
+  },
+  "db/isolation.test.ts": {
+    "mtime": 1793709534.073865,
+    "seen": 1793709558.3838832,
+    "ast_hash": "f343d2dfb06a411c664a2f3eb6ea2bdd",
+    "semantic_hash": ""
+  },
+  "docs/brand/guide.html": {
+    "mtime": 1793709516.0339541,
+    "seen": 1793709558.3845422,
+    "ast_hash": "bc1bea8949db933ecc2aa1cdf6b1b574",
+    "semantic_hash": ""
+  },
+  "docs/design/harbor-os-leer.html": {
+    "mtime": 1793709498.4060123,
+    "seen": 1793709558.3846016,
+    "ast_hash": "32a2d6e6513d3758f45ec993eee3ba21",
+    "semantic_hash": ""
+  },
+  "docs/brand/harbor-os-style-guide.pdf": {
+    "mtime": 1793709518.5392716,
+    "seen": 1793709558.3846288,
+    "ast_hash": "c505effe5c3b04628f210a8d31103d6b",
+    "semantic_hash": ""
+  },
+  "docs/brand/harbor-os-mark.svg": {
+    "mtime": 1793709516.0390596,
+    "seen": 1793709558.38463,
+    "ast_hash": "2e2d1bfb8e45e4c3700a04ea7d2ab079",
+    "semantic_hash": ""
+  },
+  "docs/brand/prototype.png": {
+    "mtime": 1793709518.5367732,
+    "seen": 1793709558.3846307,
+    "ast_hash": "7cd57821410a9e6d09010fa766248d84",
     "semantic_hash": ""
   }
 }
