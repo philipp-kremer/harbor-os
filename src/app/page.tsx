@@ -4,11 +4,13 @@ import { useEffect, useState, type FormEvent } from "react";
 import { WORKSPACE_KINDS, type WorkspaceKind } from "../domain/workspace.ts";
 import { addTodo, planToday, removeTodo, todosFor, toggleTodo, type Todo } from "../domain/todo.ts";
 import { ereignisseFor, formatEreignis, type EreignisZeile } from "../domain/ereignisse.ts";
+import { schrittLinie } from "../domain/schritte.ts";
 import { WORKSPACE_LABELS, formatDate, greeting } from "./heute.ts";
 import s from "./page.module.scss";
 
 // shortcut: Die Seite hat noch keine Datenbankverbindung, die Liste bleibt leer. letzteEreignisse (src/db/ereignisse.ts) liefert die Zeilen, sobald die Seite Daten lädt (#31).
 const EREIGNISSE: readonly EreignisZeile[] = [];
+const SQUAD = ["Gold", "Blue", "Amber", "Coral", "Slate", "Violet", "Ivory"];
 
 export default function Home() {
   const [workspace, setWorkspace] = useState<WorkspaceKind>("selbststaendig");
@@ -24,6 +26,7 @@ export default function Home() {
   const done = list.filter((t) => t.done);
   const label = WORKSPACE_LABELS[workspace];
   const ereignisse = ereignisseFor(EREIGNISSE, workspace).map(formatEreignis);
+  const agenten = SQUAD.filter((a) => EREIGNISSE.some((e) => e.workspace === workspace && e.agent === a));
 
   function submit(e: FormEvent) {
     e.preventDefault();
@@ -132,6 +135,29 @@ export default function Home() {
                     </li>
                   ))}
                 </ol>
+              )}
+            </section>
+
+            <section className={s.panel} aria-labelledby="steps-h">
+              <h2 id="steps-h">Schrittleiste <span>{agenten.length} Agenten</span></h2>
+              {agenten.length === 0 ? (
+                <div className={s.empty}>
+                  <b>Noch keine Schritte.</b>
+                  <small>Issue, Branch, Commit, Push und Review je Agent erscheinen hier, sobald er arbeitet.</small>
+                </div>
+              ) : (
+                <ul className={s.steps} aria-label="Schritte je Agent">
+                  {agenten.map((a) => (
+                    <li key={a}>
+                      <b><i style={{ background: `var(--squad-${a.toLowerCase()})` }} aria-hidden="true" />{a}</b>
+                      <ol>
+                        {schrittLinie(EREIGNISSE, a, workspace).map((p) => (
+                          <li key={p.schritt} className={p.ergebnis === null ? s.open : undefined}>{p.schritt}{p.ergebnis && p.ergebnis !== "ausgefuehrt" ? ` (${p.ergebnis})` : ""}</li>
+                        ))}
+                      </ol>
+                    </li>
+                  ))}
+                </ul>
               )}
             </section>
           </div>

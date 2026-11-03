@@ -95,3 +95,7 @@ Fehlt zu einer fälligen Regel ein Termin, fragt der Assistent nach. `src/domain
 ## Ereignisstrom (#31)
 
 Der Ereignisstrom ist eine reine Lesesicht auf `action_log`. `src/db/ereignisse.ts` liest mit einem parametrisierten SELECT die letzten Einträge eines Workspaces (Join auf `workspace.kind`, nie schreibend). `src/domain/ereignisse.ts` filtert hart auf den Workspace, sortiert neueste zuerst, begrenzt auf 50 und formatiert je Zeile Zeit (Europe/Berlin), Workspace, Agent, Schritt (`task_type`), Modell, Kosteneinheiten und Ergebnis. Die Anzeige nutzt nur Tabellenfelder, nie Journal-Inhalte. Die Startseite zeigt die Liste unter den Freigaben, solange keine Datenbankverbindung steht, mit Leerzustand.
+
+## Schrittleiste (#32)
+
+`src/domain/schritte.ts` (`schrittLinie`) ordnet die Schritte eines Agenten als Linie: Issue, Branch, Commit, Push, Review. Die Eingabe sind Zeilen des Ereignisstroms, der Schritt ist der `task_type`. Die Funktion filtert hart auf Workspace und Agent, liefert immer fünf Punkte in fester Reihenfolge und nimmt je Schritt das jüngste Ergebnis, `null` heißt noch nicht geschehen. Die Startseite zeigt eine flache Liste unter dem Ereignisstrom, je Agent ein Punkt in der Kennfarbe. Ohne Datenbankverbindung steht dort der Leerzustand.
