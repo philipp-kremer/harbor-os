@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { WORKSPACE_KINDS, type WorkspaceKind } from "../domain/workspace.ts";
 import { addTodo, planToday, removeTodo, todosFor, toggleTodo, type Todo } from "../domain/todo.ts";
+import { sitzungsBefehl, HINWEIS_GEKUERZT } from "../domain/chat.ts";
 import { ereignisseFor, formatEreignis, type EreignisZeile } from "../domain/ereignisse.ts";
 import { WORKSPACE_LABELS, formatDate, greeting } from "./heute.ts";
 import s from "./page.module.scss";
@@ -29,6 +30,15 @@ export default function Home() {
     e.preventDefault();
     setTodos(addTodo(todos, workspace, text, Date.now() + Math.random()));
     setText("");
+  }
+
+  // shortcut: Der Chat ist noch nicht verbunden, der Befehl wird nur geprüft, nie ausgeführt (#13).
+  const [frage, setFrage] = useState("");
+  const [chatHinweis, setChatHinweis] = useState("");
+  function frageSenden(e: FormEvent) {
+    e.preventDefault();
+    const r = sitzungsBefehl(workspace, frage);
+    setChatHinweis(!r.ok ? r.fehler : `Der Chat ist noch nicht verbunden.${r.gekuerzt ? ` ${HINWEIS_GEKUERZT}` : ""}`);
   }
 
   const row = (t: Todo) => (
@@ -137,6 +147,16 @@ export default function Home() {
           </div>
 
           <div className={s.stack}>
+            <section className={s.panel} aria-labelledby="chat-h">
+              <h2 id="chat-h">Frag den Assistenten <span>{label}</span></h2>
+              <form className={s.add} onSubmit={frageSenden}>
+                <label htmlFor="chat-in" className="sr-only">Frag den Assistenten</label>
+                <input id="chat-in" value={frage} onChange={(e) => setFrage(e.target.value)} placeholder="Frag den Assistenten" autoComplete="off" />
+                <button className={s.btn} type="submit">Senden</button>
+              </form>
+              {chatHinweis && <p role="status">{chatHinweis}</p>}
+            </section>
+
             <section className={s.panel} aria-labelledby="team-h">
               <h2 id="team-h">Agententeam <span>{label}</span></h2>
               <div className={s.empty}>
