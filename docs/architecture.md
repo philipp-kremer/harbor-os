@@ -71,3 +71,7 @@ Strukturierte Einträge je Workspace, sichtbar und editierbar, plus Vektorsuche 
 ## Zeiterfassung (#22)
 
 Zeiten kommen aus Commits. `src/domain/timesheet.ts` gruppiert Commit-Zeitstempel je Tag (Europe/Berlin) und Workspace zu Zeitblöcken: Eine Lücke von mehr als 60 Minuten startet einen neuen Block, jeder Block zählt mindestens 15 Minuten. Die Funktionen sind rein und lesen nichts von GitHub. Der Kalender (#6) hängt später über `CalendarBlock` und `merge` an, beides noch ungenutzt. Übergreifend sind nur diese Zeitblöcke erlaubt, nie Inhalte (AGENTS.md).
+
+## Fristen-Regeln (#19)
+
+Wiederkehrende Fristen sind Regeln (`deadline_rule`: Intervall, Vorlauf, Erinnerung). `src/domain/deadlines.ts` rechnet rein in Tagen (UTC): nächste Fälligkeit, Erinnerungsdatum, fällige und bald fällige Regeln. Die Liste filtert hart auf einen Workspace; sensible Regeln (Gesundheit, Nachweise) erscheinen nie außerhalb ihres Workspaces. `workspace_id` ist unveränderlich (Trigger `forbid_workspace_change`).
