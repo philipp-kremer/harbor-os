@@ -1,29 +1,29 @@
 # Graph Report - personal-dashboard  (2026-11-03)
 
 ## Corpus Check
-- 32 files · ~21,314 words
+- 33 files · ~21,586 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 1 file(s) not represented in the graph (top: (none) 1)
 
 ## Summary
-- 196 nodes · 250 edges · 18 communities (14 shown, 4 thin omitted)
-- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 19 edges (avg confidence: 0.94)
+- 205 nodes · 259 edges · 18 communities (14 shown, 4 thin omitted)
+- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 19 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `811f8562`
+- Built from commit: `2ce048e2`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - Räume und GitHub
-- Architektur
+- PRODUCT
 - APP SHEET — Editorial greeting
 - Squad
 - Backlog: Persönlicher Assistent
 - Rules
 - docs/README.md
-- Epic J: Agent-Bühne (Inspiration: samsai.co)
+- Architektur
 - README.md
 - graphify-hook.sh
 - graphify-session-start.sh
@@ -44,8 +44,8 @@
 6. `Docs` - 10 edges
 7. `Modellwahl` - 9 edges
 8. `Workflow` - 9 edges
-9. `Architektur` - 8 edges
-10. `Graphify` - 8 edges
+9. `PRODUCT` - 8 edges
+10. `Architektur` - 8 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Modell-Router (#4, #5)` --semantically_similar_to--> `Modellwahl`  [INFERRED] [semantically similar]
@@ -72,29 +72,29 @@
 Cohesion: 0.25
 Nodes (7): Datenmodell (Entwurf für #1), Drei Ebenen, Im Studio, Neue Repos, Orgs, Repos, Submodule, Räume und GitHub, Wie die Konten getrennt bleiben
 
-### Community 1 - "Architektur"
-Cohesion: 0.17
-Nodes (15): Sicherheit, Regeln, Architektur, Modell-Router (#4, #5), Räume (#43), Sensible Daten (#21), Workspaces, Epic A: Fundament (+7 more)
+### Community 1 - "PRODUCT"
+Cohesion: 0.22
+Nodes (8): Die eine Aufgabe jeder Oberfläche, Für wen, Leitsätze, Nicht-Ziele, Offene Entscheidungen, PRODUCT, Stil, Was es ist
 
 ### Community 2 - "APP SHEET — Editorial greeting"
-Cohesion: 0.18
-Nodes (11): Regeln, 1. The style, 2. Tokens, 3. Type — Instrument Sans, 4. Shell — Open plane, 5. Screens, 6. Always, APP SHEET — Editorial greeting (+3 more)
+Cohesion: 0.15
+Nodes (13): Regeln, Epic C: Tagesablauf, #12 Dashboard Heute, 1. The style, 2. Tokens, 3. Type — Instrument Sans, 4. Shell — Open plane, 5. Screens (+5 more)
 
 ### Community 3 - "Squad"
-Cohesion: 0.09
-Nodes (22): Arbeitsweise, Graphify, Modellwahl, Sparsam arbeiten: Ponytail und Caveman, Squad, Workspaces, Regeln, Regeln (+14 more)
+Cohesion: 0.07
+Nodes (30): Arbeitsweise, Graphify, Modellwahl, Sicherheit, Sparsam arbeiten: Ponytail und Caveman, Squad, Workspaces, Regeln (+22 more)
 
 ### Community 4 - "Backlog: Persönlicher Assistent"
-Cohesion: 0.13
-Nodes (16): Gedächtnis (#28), Backlog: Persönlicher Assistent, Epic B: Anbindungen (je Workspace getrennt), Epic C: Tagesablauf, Epic D: Posteingang, Epic F: Selbstständigkeit, Epic G: Bewerbung und Unterlagen, Epic H: Gedächtnis (+8 more)
+Cohesion: 0.15
+Nodes (14): Gedächtnis (#28), Backlog: Persönlicher Assistent, Epic B: Anbindungen (je Workspace getrennt), Epic D: Posteingang, Epic F: Selbstständigkeit, Epic G: Bewerbung und Unterlagen, Epic H: Gedächtnis, Epic I: Entwicklungsumgebung (+6 more)
 
 ### Community 5 - "Rules"
 Cohesion: 0.09
 Nodes (20): caveman, Example output, How to invoke, See also, What it does, 1. Answer first, 2. Kill ceremony, 3. Short word (+12 more)
 
-### Community 7 - "Epic J: Agent-Bühne (Inspiration: samsai.co)"
-Cohesion: 0.50
-Nodes (9): Datenfluss, Freigaben (#3, #33), Epic J: Agent-Bühne (Inspiration: samsai.co), #3 Freigabe-Stufen und Aktionslog, #31 Ereignisstrom, #32 Schrittleiste je Agent, #33 Freigabe-Karten, #34 3D-Bühne (+1 more)
+### Community 7 - "Architektur"
+Cohesion: 0.24
+Nodes (16): Architektur, Datenfluss, Freigaben (#3, #33), Modell-Router (#4, #5), Räume (#43), Epic A: Fundament, Epic J: Agent-Bühne (Inspiration: samsai.co), #1 Projektgerüst und Datenmodell (+8 more)
 
 ### Community 11 - "Stilblatt „Studio“"
 Cohesion: 0.29
@@ -126,23 +126,23 @@ Nodes (4): Before you write, Levels, Ponytail, The smallest complete change
 
 ## Knowledge Gaps
 - **1 isolated node(s):** `#1 Projektgerüst und Datenmodell`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 101 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 108 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **4 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Squad` connect `Squad` to `Architektur`, `APP SHEET — Editorial greeting`, `Backlog: Persönlicher Assistent`, `docs/README.md`, `Workflow`?**
-  _High betweenness centrality (0.087) - this node is a cross-community bridge._
+- **Why does `Squad` connect `Squad` to `APP SHEET — Editorial greeting`, `Backlog: Persönlicher Assistent`, `Workflow`, `docs/README.md`?**
+  _High betweenness centrality (0.089) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `APP SHEET — Editorial greeting` (e.g. with `Coral (Design, Sonnet)` and `Im Produkt: Name-Tags auf der Bühne (#38)`) actually correct?**
   _`APP SHEET — Editorial greeting` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `#1 Projektgerüst und Datenmodell` to the rest of the system?**
   _1 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Squad` be split into smaller, more focused modules?**
-  _Cohesion score 0.09401709401709402 - nodes in this community are weakly interconnected._
-- **Why does `Backlog: Persönlicher Assistent` connect `Backlog: Persönlicher Assistent` to `Architektur`, `docs/README.md`, `Epic J: Agent-Bühne (Inspiration: samsai.co)`?**
-  _High betweenness centrality (0.068) - this node is a cross-community bridge._
-- **Should `Backlog: Persönlicher Assistent` be split into smaller, more focused modules?**
-  _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
-- **Why does `APP SHEET — Editorial greeting` connect `APP SHEET — Editorial greeting` to `Backlog: Persönlicher Assistent`, `Workflow`, `docs/README.md`?**
-  _High betweenness centrality (0.065) - this node is a cross-community bridge._
+  _Cohesion score 0.0746031746031746 - nodes in this community are weakly interconnected._
+- **Why does `Backlog: Persönlicher Assistent` connect `Backlog: Persönlicher Assistent` to `APP SHEET — Editorial greeting`, `Squad`, `docs/README.md`, `Architektur`?**
+  _High betweenness centrality (0.070) - this node is a cross-community bridge._
+- **Should `Rules` be split into smaller, more focused modules?**
+  _Cohesion score 0.09090909090909091 - nodes in this community are weakly interconnected._
+- **Why does `APP SHEET — Editorial greeting` connect `APP SHEET — Editorial greeting` to `Workflow`, `docs/README.md`?**
+  _High betweenness centrality (0.064) - this node is a cross-community bridge._
