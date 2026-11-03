@@ -3,9 +3,9 @@ import s from "./TopBar.module.scss";
 export type Ansicht = "heute" | "github";
 const ANSICHTEN: readonly [Ansicht, string][] = [["heute", "Heute"], ["github", "GitHub"]];
 
-type Props = { ansicht: Ansicht; onAnsicht: (a: Ansicht) => void };
+type Props = { ansicht?: Ansicht; onAnsicht?: (a: Ansicht) => void };
 
-export function TopBar({ ansicht, onAnsicht }: Props) {
+export function TopBar({ ansicht = "heute", onAnsicht = () => {} }: Props) {
   return (
     <header className={s.top}>
       <svg viewBox="0 0 64 64" aria-hidden="true">
