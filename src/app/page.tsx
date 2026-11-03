@@ -3,8 +3,12 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { WORKSPACE_KINDS, type WorkspaceKind } from "../domain/workspace.ts";
 import { addTodo, planToday, removeTodo, todosFor, toggleTodo, type Todo } from "../domain/todo.ts";
+import { ereignisseFor, formatEreignis, type EreignisZeile } from "../domain/ereignisse.ts";
 import { WORKSPACE_LABELS, formatDate, greeting } from "./heute.ts";
 import s from "./page.module.scss";
+
+// shortcut: Die Seite hat noch keine Datenbankverbindung, die Liste bleibt leer. letzteEreignisse (src/db/ereignisse.ts) liefert die Zeilen, sobald die Seite Daten lädt (#31).
+const EREIGNISSE: readonly EreignisZeile[] = [];
 
 export default function Home() {
   const [workspace, setWorkspace] = useState<WorkspaceKind>("selbststaendig");
@@ -19,6 +23,7 @@ export default function Home() {
   const { plan, rest } = planToday(todos, workspace);
   const done = list.filter((t) => t.done);
   const label = WORKSPACE_LABELS[workspace];
+  const ereignisse = ereignisseFor(EREIGNISSE, workspace).map(formatEreignis);
 
   function submit(e: FormEvent) {
     e.preventDefault();
@@ -109,6 +114,25 @@ export default function Home() {
                 <b>Nichts wartet auf dich.</b>
                 <small>Schreibaktionen der Agenten erscheinen hier als Karten. Senden und Löschen bleiben immer gesperrt.</small>
               </div>
+            </section>
+
+            <section className={s.panel} aria-labelledby="ev-h">
+              <h2 id="ev-h">Ereignisstrom <span>{ereignisse.length} Einträge</span></h2>
+              {ereignisse.length === 0 ? (
+                <div className={s.empty}>
+                  <b>Noch keine Ereignisse.</b>
+                  <small>Jede Aktion eines Agenten landet hier, neueste zuerst. Gib ein Ziel ein, dann arbeitet der Squad.</small>
+                </div>
+              ) : (
+                <ol className={s.events} aria-label="Ereignisse">
+                  {ereignisse.map((e) => (
+                    <li key={e.id}>
+                      <time>{e.zeit}</time>
+                      <span>{WORKSPACE_LABELS[e.workspace]} · {e.agent} · {e.schritt} · {e.modell} · {e.kosten} · {e.ergebnis}</span>
+                    </li>
+                  ))}
+                </ol>
+              )}
             </section>
           </div>
 

@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "docs/architecture.md": {
-    "mtime": 1793714737.9951432,
-    "seen": 1793714850.7086575,
-    "ast_hash": "e25fe237bda2820b876b31218a291f60",
+    "mtime": 1793714910.1881514,
+    "seen": 1793714911.3015015,
+    "ast_hash": "da6ae07a5ab79101f4356ed1a9e8c2e6",
     "semantic_hash": ""
   },
   "docs/backlog.md": {
@@ -216,8 +216,8 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1793714844.2535133,
-    "seen": 1793714850.7071474,
+    "mtime": 1793714899.5098238,
+    "seen": 1793714911.29905,
     "ast_hash": "95351a1ab5d976549b51b096a7faee63",
     "semantic_hash": ""
   },
@@ -228,9 +228,9 @@
     "semantic_hash": ""
   },
   "src/app/page.tsx": {
-    "mtime": 1793714458.8857975,
-    "seen": 1793714592.9393249,
-    "ast_hash": "f6bee0dde055fed8a90fd8cb9bf98ea0",
+    "mtime": 1793714906.749824,
+    "seen": 1793714911.2993333,
+    "ast_hash": "d909492d660cfc6f5a45d59aec6aa87a",
     "semantic_hash": ""
   },
   "src/domain/workspace.test.ts": {
@@ -552,15 +552,39 @@
     "semantic_hash": ""
   },
   "scripts/check-startseite.ts": {
-    "mtime": 1793714844.2535133,
-    "seen": 1793714850.7071497,
+    "mtime": 1793714899.5098238,
+    "seen": 1793714911.299054,
     "ast_hash": "fa445c539f55ef407d323f2324859e7c",
     "semantic_hash": ""
   },
   "docs/design/startseite-pruefung.md": {
-    "mtime": 1793714844.2535133,
-    "seen": 1793714850.7087998,
+    "mtime": 1793714899.5058236,
+    "seen": 1793714911.301858,
     "ast_hash": "4b950963e4ee14560373be448c3d956b",
+    "semantic_hash": ""
+  },
+  "db/ereignisse.test.ts": {
+    "mtime": 1793714906.7418242,
+    "seen": 1793714911.298894,
+    "ast_hash": "50e561a0ef9a6c0cb8e95143c1d00450",
+    "semantic_hash": ""
+  },
+  "src/db/ereignisse.ts": {
+    "mtime": 1793714906.749824,
+    "seen": 1793714911.2994373,
+    "ast_hash": "bfae256e34019a92041b6a53dc41b64a",
+    "semantic_hash": ""
+  },
+  "src/domain/ereignisse.test.ts": {
+    "mtime": 1793714906.749824,
+    "seen": 1793714911.2996404,
+    "ast_hash": "bca73a231632393d77462ecf5e6efee6",
+    "semantic_hash": ""
+  },
+  "src/domain/ereignisse.ts": {
+    "mtime": 1793714906.749824,
+    "seen": 1793714911.2996433,
+    "ast_hash": "4e422a8a51bcec474a5a50d02a4c3733",
     "semantic_hash": ""
   }
 }

@@ -91,3 +91,7 @@ Fehlt zu einer fälligen Regel ein Termin, fragt der Assistent nach. `src/domain
 ## Wochenreview (#15)
 
 `src/domain/wochenreview.ts` wertet nur Zahlen aus, ohne Sprachmodell und ohne Deutung (Q3). `wochenZahlen` zählt für einen Workspace und eine Woche (Montag bis Sonntag, UTC) erledigte und offene Aufgaben sowie gehaltene Fristen und gibt den Anteil erledigt in Prozent an, bei 0 Einträgen 0. `trend` vergleicht die letzte mit der vorletzten Woche: steigend, gleich oder fallend, mit 5 Prozentpunkten Toleranz. Beide filtern hart auf den Workspace. Die Eingabe ist eine Liste, eine Datenbank und eine Migration gibt es in diesem Schritt nicht. Die Journal-Auswertung ist ein eigenes Issue (#49).
+
+## Ereignisstrom (#31)
+
+Der Ereignisstrom ist eine reine Lesesicht auf `action_log`. `src/db/ereignisse.ts` liest mit einem parametrisierten SELECT die letzten Einträge eines Workspaces (Join auf `workspace.kind`, nie schreibend). `src/domain/ereignisse.ts` filtert hart auf den Workspace, sortiert neueste zuerst, begrenzt auf 50 und formatiert je Zeile Zeit (Europe/Berlin), Workspace, Agent, Schritt (`task_type`), Modell, Kosteneinheiten und Ergebnis. Die Anzeige nutzt nur Tabellenfelder, nie Journal-Inhalte. Die Startseite zeigt die Liste unter den Freigaben, solange keine Datenbankverbindung steht, mit Leerzustand.
