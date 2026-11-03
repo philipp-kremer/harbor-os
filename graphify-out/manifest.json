@@ -84,8 +84,8 @@
     "semantic_hash": ""
   },
   "docs/architecture.md": {
-    "mtime": 1793717426.7427392,
-    "seen": 1793717464.5211859,
+    "mtime": 1793717466.8699763,
+    "seen": 1793717567.4427845,
     "ast_hash": "43c55331ac9a76c45badb9a423e3f4e1",
     "semantic_hash": ""
   },
@@ -228,9 +228,9 @@
     "semantic_hash": ""
   },
   "src/app/page.tsx": {
-    "mtime": 1793717426.7530158,
-    "seen": 1793717464.517219,
-    "ast_hash": "b9aa08d3d1a222504aa4ccbe60dbed07",
+    "mtime": 1793717481.7619772,
+    "seen": 1793717567.4406679,
+    "ast_hash": "b417d773a37ee82d60ccfced0d3cfda8",
     "semantic_hash": ""
   },
   "src/domain/workspace.test.ts": {
@@ -660,15 +660,15 @@
     "semantic_hash": ""
   },
   "src/app/shell/Shell.tsx": {
-    "mtime": 1793717426.694972,
-    "seen": 1793717464.5172489,
+    "mtime": 1793717466.88208,
+    "seen": 1793717567.4406996,
     "ast_hash": "ed4d378b72b9802887e68fafc1fb2a32",
     "semantic_hash": ""
   },
   "src/app/shell/TopBar.tsx": {
-    "mtime": 1793717426.694972,
-    "seen": 1793717464.5172505,
-    "ast_hash": "fa42322cef25383c2f7a790c5957715e",
+    "mtime": 1793717529.349958,
+    "seen": 1793717567.4407024,
+    "ast_hash": "da03c6f70ffbffa41fb6296ad2076c4c",
     "semantic_hash": ""
   },
   "src/domain/github-sync.test.ts": {
@@ -726,26 +726,26 @@
     "semantic_hash": ""
   },
   "src/app/github/GitHubSeite.tsx": {
-    "mtime": 1793717426.694972,
-    "seen": 1793717464.5171423,
+    "mtime": 1793717466.88208,
+    "seen": 1793717567.4405959,
     "ast_hash": "3307a756ba4c7a5c619eee812ba5ab7c",
     "semantic_hash": ""
   },
   "src/domain/github-dashboard.test.ts": {
-    "mtime": 1793717426.694972,
-    "seen": 1793717464.5186908,
+    "mtime": 1793717466.88208,
+    "seen": 1793717567.4415262,
     "ast_hash": "b459d40a98bd05cfe9ddc61d8384d352",
     "semantic_hash": ""
   },
   "src/domain/github-dashboard.ts": {
-    "mtime": 1793717426.694972,
-    "seen": 1793717464.5186925,
+    "mtime": 1793717466.88208,
+    "seen": 1793717567.441528,
     "ast_hash": "425baa556ce33070580e3fdb5321d853",
     "semantic_hash": ""
   },
   "src/github/testdaten.ts": {
-    "mtime": 1793717426.694972,
-    "seen": 1793717464.519693,
+    "mtime": 1793717466.88208,
+    "seen": 1793717567.442087,
     "ast_hash": "b77555fc81c59d0267e5839cc5459aa3",
     "semantic_hash": ""
   }
