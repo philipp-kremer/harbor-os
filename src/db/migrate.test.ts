@@ -5,7 +5,7 @@ import { migrate } from "./migrate.ts";
 
 test("Migration läuft zweimal, zweiter Lauf ändert nichts", async () => {
   const db = new PGlite();
-  assert.deepEqual(await migrate(db), ["0001_init.sql"]);
+  assert.deepEqual(await migrate(db), ["0001_init.sql", "0002_workspace_guard.sql"]);
   assert.deepEqual(await migrate(db), []);
   const rows = (await db.query("SELECT name FROM schema_migrations")).rows;
   assert.equal(rows.length, 1);
