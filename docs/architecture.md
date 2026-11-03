@@ -34,6 +34,8 @@ Harbor OS startet und beobachtet Claude-Code-Sitzungen je Workspace, statt die A
 
 Regelbasiert nach Aufgabentyp, später mit Haiku-Klassifizierer. Haiku für Planen, Sortieren, Zusammenfassen, Sonnet als Standard, Opus für Architektur und wichtige Texte. Tagesbudget, Warnung bei 80 %, bei 100 % herunterstufen statt abbrechen.
 
+Kostenlimit (#5): Stellwerk läuft über Claude-Code-Abos, es gibt keine Euro-Beträge je Aufruf. Das Tageslimit ist eine Nutzungsanzeige in abstrakten Einheiten (Aufrufe oder Nutzungspunkte), die der Nutzer selbst festlegt. Ab 80 % der Einheiten gibt es eine Warnung, ab 100 % wird eine Stufe heruntergestuft (Opus, Sonnet, Haiku; Haiku bleibt Haiku), nie abgebrochen. Limit 0 und negative Nutzung sind Fehler. Die Schwellen sind Konstanten in `src/domain/budget.ts`.
+
 ## Datenfluss
 
 ```
