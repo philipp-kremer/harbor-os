@@ -84,8 +84,8 @@
     "semantic_hash": ""
   },
   "docs/architecture.md": {
-    "mtime": 1793715551.1578624,
-    "seen": 1793715574.8829014,
+    "mtime": 1793715576.869864,
+    "seen": 1793715614.2851675,
     "ast_hash": "2784b065e598d22e103ddd3633016ede",
     "semantic_hash": ""
   },
@@ -342,8 +342,8 @@
     "semantic_hash": ""
   },
   "src/db/migrate.test.ts": {
-    "mtime": 1793715551.1658623,
-    "seen": 1793715574.8828342,
+    "mtime": 1793715576.873864,
+    "seen": 1793715614.2830527,
     "ast_hash": "14586cbe25f0f630b66a3ab7153f15d3",
     "semantic_hash": ""
   },
@@ -486,8 +486,8 @@
     "semantic_hash": ""
   },
   "db/deadline_rules.test.ts": {
-    "mtime": 1793715551.1578624,
-    "seen": 1793715574.8827689,
+    "mtime": 1793715576.869864,
+    "seen": 1793715614.2823489,
     "ast_hash": "12429a76a6738afe0be003a725336ee9",
     "semantic_hash": ""
   },
@@ -624,27 +624,33 @@
     "semantic_hash": ""
   },
   "db/encrypted_rules.test.ts": {
-    "mtime": 1793715551.1578624,
-    "seen": 1793715574.882771,
+    "mtime": 1793715576.869864,
+    "seen": 1793715614.2823527,
     "ast_hash": "bfe02962941a51f18b43340674086b14",
     "semantic_hash": ""
   },
   "src/db/deadline-crypto.ts": {
-    "mtime": 1793715551.1658623,
-    "seen": 1793715574.8828313,
+    "mtime": 1793715576.873864,
+    "seen": 1793715614.2830176,
     "ast_hash": "eae0c58a8d25f1e008f35c03cbad97bd",
     "semantic_hash": ""
   },
   "src/domain/crypto.test.ts": {
-    "mtime": 1793715551.1658623,
-    "seen": 1793715574.8828418,
+    "mtime": 1793715576.873864,
+    "seen": 1793715614.283258,
     "ast_hash": "5d676d66dc8d80da5336b11ed849e4f8",
     "semantic_hash": ""
   },
   "src/domain/crypto.ts": {
-    "mtime": 1793715551.1658623,
-    "seen": 1793715574.882843,
+    "mtime": 1793715576.873864,
+    "seen": 1793715614.2832603,
     "ast_hash": "6c736d3fd1c7c130a0b718e7ddaf0034",
+    "semantic_hash": ""
+  },
+  "docs/hosting.md": {
+    "mtime": 1793715612.6330254,
+    "seen": 1793715614.2854607,
+    "ast_hash": "9141114bbba9179a99d75704fc2d79f5",
     "semantic_hash": ""
   }
 }
