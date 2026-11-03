@@ -164,8 +164,16 @@ Die Umgebung kommt aus `/home/harbor/.harbor.env`, nicht aus dem Repo:
 
 ```bash
 DATABASE_URL=postgres://harbor:<passwort>@127.0.0.1:5432/harbor
-HARBOR_PASSPHRASE=<wird beim Start abgefragt, siehe Hinweis unten>
 ```
+
+Die Passphrase kommt nicht in diese Datei. Sonst liegen Daten und Schlüssel zusammen im selben Backup. Lege sie in eine eigene Datei, Modus 600, mindestens 12 Zeichen:
+
+```bash
+install -m 600 /dev/null ~/.harbor-passphrase.env
+echo 'HARBOR_PASSPHRASE=<mindestens-12-zeichen>' >> ~/.harbor-passphrase.env
+```
+
+Die Migration braucht sie nicht, lade sie deshalb nicht in die Shell.
 
 Start nur auf dem VPN-Interface, nie auf allen Adressen:
 
@@ -173,7 +181,7 @@ Start nur auf dem VPN-Interface, nie auf allen Adressen:
 npx next start -H 10.8.0.1 -p 3000
 ```
 
-Hinweis: Die Passphrase-Abfrage beim Serverstart kommt mit #21 und ist noch nicht gebaut. Bis dahin liest die App `HARBOR_PASSPHRASE` aus der Umgebung. Die Datei mit der Passphrase muss deshalb Modus 600 haben und darf nie ins Repo.
+Hinweis: Die Passphrase-Abfrage beim Serverstart kommt mit #21 und ist noch nicht gebaut. Bis dahin liest die App `HARBOR_PASSPHRASE` aus der Umgebung. Die eigene Datei muss Modus 600 haben und darf nie ins Repo. Mit #21 entfällt sie ganz.
 
 Dauerhaft als Dienst laufen lassen, Datei `/etc/systemd/system/harbor.service`:
 
@@ -187,6 +195,7 @@ Wants=network-online.target
 User=harbor
 WorkingDirectory=/home/harbor/harbor-os
 EnvironmentFile=/home/harbor/.harbor.env
+EnvironmentFile=/home/harbor/.harbor-passphrase.env
 ExecStart=/usr/bin/npx next start -H 10.8.0.1 -p 3000
 Restart=on-failure
 
