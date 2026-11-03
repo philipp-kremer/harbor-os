@@ -2,7 +2,9 @@
 // Nur node:crypto. Schlüssel und Passphrase werden nie gespeichert oder geloggt.
 import { createCipheriv, createDecipheriv, randomBytes, scryptSync } from "node:crypto";
 
-export const SCRYPT = { N: 16384, r: 8, p: 1 } as const;
+// OWASP: N=2^17, r=8, p=1 (128 MiB), maxmem mit Reserve.
+export const SCRYPT = { N: 2 ** 17, r: 8, p: 1, maxmem: 256 * 1024 * 1024 } as const;
+export const MIN_PASSPHRASE = 12;
 export const SALT_BYTES = 16;
 const KEY_BYTES = 32;
 const NONCE_BYTES = 12;
@@ -14,6 +16,7 @@ export function newSalt(): Buffer {
 
 export function deriveKey(passphrase: string, salt: Buffer): Buffer {
   if (!passphrase) throw new Error("Passphrase fehlt");
+  if (passphrase.length < MIN_PASSPHRASE) throw new Error(`Passphrase zu kurz: mindestens ${MIN_PASSPHRASE} Zeichen`);
   return scryptSync(passphrase, salt, KEY_BYTES, SCRYPT);
 }
 
