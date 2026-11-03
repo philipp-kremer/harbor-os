@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "docs/architecture.md": {
-    "mtime": 1793716951.4099457,
-    "seen": 1793716980.7994077,
-    "ast_hash": "a16202b1847a7aa8e87857a8116b732b",
+    "mtime": 1793717426.7427392,
+    "seen": 1793717464.5211859,
+    "ast_hash": "43c55331ac9a76c45badb9a423e3f4e1",
     "semantic_hash": ""
   },
   "docs/backlog.md": {
@@ -228,9 +228,9 @@
     "semantic_hash": ""
   },
   "src/app/page.tsx": {
-    "mtime": 1793716951.4179456,
-    "seen": 1793716980.7993083,
-    "ast_hash": "b417d773a37ee82d60ccfced0d3cfda8",
+    "mtime": 1793717426.7530158,
+    "seen": 1793717464.517219,
+    "ast_hash": "b9aa08d3d1a222504aa4ccbe60dbed07",
     "semantic_hash": ""
   },
   "src/domain/workspace.test.ts": {
@@ -342,8 +342,8 @@
     "semantic_hash": ""
   },
   "src/db/migrate.test.ts": {
-    "mtime": 1793716951.4179456,
-    "seen": 1793716980.7993233,
+    "mtime": 1793716982.9499476,
+    "seen": 1793717464.5173717,
     "ast_hash": "7fbf7d329a19f5cd48c08691ccda52b5",
     "semantic_hash": ""
   },
@@ -660,15 +660,15 @@
     "semantic_hash": ""
   },
   "src/app/shell/Shell.tsx": {
-    "mtime": 1793716090.7846947,
-    "seen": 1793716980.7993112,
-    "ast_hash": "b7fdcdd9fc2097964486a7998118066e",
+    "mtime": 1793717426.694972,
+    "seen": 1793717464.5172489,
+    "ast_hash": "ed4d378b72b9802887e68fafc1fb2a32",
     "semantic_hash": ""
   },
   "src/app/shell/TopBar.tsx": {
-    "mtime": 1793716090.7846947,
-    "seen": 1793716980.7993124,
-    "ast_hash": "24de9362a0f00791387c868c8fda91e0",
+    "mtime": 1793717426.694972,
+    "seen": 1793717464.5172505,
+    "ast_hash": "fa42322cef25383c2f7a790c5957715e",
     "semantic_hash": ""
   },
   "src/domain/github-sync.test.ts": {
@@ -696,33 +696,57 @@
     "semantic_hash": ""
   },
   "db/listen.test.ts": {
-    "mtime": 1793716951.4099457,
-    "seen": 1793716980.7992866,
+    "mtime": 1793716982.9459476,
+    "seen": 1793717464.516947,
     "ast_hash": "e208a13c3cb713f57246d6d8ceffdd92",
     "semantic_hash": ""
   },
   "db/todos.test.ts": {
-    "mtime": 1793716951.4099457,
-    "seen": 1793716980.799288,
+    "mtime": 1793716982.9459476,
+    "seen": 1793717464.516949,
     "ast_hash": "8e369cc79f807a170869673443c58646",
     "semantic_hash": ""
   },
   "src/app/Startseite.tsx": {
-    "mtime": 1793716951.4179456,
-    "seen": 1793716980.7993026,
+    "mtime": 1793716982.9499476,
+    "seen": 1793717464.5171402,
     "ast_hash": "eba35c6628dc125fbe049e33088d2c8b",
     "semantic_hash": ""
   },
   "src/db/listen.ts": {
-    "mtime": 1793716951.4179456,
-    "seen": 1793716980.799322,
+    "mtime": 1793716982.9499476,
+    "seen": 1793717464.5173693,
     "ast_hash": "a0266125d5efd86f494e5777bd7b0b17",
     "semantic_hash": ""
   },
   "src/db/todos.ts": {
-    "mtime": 1793716951.4179456,
-    "seen": 1793716980.799326,
+    "mtime": 1793716982.9499476,
+    "seen": 1793717464.5174105,
     "ast_hash": "513752abb8d379f369e3e0caf74c3be8",
+    "semantic_hash": ""
+  },
+  "src/app/github/GitHubSeite.tsx": {
+    "mtime": 1793717426.694972,
+    "seen": 1793717464.5171423,
+    "ast_hash": "3307a756ba4c7a5c619eee812ba5ab7c",
+    "semantic_hash": ""
+  },
+  "src/domain/github-dashboard.test.ts": {
+    "mtime": 1793717426.694972,
+    "seen": 1793717464.5186908,
+    "ast_hash": "b459d40a98bd05cfe9ddc61d8384d352",
+    "semantic_hash": ""
+  },
+  "src/domain/github-dashboard.ts": {
+    "mtime": 1793717426.694972,
+    "seen": 1793717464.5186925,
+    "ast_hash": "425baa556ce33070580e3fdb5321d853",
+    "semantic_hash": ""
+  },
+  "src/github/testdaten.ts": {
+    "mtime": 1793717426.694972,
+    "seen": 1793717464.519693,
+    "ast_hash": "b77555fc81c59d0267e5839cc5459aa3",
     "semantic_hash": ""
   }
 }

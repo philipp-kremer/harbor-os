@@ -1,6 +1,11 @@
 import s from "./TopBar.module.scss";
 
-export function TopBar() {
+export type Ansicht = "heute" | "github";
+const ANSICHTEN: readonly [Ansicht, string][] = [["heute", "Heute"], ["github", "GitHub"]];
+
+type Props = { ansicht: Ansicht; onAnsicht: (a: Ansicht) => void };
+
+export function TopBar({ ansicht, onAnsicht }: Props) {
   return (
     <header className={s.top}>
       <svg viewBox="0 0 64 64" aria-hidden="true">
@@ -9,10 +14,15 @@ export function TopBar() {
         <circle cx="32" cy="30" r="10" fill="#2f62f0" />
         <circle cx="32" cy="30" r="4" fill="#f3f5fa" />
       </svg>
-      <div>
+      <div className={s.name}>
         <b>Harbor OS</b>
         <small>Noch ohne Daten</small>
       </div>
+      <nav className={s.nav} aria-label="Ansicht">
+        {ANSICHTEN.map(([k, label]) => (
+          <button key={k} type="button" aria-pressed={k === ansicht} onClick={() => onAnsicht(k)}>{label}</button>
+        ))}
+      </nav>
     </header>
   );
 }
