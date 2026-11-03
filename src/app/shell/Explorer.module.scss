@@ -1,0 +1,28 @@
+.explorer { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-panel); box-shadow: var(--shadow); padding: 14px 10px; overflow: auto; display: flex; flex-direction: column; gap: 16px; min-height: 0; flex: 1; }
+.label { font-size: 12.5px; font-weight: 600; color: var(--muted); padding-inline: 6px; margin: 0 0 6px; }
+
+.ws { display: flex; flex-direction: column; gap: 4px; }
+.ws button { display: flex; align-items: center; gap: 10px; min-height: 44px; border: 0; background: transparent; border-radius: 10px; padding: 0 8px; cursor: pointer; text-align: left; }
+.ws button[aria-pressed="true"] { background: var(--accent-soft); }
+.ini { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 12px; font-weight: 600; flex: none; }
+.job .ini { background: var(--ws-job); color: var(--ws-job-ink); }
+.self .ini { background: var(--ws-self); color: var(--ws-self-ink); }
+.priv .ini { background: var(--ws-priv); color: var(--ws-priv-ink); }
+
+.squad { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.squad li { display: grid; grid-template-columns: 10px auto 1fr; align-items: center; gap: 10px; padding: 6px 8px; }
+.squad i { width: 9px; height: 9px; border-radius: 50%; }
+.squad small { color: var(--muted); font-size: 12px; }
+.repo p { margin: 0; padding-inline: 6px; color: var(--muted); font-size: 12.5px; }
+
+// Unter 900: waagrechte Leiste. Squad und Repo entfallen, die Workspaces stehen nebeneinander.
+@media (max-width: 899px) {
+  .explorer { flex-direction: row; overflow: visible; padding: 6px; flex: none; }
+  .label, .minor, .repo { display: none; }
+  .explorer > section { flex: 1; }
+  .ws { flex-direction: row; }
+  .ws button { flex: 1; justify-content: center; padding-inline: 4px; }
+}
+@media (max-width: 599px) {
+  .ini { display: none; }
+}

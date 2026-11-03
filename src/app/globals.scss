@@ -7,12 +7,14 @@
 
 body {
   margin: 0;
-  background: var(--bg);
+  background:
+    radial-gradient(60% 50% at 100% 0%, var(--wash), transparent 70%), // taste-skill-ignore: Farbschleier laut Stilblatt
+    radial-gradient(40% 40% at 0% 100%, var(--wash), transparent 70%), // taste-skill-ignore: Farbschleier laut Stilblatt
+    var(--bg);
   color: var(--text);
   font: 14px/1.45 "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 16px;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
 }
 
 button, input { font: inherit; color: inherit; }

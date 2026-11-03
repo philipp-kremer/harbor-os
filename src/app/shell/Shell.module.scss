@@ -1,0 +1,29 @@
+// Desktop: ein Bildschirm, es scrollen nur Explorer, Hauptbereich, Dock-Inhalt und Seitenspalte.
+.app { display: flex; flex-direction: column; gap: 12px; padding: 12px 16px; min-height: 100dvh; box-sizing: border-box; max-width: 1760px; margin-inline: auto; }
+.body { flex: 1; min-height: 0; display: grid; grid-template-columns: 236px minmax(0, 1fr) 296px; gap: 12px; }
+.body > * { min-width: 0; }
+.center { display: grid; grid-template-rows: minmax(0, 1fr) 236px; gap: 12px; min-height: 0; }
+.main > * { flex: none; }
+.main { display: flex; flex-direction: column; gap: 16px; overflow: auto; min-height: 0; padding: 4px; margin: -4px; }
+.dock { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; min-height: 0; }
+.dock > *, .side > * { min-height: 0; overflow: auto; }
+.side { display: flex; flex-direction: column; gap: 12px; overflow: auto; min-height: 0; padding: 4px; margin: -4px; }
+.side > * { flex: none; }
+
+@media (min-width: 1280px) {
+  .app { height: 100dvh; min-height: 0; }
+}
+// Unter 1280: Seitenspalte rutscht unter den Hauptbereich, die Seite scrollt.
+@media (max-width: 1279px) {
+  .body { grid-template-columns: 236px minmax(0, 1fr); grid-template-areas: "explorer center" "explorer side"; align-items: start; }
+  .body > :first-child { grid-area: explorer; }
+  .center { grid-area: center; display: flex; flex-direction: column; }
+  .side { grid-area: side; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); align-items: start; overflow: visible; padding: 0; margin: 0; }
+  .main { overflow: visible; padding: 0; margin: 0; }
+  .dock { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .dock > *, .side > * { overflow: visible; }
+}
+// Unter 900: eine Spalte, der Explorer wird zur waagrechten Leiste.
+@media (max-width: 899px) {
+  .body { grid-template-columns: minmax(0, 1fr); grid-template-areas: "explorer" "center" "side"; }
+}
