@@ -67,3 +67,14 @@ Nur über die CLI, für beide Agents als Kopie:
 ```
 npx skills@latest add <owner>/<repo> --skill <name> -a claude-code -a github-copilot --copy -y
 ```
+
+## Zugänge je Workspace
+
+Eine Privat-Sitzung darf keinen Firmen-Zugang sehen. `scripts/workspace-run.sh <job|selbststaendig|privat> <befehl>` startet den Befehl nur mit den Zugängen dieses Workspaces:
+
+- `GH_CONFIG_DIR` (GitHub-Login `gh`), `GIT_CONFIG_GLOBAL` (Git-Zugangsdaten und `user.name`), `CLAUDE_CONFIG_DIR` (Claude-Konfiguration)
+- `GIT_SSH_COMMAND` mit eigenem Schlüssel `ssh/id_ed25519`, nur dieser (`IdentitiesOnly`)
+
+Die Ordner liegen unter `$HOME/.config/harbor-os/<workspace>/`, außerhalb des Repos, und werden nie committet. Das Skript legt sie leer an; Login (`gh auth login`), Git-Name und SSH-Schlüssel richtet der Nutzer einmal je Workspace selbst ein, zum Beispiel `scripts/workspace-run.sh privat gh auth login`.
+
+Ohne Workspace oder mit unbekanntem Workspace startet nichts. Beispiel: `scripts/workspace-run.sh job claude`.
