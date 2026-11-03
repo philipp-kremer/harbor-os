@@ -10,7 +10,7 @@ der Nutzer selbst, als Entwickler und Selbstständiger, der Web-Technik kennt. N
 
 ## Arbeit und Leben
 
-Stellwerk hilft beruflich und privat. Im Privat-Workspace unterstützt es Motivation, Reflexion, Selbstwert und Weiterentwicklung: Journal, Erinnerungen, ein Impuls am Morgen, Wochenreflexion (Epic K, #45–#49). Diese Funktionen sind freiwillig, einzeln abschaltbar und sensibel behandelt.
+Stellwerk hilft beruflich und privat. Im Privat-Workspace unterstützt es Motivation, Reflexion, Selbstwert und Weiterentwicklung: Journal, Erinnerungen, ein Impuls am Morgen, Wochenreflexion (Epic K, #45–#49). Dazu Alltagshilfen wie Wetter am Standort und Reise-Countdown (Epic L, #50–#52). Diese Funktionen sind freiwillig, einzeln abschaltbar und sensibel behandelt.
 
 Für diesen Bereich gilt zusätzlich:
 - Keine Diagnosen und keine Therapie-Rolle. Der Assistent beschreibt Muster, deutet sie nicht.

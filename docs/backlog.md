@@ -85,3 +85,10 @@ Alle Einträge sind als Issues auf GitHub angelegt, die Nummer hier ist die Issu
 47. #47 **Erinnerungen** als Gedächtnis (Privat), mit Jahrestags-Hinweisen.
 48. #48 **Spruch des Tages**: eigene Sammlung, nur belegte Zitate, kein Druck.
 49. #49 **Wochenreflexion** für Selbstwert und Weiterentwicklung, ohne Diagnose.
+
+## Epic L: Alltag und Reisen (Privat)
+
+50. #50 **Epic L**: Wetter am Standort und Reisen mit Countdown. Freiwillig, Standort sensibel.
+51. #51 **Wetter nach Standort**: nur auf Wunsch, grobe Position (ca. 10 km), Standard Standardort, nie als Verlauf gespeichert.
+52. #52 **Nächste Reise mit Countdown** aus dem Privatkalender, mit Erinnerung für Packliste und Buchung.
+
