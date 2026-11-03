@@ -87,3 +87,7 @@ Die To-do-Logik liegt als reine Funktionen in `src/domain/todo.ts`. Aufgaben tra
 ## Kalenderprüfung (#20)
 
 Fehlt zu einer fälligen Regel ein Termin, fragt der Assistent nach. `src/domain/termin-check.ts` (`checkDueWithoutAppointment`) liefert dafür Rückfragen: fällige Regeln des Workspaces ohne Termin im Zeitraum Fälligkeit minus Vorlauf bis Fälligkeit plus 1 Tag. Regeln und Termine anderer Workspaces zählen nie. Die Rückfrage ist nur ein Vorschlag, nichts wird automatisch angelegt. Die Termine kommen später aus dem Kalender (#6); bis dahin gibt es nur die Logik.
+
+## Wochenreview (#15)
+
+`src/domain/wochenreview.ts` wertet nur Zahlen aus, ohne Sprachmodell und ohne Deutung (Q3). `wochenZahlen` zählt für einen Workspace und eine Woche (Montag bis Sonntag, UTC) erledigte und offene Aufgaben sowie gehaltene Fristen und gibt den Anteil erledigt in Prozent an, bei 0 Einträgen 0. `trend` vergleicht die letzte mit der vorletzten Woche: steigend, gleich oder fallend, mit 5 Prozentpunkten Toleranz. Beide filtern hart auf den Workspace. Die Eingabe ist eine Liste, eine Datenbank und eine Migration gibt es in diesem Schritt nicht. Die Journal-Auswertung ist ein eigenes Issue (#49).
