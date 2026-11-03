@@ -1,13 +1,16 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { WORKSPACE_KINDS, type WorkspaceKind } from "../domain/workspace.ts";
+import { type WorkspaceKind } from "../domain/workspace.ts";
 import { addTodo, planToday, removeTodo, todosFor, toggleTodo, type Todo } from "../domain/todo.ts";
 import { sitzungsBefehl, HINWEIS_GEKUERZT } from "../domain/chat.ts";
 import { ereignisseFor, formatEreignis, type EreignisZeile } from "../domain/ereignisse.ts";
 import { schrittLinie } from "../domain/schritte.ts";
 import { freigabeKarten, type Handzeichen } from "../domain/freigabe-karte.ts";
 import { WORKSPACE_LABELS, formatDate, greeting } from "./heute.ts";
+import { Shell } from "./shell/Shell.tsx";
+import { TopBar } from "./shell/TopBar.tsx";
+import { Explorer } from "./shell/Explorer.tsx";
 import s from "./page.module.scss";
 
 // shortcut: Die Seite hat noch keine Datenbankverbindung, die Liste bleibt leer. letzteEreignisse (src/db/ereignisse.ts) liefert die Zeilen, sobald die Seite Daten lädt (#31).
@@ -56,76 +59,112 @@ export default function Home() {
         <input type="checkbox" checked={t.done} onChange={() => setTodos(toggleTodo(todos, workspace, t.id))} />
       </label>
       <span>{t.text}</span>
-      <button type="button" aria-label={`Aufgabe streichen: ${t.text}`} onClick={() => setTodos(removeTodo(todos, workspace, t.id))}>✕</button>
+      <button type="button" aria-label={`Aufgabe streichen: ${t.text}`} onClick={() => setTodos(removeTodo(todos, workspace, t.id))}>×</button>
     </li>
   );
 
   return (
-    <div className={s.wrap}>
-      <header className={s.header}>
-        <div className={s.brand}>
-          <svg viewBox="0 0 64 64" aria-hidden="true">
-            <rect width="64" height="64" rx="16" fill="#121726" />
-            <path d="M10 44 H54" stroke="#f3f5fa" strokeWidth="7" strokeLinecap="round" fill="none" />
-            <circle cx="32" cy="30" r="10" fill="#2f62f0" />
-            <circle cx="32" cy="30" r="4" fill="#f3f5fa" />
-          </svg>
-          <div>
-            <b>Harbor OS</b>
-            <small>Noch ohne Daten</small>
-          </div>
-        </div>
-        <nav className={s.switch} aria-label="Workspace">
-          {WORKSPACE_KINDS.map((k) => (
-            <button key={k} type="button" aria-pressed={k === workspace} onClick={() => setWorkspace(k)}>
-              {WORKSPACE_LABELS[k]}
-            </button>
-          ))}
-        </nav>
-      </header>
-
-      <main className={s.main}>
+    <Shell
+      topbar={<TopBar />}
+      explorer={<Explorer workspace={workspace} onWorkspace={setWorkspace} />}
+      main={
+        <>
         <section className={s.hello} aria-live="polite">
           <p>{now ? formatDate(now) : "Heute"}</p>
           <h1>{now ? greeting(now.getHours()) : "Hallo."}</h1>
           {list.length === 0 && <p>Noch keine Aufgaben, keine Termine und keine Agenten. Fang mit einer Aufgabe an.</p>}
         </section>
 
-        <div className={s.grid}>
-          <div className={s.stack}>
-            <section className={s.panel} aria-labelledby="todo-h">
-              <h2 id="todo-h">
-                Heute <span>{plan.length + rest.length} offen</span>
-              </h2>
-              <form className={s.add} onSubmit={submit}>
-                <label htmlFor="todo-in" className="sr-only">Neue Aufgabe</label>
-                <input id="todo-in" value={text} onChange={(e) => setText(e.target.value)} placeholder="Was muss heute passieren?" autoComplete="off" />
-                <button className={s.btn} type="submit">Hinzufügen</button>
-              </form>
-              {list.length === 0 ? (
+          <section className={s.panel} aria-labelledby="todo-h">
+            <h2 id="todo-h">
+              Heute <span>{plan.length + rest.length} offen</span>
+            </h2>
+            <form className={s.add} onSubmit={submit}>
+              <label htmlFor="todo-in" className="sr-only">Neue Aufgabe</label>
+              <input id="todo-in" value={text} onChange={(e) => setText(e.target.value)} placeholder="Was muss heute passieren?" autoComplete="off" />
+              <button className={s.btn} type="submit">Hinzufügen</button>
+            </form>
+            {list.length === 0 ? (
+              <div className={s.empty}>
+                <b>Noch keine Aufgabe für heute.</b>
+                <small>Schreib eine Aufgabe oben rein. Höchstens fünf Hauptaufgaben, der Rest wartet.</small>
+              </div>
+            ) : (
+              <>
+                <ul className={s.todos} aria-label="Plan für heute">{plan.map(row)}</ul>
+                {rest.length > 0 && (
+                  <>
+                    <h3 className={s.sub}>Danach ({rest.length})</h3>
+                    <ul className={s.todos} aria-label="Wartet">{rest.map(row)}</ul>
+                  </>
+                )}
+                {done.length > 0 && (
+                  <>
+                    <h3 className={s.sub}>Erledigt ({done.length})</h3>
+                    <ul className={s.todos} aria-label="Erledigt">{done.map(row)}</ul>
+                  </>
+                )}
+              </>
+            )}
+          </section>
+        </>
+      }
+      dock={
+        <>
+            <section className={s.panel} aria-labelledby="ev-h">
+              <h2 id="ev-h">Ereignisstrom <span>{ereignisse.length} Einträge</span></h2>
+              {ereignisse.length === 0 ? (
                 <div className={s.empty}>
-                  <b>Noch keine Aufgabe für heute.</b>
-                  <small>Schreib eine Aufgabe oben rein. Höchstens fünf Hauptaufgaben, der Rest wartet.</small>
+                  <b>Noch keine Ereignisse.</b>
+                  <small>Jede Aktion eines Agenten landet hier, neueste zuerst. Gib ein Ziel ein, dann arbeitet der Squad.</small>
                 </div>
               ) : (
-                <>
-                  <ul className={s.todos} aria-label="Plan für heute">{plan.map(row)}</ul>
-                  {rest.length > 0 && (
-                    <>
-                      <h3 className={s.sub}>Danach ({rest.length})</h3>
-                      <ul className={s.todos} aria-label="Wartet">{rest.map(row)}</ul>
-                    </>
-                  )}
-                  {done.length > 0 && (
-                    <>
-                      <h3 className={s.sub}>Erledigt ({done.length})</h3>
-                      <ul className={s.todos} aria-label="Erledigt">{done.map(row)}</ul>
-                    </>
-                  )}
-                </>
+                <ol className={s.events} aria-label="Ereignisse">
+                  {ereignisse.map((e) => (
+                    <li key={e.id}>
+                      <time>{e.zeit}</time>
+                      <span>{WORKSPACE_LABELS[e.workspace]} · {e.agent} · {e.schritt} · {e.modell} · {e.kosten} · {e.ergebnis}</span>
+                    </li>
+                  ))}
+                </ol>
               )}
             </section>
 
+            <section className={`${s.panel} ${s.minor}`} aria-labelledby="steps-h">
+              <h2 id="steps-h">Schrittleiste <span>{agenten.length} Agenten</span></h2>
+              {agenten.length === 0 ? (
+                <div className={s.empty}>
+                  <b>Noch keine Schritte.</b>
+                  <small>Issue, Branch, Commit, Push und Review je Agent erscheinen hier, sobald er arbeitet.</small>
+                </div>
+              ) : (
+                <ul className={s.steps} aria-label="Schritte je Agent">
+                  {agenten.map((a) => (
+                    <li key={a}>
+                      <b><i style={{ background: `var(--squad-${a.toLowerCase()})` }} aria-hidden="true" />{a}</b>
+                      <ol>
+                        {schrittLinie(EREIGNISSE, a, workspace).map((p) => (
+                          <li key={p.schritt} className={p.ergebnis === null ? s.open : undefined}>{p.schritt}{p.ergebnis && p.ergebnis !== "ausgefuehrt" ? ` (${p.ergebnis})` : ""}</li>
+                        ))}
+                      </ol>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+            <section className={`${s.panel} ${s.minor}`} aria-labelledby="team-h">
+              <h2 id="team-h">Agententeam <span>{label}</span></h2>
+              <div className={s.empty}>
+                <b>Noch kein Agent aktiv.</b>
+                <small>Der Squad arbeitet, sobald ein Ziel da ist. Gib ein Ziel ein, zum Beispiel:</small>
+                <code>Website-Relaunch für Kunde planen</code>
+              </div>
+            </section>
+
+        </>
+      }
+      side={
+        <>
             <section className={s.panel} aria-labelledby="appr-h">
               <h2 id="appr-h">Freigaben <span>{wartend} offen</span></h2>
               {karten.length === 0 ? (
@@ -153,50 +192,6 @@ export default function Home() {
               )}
             </section>
 
-            <section className={s.panel} aria-labelledby="ev-h">
-              <h2 id="ev-h">Ereignisstrom <span>{ereignisse.length} Einträge</span></h2>
-              {ereignisse.length === 0 ? (
-                <div className={s.empty}>
-                  <b>Noch keine Ereignisse.</b>
-                  <small>Jede Aktion eines Agenten landet hier, neueste zuerst. Gib ein Ziel ein, dann arbeitet der Squad.</small>
-                </div>
-              ) : (
-                <ol className={s.events} aria-label="Ereignisse">
-                  {ereignisse.map((e) => (
-                    <li key={e.id}>
-                      <time>{e.zeit}</time>
-                      <span>{WORKSPACE_LABELS[e.workspace]} · {e.agent} · {e.schritt} · {e.modell} · {e.kosten} · {e.ergebnis}</span>
-                    </li>
-                  ))}
-                </ol>
-              )}
-            </section>
-
-            <section className={s.panel} aria-labelledby="steps-h">
-              <h2 id="steps-h">Schrittleiste <span>{agenten.length} Agenten</span></h2>
-              {agenten.length === 0 ? (
-                <div className={s.empty}>
-                  <b>Noch keine Schritte.</b>
-                  <small>Issue, Branch, Commit, Push und Review je Agent erscheinen hier, sobald er arbeitet.</small>
-                </div>
-              ) : (
-                <ul className={s.steps} aria-label="Schritte je Agent">
-                  {agenten.map((a) => (
-                    <li key={a}>
-                      <b><i style={{ background: `var(--squad-${a.toLowerCase()})` }} aria-hidden="true" />{a}</b>
-                      <ol>
-                        {schrittLinie(EREIGNISSE, a, workspace).map((p) => (
-                          <li key={p.schritt} className={p.ergebnis === null ? s.open : undefined}>{p.schritt}{p.ergebnis && p.ergebnis !== "ausgefuehrt" ? ` (${p.ergebnis})` : ""}</li>
-                        ))}
-                      </ol>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
-          </div>
-
-          <div className={s.stack}>
             <section className={s.panel} aria-labelledby="chat-h">
               <h2 id="chat-h">Frag den Assistenten <span>{label}</span></h2>
               <form className={s.add} onSubmit={frageSenden}>
@@ -207,42 +202,29 @@ export default function Home() {
               {chatHinweis && <p role="status">{chatHinweis}</p>}
             </section>
 
-            <section className={s.panel} aria-labelledby="team-h">
-              <h2 id="team-h">Agententeam <span>{label}</span></h2>
+            <section className={`${s.panel} ${s.minor}`} aria-labelledby="weather-h">
+              <h2 id="weather-h">Wetter</h2>
               <div className={s.empty}>
-                <b>Noch kein Agent aktiv.</b>
-                <small>Der Squad arbeitet, sobald ein Ziel da ist. Gib ein Ziel ein, zum Beispiel:</small>
-                <code>Website-Relaunch für Kunde planen</code>
+                <b>Kein Ort festgelegt.</b>
+                <small>Standort nur auf Wunsch. Sonst gilt Standardort.</small>
               </div>
             </section>
-
-            <div className={s.row2}>
-              <section className={s.panel} aria-labelledby="weather-h">
-                <h2 id="weather-h">Wetter</h2>
-                <div className={s.empty}>
-                  <b>Kein Ort festgelegt.</b>
-                  <small>Standort nur auf Wunsch. Sonst gilt Standardort.</small>
-                </div>
-              </section>
-              <section className={s.panel} aria-labelledby="trip-h">
-                <h2 id="trip-h">Nächste Reise</h2>
-                <div className={s.empty}>
-                  <b>Keine Reise geplant.</b>
-                  <small>Eine Reise mit Datum zeigt den Countdown.</small>
-                </div>
-              </section>
-            </div>
-
-            <section className={s.panel} aria-labelledby="spruch-h">
+            <section className={`${s.panel} ${s.minor}`} aria-labelledby="trip-h">
+              <h2 id="trip-h">Nächste Reise</h2>
+              <div className={s.empty}>
+                <b>Keine Reise geplant.</b>
+                <small>Eine Reise mit Datum zeigt den Countdown.</small>
+              </div>
+            </section>
+            <section className={`${s.panel} ${s.minor}`} aria-labelledby="spruch-h">
               <h2 id="spruch-h">Spruch des Tages</h2>
               <div className={s.empty}>
                 <b>Noch kein eigener Satz.</b>
                 <small>Schreib einen Satz, der dir Mut macht, oder speichere ein Zitat mit Quelle. Abschaltbar.</small>
               </div>
             </section>
-          </div>
-        </div>
-      </main>
-    </div>
+        </>
+      }
+    />
   );
 }

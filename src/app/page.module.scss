@@ -1,25 +1,11 @@
 
-.wrap { max-width: 1120px; margin-inline: auto; display: flex; flex-direction: column; gap: 16px; }
 
-.header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
-.brand { display: flex; align-items: center; gap: 10px; }
-.brand svg { width: 34px; height: 34px; display: block; }
-.brand b { font-size: 16px; font-weight: 600; display: block; }
-.brand small { color: var(--muted); font-size: 12px; }
 
-.switch { margin-left: auto; display: flex; gap: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
-.switch button { border: 0; background: transparent; border-radius: 999px; padding: 6px 14px; color: var(--muted); cursor: pointer; min-height: 44px; }
-.switch button[aria-pressed="true"] { background: var(--text); color: var(--panel); }
 
 .hello { display: flex; flex-direction: column; gap: 4px; }
 .hello h1 { font-size: 34px; font-weight: 500; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
 .hello p { margin: 0; color: var(--muted); }
 
-.grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; align-items: start; }
-.grid > * { min-width: 0; }
-.stack { display: flex; flex-direction: column; gap: 16px; }
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.row2 > * { min-width: 0; }
 
 .panel {
   background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-panel);
@@ -54,16 +40,14 @@
 .events time { color: var(--muted); }
 .events span { overflow-wrap: anywhere; }
 
-@media (max-width: 900px) {
-  .grid, .row2 { grid-template-columns: minmax(0, 1fr); }
-  .switch { margin-left: 0; width: 100%; }
-  .switch button { flex: 1; padding-inline: 4px; }
+// Unter 600: nur die wichtigsten Panels (Heute, Freigaben, Ereignisstrom, Chat).
+@media (max-width: 599px) {
+  .minor { display: none; }
   .hello h1 { font-size: 28px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .panel { transition: border-color .2s; }
 }
-.main { display: flex; flex-direction: column; gap: 16px; }
 .add input::placeholder { color: var(--muted); opacity: 1; }
 
 .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
