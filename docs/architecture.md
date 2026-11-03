@@ -67,3 +67,7 @@ Nur im Privat-Workspace. Verschlüsselt, nie im Graphen, nie in Job oder Selbsts
 ## Gedächtnis (#28)
 
 Strukturierte Einträge je Workspace, sichtbar und editierbar, plus Vektorsuche über Dokumente und Mails. Getrennt davon: der Graphify-Graph beschreibt nur das Repo, nie Nutzerdaten.
+
+## Tagesplanung und To-do-Liste (#53)
+
+Die To-do-Logik liegt als reine Funktionen in `src/domain/todo.ts`. Aufgaben tragen ihren Workspace, jede Funktion filtert darauf. `planToday` nimmt höchstens fünf offene Hauptaufgaben, der Rest bleibt darunter sichtbar. Nichts erledigt oder löscht sich von selbst. Die Startseite hält die Liste vorerst nur im Speicher, die Speicherung in der Datenbank folgt in einem eigenen Schritt.

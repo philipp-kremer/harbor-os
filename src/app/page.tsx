@@ -2,12 +2,13 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { WORKSPACE_KINDS, type WorkspaceKind } from "../domain/workspace.ts";
-import { WORKSPACE_LABELS, addTodo, formatDate, greeting, openCount, removeTodo, todosFor, toggleTodo, type Todo } from "./heute.ts";
+import { addTodo, planToday, removeTodo, todosFor, toggleTodo, type Todo } from "../domain/todo.ts";
+import { WORKSPACE_LABELS, formatDate, greeting } from "./heute.ts";
 import s from "./page.module.scss";
 
 export default function Home() {
   const [workspace, setWorkspace] = useState<WorkspaceKind>("selbststaendig");
-  // shortcut: Aufgaben liegen nur im Speicher der Seite und sind beim Neuladen weg. Persistenz folgt in #53.
+  // shortcut: Aufgaben liegen nur im Speicher der Seite und sind beim Neuladen weg. Speicherung folgt in einem eigenen Schritt von #53.
   const [todos, setTodos] = useState<Todo[]>([]);
   const [text, setText] = useState("");
   // Uhrzeit erst im Browser setzen, sonst passt das Server-HTML nicht zur Zeitzone des Nutzers.
@@ -15,6 +16,8 @@ export default function Home() {
   useEffect(() => setNow(new Date()), []);
 
   const list = todosFor(todos, workspace);
+  const { plan, rest } = planToday(todos, workspace);
+  const done = list.filter((t) => t.done);
   const label = WORKSPACE_LABELS[workspace];
 
   function submit(e: FormEvent) {
@@ -22,6 +25,17 @@ export default function Home() {
     setTodos(addTodo(todos, workspace, text, Date.now() + Math.random()));
     setText("");
   }
+
+  const row = (t: Todo) => (
+    <li key={t.id} className={t.done ? s.done : undefined}>
+      <label>
+        <span className="sr-only">{t.text} erledigt</span>
+        <input type="checkbox" checked={t.done} onChange={() => setTodos(toggleTodo(todos, workspace, t.id))} />
+      </label>
+      <span>{t.text}</span>
+      <button type="button" aria-label={`Aufgabe streichen: ${t.text}`} onClick={() => setTodos(removeTodo(todos, workspace, t.id))}>✕</button>
+    </li>
+  );
 
   return (
     <div className={s.wrap}>
@@ -58,7 +72,7 @@ export default function Home() {
           <div className={s.stack}>
             <section className={s.panel} aria-labelledby="todo-h">
               <h2 id="todo-h">
-                Heute <span>{openCount(list)} offen</span>
+                Heute <span>{plan.length + rest.length} offen</span>
               </h2>
               <form className={s.add} onSubmit={submit}>
                 <label htmlFor="todo-in" className="sr-only">Neue Aufgabe</label>
@@ -71,18 +85,21 @@ export default function Home() {
                   <small>Schreib eine Aufgabe oben rein. Höchstens fünf Hauptaufgaben, der Rest wartet.</small>
                 </div>
               ) : (
-                <ul className={s.todos}>
-                  {list.map((t) => (
-                    <li key={t.id} className={t.done ? s.done : undefined}>
-                      <label>
-                        <span className="sr-only">{t.text} erledigt</span>
-                        <input type="checkbox" checked={t.done} onChange={() => setTodos(toggleTodo(todos, t.id))} />
-                      </label>
-                      <span>{t.text}</span>
-                      <button type="button" aria-label={`Aufgabe streichen: ${t.text}`} onClick={() => setTodos(removeTodo(todos, t.id))}>✕</button>
-                    </li>
-                  ))}
-                </ul>
+                <>
+                  <ul className={s.todos} aria-label="Plan für heute">{plan.map(row)}</ul>
+                  {rest.length > 0 && (
+                    <>
+                      <h3 className={s.sub}>Danach ({rest.length})</h3>
+                      <ul className={s.todos} aria-label="Wartet">{rest.map(row)}</ul>
+                    </>
+                  )}
+                  {done.length > 0 && (
+                    <>
+                      <h3 className={s.sub}>Erledigt ({done.length})</h3>
+                      <ul className={s.todos} aria-label="Erledigt">{done.map(row)}</ul>
+                    </>
+                  )}
+                </>
               )}
             </section>
 
