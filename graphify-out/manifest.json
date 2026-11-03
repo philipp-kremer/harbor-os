@@ -78,21 +78,21 @@
     "semantic_hash": ""
   },
   "docs/README.md": {
-    "mtime": 1793707881.1510775,
-    "seen": 1793707882.058836,
+    "mtime": 1793707884.4744523,
+    "seen": 1793707908.151012,
     "ast_hash": "7e0b1244ed451265849f27f3b87246e1",
     "semantic_hash": ""
   },
   "docs/architecture.md": {
-    "mtime": 1793707881.1508625,
-    "seen": 1793707882.0588374,
-    "ast_hash": "d8ac4a96bd3ece4cc48edc3858bb9814",
+    "mtime": 1793707907.5907316,
+    "seen": 1793707908.1510136,
+    "ast_hash": "1f7afb1c0b5da78d9e43a63e557f47f0",
     "semantic_hash": ""
   },
   "docs/backlog.md": {
-    "mtime": 1793707881.1506937,
-    "seen": 1793707882.0588396,
-    "ast_hash": "3917474817d0f3d27485961ad860e7b0",
+    "mtime": 1793707907.5905824,
+    "seen": 1793707908.1510153,
+    "ast_hash": "942d04bba5986ac3401b256df5dc4dfc",
     "semantic_hash": ""
   },
   "docs/design/dashboard-mockup.dc.html": {
@@ -114,8 +114,8 @@
     "semantic_hash": ""
   },
   "docs/session-context.md": {
-    "mtime": 1793707881.1503205,
-    "seen": 1793707882.0588536,
+    "mtime": 1793707884.4744523,
+    "seen": 1793707908.151028,
     "ast_hash": "31d7a2b4e047354c9e7f1aec608b52c5",
     "semantic_hash": ""
   },
@@ -204,9 +204,9 @@
     "semantic_hash": ""
   },
   "PRODUCT.md": {
-    "mtime": 1793707881.1494062,
-    "seen": 1793707882.0588315,
-    "ast_hash": "a887d55b5cb129f1b8be9b9d03abe0c5",
+    "mtime": 1793707907.590812,
+    "seen": 1793707908.1510072,
+    "ast_hash": "06ad20239a4666ee8fd3d3a58b3cbf1c",
     "semantic_hash": ""
   }
 }

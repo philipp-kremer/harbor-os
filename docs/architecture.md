@@ -40,6 +40,10 @@ Quellen (OAuth/MCP je Workspace)
    → Aktionslog → Ereignisstrom (#31) → Dashboard, Schrittleiste (#32), 3D-Bühne (#34)
 ```
 
+## Standort (#51)
+
+Standort ist sensibel. Er wird nur auf ausdrücklichen Wunsch gelesen, für die Wetterabfrage auf etwa 10 km gerundet und nie als Verlauf gespeichert. Der Wetterdienst bekommt nur diese grobe Position. Hintergrund-Ortung gibt es nicht.
+
 ## Sensible Daten (#21)
 
 Gesundheit, Fristen, Nachweise: verschlüsselt speichern, nie an Dritttools, nie in andere Workspaces, nie in den Graphify-Graphen, nie in Issues oder Commits.
