@@ -6,7 +6,7 @@ Harbor OS ist ein persönlicher Assistent für eine einzelne Person. Er plant, s
 
 ## Für wen
 
-der Nutzer selbst, als Entwickler und Selbstständiger, der Web-Technik kennt. Nutzer sind nicht Dritte. Alle Daten gehören ihm.
+Der Nutzer selbst, als Entwickler und Selbstständiger, der Web-Technik kennt. Nutzer sind nicht Dritte. Alle Daten gehören ihm.
 
 ## Arbeit und Leben
 
@@ -20,7 +20,7 @@ Für diesen Bereich gilt zusätzlich:
 
 ## Die eine Aufgabe jeder Oberfläche
 
-Zeigen, was gerade passiert, und der Nutzer die Kontrolle lassen. Schreibaktionen gehen nur über eine Freigabe. Senden und Löschen sind nie automatisch.
+Zeigen, was gerade passiert, und dem Nutzer die Kontrolle lassen. Schreibaktionen gehen nur über eine Freigabe. Senden und Löschen sind nie automatisch.
 
 ## Leitsätze
 

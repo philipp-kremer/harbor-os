@@ -15,7 +15,7 @@ const QUELLEN: readonly Quelle[] = [
   { id: "apple-health", name: "Apple Health", workspaces: ["privat"], erlaubnis: "Export aus Health auf dem iPhone freigeben. Gesundheitsdaten bleiben verschlüsselt im Privatbereich." },
   { id: "hevy", name: "Hevy", workspaces: ["privat"], token: "Hevy-API-Schlüssel auf dem Server ablegen." },
   { id: "strava", name: "Strava", workspaces: ["privat"], token: "Strava-Zugang (OAuth) auf dem Server einrichten.", erlaubnis: "Lesezugriff auf Aktivitäten in Strava bestätigen." },
-  { id: "wetter", name: "Wetter", workspaces: ["privat"], erlaubnis: "Standort nur auf Wunsch freigeben, sonst gilt Standardort." },
+  { id: "wetter", name: "Wetter", workspaces: ["privat"], erlaubnis: "Standort nur auf Wunsch freigeben, sonst gilt der Standardort." },
   { id: "arbeitskalender", name: "Arbeitskalender", workspaces: ["job"] },
 ];
 

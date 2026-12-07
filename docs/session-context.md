@@ -10,7 +10,7 @@ Ein eigener persönlicher Assistent (Name noch offen, nicht „Jarvis") für ein
 - **Selbstständigkeit** (eigene Digitalagentur: Websites, Shopify, KI-Automation; privates GitHub, Kunden-Mail, Rechnungen)
 - **Privat** (Gmail, Privatkalender, Fristen, Bewerbung, Personal Docs, Journal, persönliche Entwicklung)
 
-der Nutzer arbeitet beruflich mit .NET, GraphQL und Blazor und kennt Web-Technik.
+Der Nutzer arbeitet beruflich mit .NET, GraphQL und Blazor und kennt Web-Technik.
 
 ## 2. Entscheidungen
 
@@ -90,4 +90,4 @@ Journal, Erinnerungen, Spruch des Tages, Wochenreflexion. Nur Privat, freiwillig
 
 1. `PRODUCT.md` schreiben (`impeccable init`), Mockup prüfen (Screenshots, Lint, Inspector, Detector).
 2. Mit Issue 1 und 2 starten, danach 3 und 4, dann 6, 11, 12.
-3. Offene Entscheidungen mit der Nutzer klären (siehe `PRODUCT.md`): Produktname, TypeScript oder .NET, Arbeitgeber-Erlaubnis, Sichtbarkeit des Repos (vermutlich privat, wegen sensibler Beispiele im Backlog).
+3. Offene Entscheidungen mit dem Nutzer klären (siehe `PRODUCT.md`): Produktname, TypeScript oder .NET, Arbeitgeber-Erlaubnis, Sichtbarkeit des Repos (vermutlich privat, wegen sensibler Beispiele im Backlog).
