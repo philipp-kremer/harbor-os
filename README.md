@@ -45,8 +45,8 @@ Qualitätschecks: `npm run typecheck`, `npm test`, `npm run build`.
 
 ## Kontakt
 
-Kostenloses Erstgespräch, 30 Minuten, vor Ort oder online: **[calmwerk.de/#contact](https://calmwerk.de/#contact)**
+Kostenloses Erstgespräch, 30 Minuten, in Karlsruhe oder online: **[calmwerk.de/#contact](https://calmwerk.de/#contact)**
 
 ---
 
-<p align="center"><sub>Calmwerk</sub></p>
+<p align="center"><sub>Calmwerk · Philipp Kremer · Karlsruhe</sub></p>
