@@ -42,3 +42,11 @@ Qualitätschecks: `npm run typecheck`, `npm test`, `npm run build`.
 - [`docs/workflow.md`](docs/workflow.md): Branches, Commits, Ablauf
 - [`docs/hosting.md`](docs/hosting.md): Betrieb auf dem eigenen Server
 - [`docs/README.md`](docs/README.md): Einstieg in alle Dokumente
+
+## Kontakt
+
+Kostenloses Erstgespräch, 30 Minuten, in Karlsruhe oder online: **[calmwerk.de/#contact](https://calmwerk.de/#contact)**
+
+---
+
+<p align="center"><sub>Calmwerk · Philipp Kremer · Karlsruhe</sub></p>
