@@ -89,6 +89,6 @@ Alle Einträge sind als Issues auf GitHub angelegt, die Nummer hier ist die Issu
 ## Epic L: Alltag und Reisen (Privat)
 
 50. #50 **Epic L**: Wetter am Standort und Reisen mit Countdown. Freiwillig, Standort sensibel.
-51. #51 **Wetter nach Standort**: nur auf Wunsch, grobe Position (ca. 10 km), Standard Standardort, nie als Verlauf gespeichert.
+51. #51 **Wetter nach Standort**: nur auf Wunsch, grobe Position (ca. 10 km), Standard: fester Ort, nie als Verlauf gespeichert.
 52. #52 **Nächste Reise mit Countdown** aus dem Privatkalender, mit Erinnerung für Packliste und Buchung.
 

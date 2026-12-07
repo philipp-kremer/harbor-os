@@ -48,7 +48,7 @@ Kostenlimit (#5): Stellwerk läuft über Claude-Code-Abos, es gibt keine Euro-Be
 Quellen (OAuth/MCP je Workspace)
    → Abruf, nur lesen
    → Workspace-Speicher (Postgres, Schema je Workspace) + Vektorindex
-   → Agent mit Tools  ── Schreibwunsch ──→ Freigabe-Karte → der Nutzer
+   → Agent mit Tools  ── Schreibwunsch ──→ Freigabe-Karte → Nutzer
    → Aktionslog → Ereignisstrom (#31) → Dashboard, Schrittleiste (#32), 3D-Bühne (#34)
 ```
 

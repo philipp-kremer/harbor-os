@@ -195,7 +195,7 @@ Nodes (47): migrations, migrations, setup(), setup(), messung, setup(), migratio
 
 ### Community 35 - "Session-Kontext: Persönlicher Assistent"
 Cohesion: 0.25
-Nodes (8): 1. Ziel, 2. Entscheidungen, 3. Stand, 4. Repo-Regeln (aus `philipp-kremer/skills`, `CLAUDE.md`), 6. Backlog (Nummer = GitHub-Issue), 6b. Persönliche Entwicklung (Epic K, #45–#49), 7. Nächste Schritte, Session-Kontext: Persönlicher Assistent
+Nodes (8): 1. Ziel, 2. Entscheidungen, 3. Stand, 4. Repo-Regeln (aus `nutzer/skills`, `CLAUDE.md`), 6. Backlog (Nummer = GitHub-Issue), 6b. Persönliche Entwicklung (Epic K, #45–#49), 7. Nächste Schritte, Session-Kontext: Persönlicher Assistent
 
 ### Community 36 - "todo-aktionen.ts"
 Cohesion: 0.20
