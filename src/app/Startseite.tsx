@@ -242,7 +242,7 @@ export function Startseite({ ereignisse: EREIGNISSE, handzeichen: HANDZEICHEN, t
               <h2 id="weather-h">Wetter</h2>
               <div className={s.empty}>
                 <b>Kein Ort festgelegt.</b>
-                <small>Standort nur auf Wunsch. Sonst gilt Standardort.</small>
+                <small>Standort nur auf Wunsch. Sonst gilt der Standardort.</small>
               </div>
             </section>
             <section className={`${s.panel} ${s.minor}`} aria-labelledby="trip-h">

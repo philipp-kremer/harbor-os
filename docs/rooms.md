@@ -20,7 +20,7 @@ Workspace (fest: Job · Selbstständigkeit · Privat)     ← Isolationsgrenze
 
 Unterschieden wird über **den Zugang, nicht über Raten**. Jede GitHub-Verbindung gehört genau zu einem Workspace, und ihr Token sieht nur, was er sehen darf.
 
-des Nutzers Konten (Stand 2026-11-03):
+Konten des Nutzers (Stand 2026-11-03):
 
 | Konto | Besitzer der Repos | Workspace | Zugang |
 | --- | --- | --- | --- |

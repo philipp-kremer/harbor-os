@@ -51,5 +51,5 @@ Soll: 4,5 zu 1 für Fließtext, 3 zu 1 ab 24 Pixel (oder 18,66 Pixel fett).
 ## Offen (keine Korrektur, weil Designentscheidung oder außerhalb der Aufgabe)
 
 - Hell: Grau `#687089` auf dem Seitenhintergrund hat nur 4,51 zu 1. Besteht knapp. Wer `--muted` oder `--bg` ändert, fällt durch. Das Skript fängt das ab.
-- Nicht-Text-Kontrast (WCAG 1.4.11, 3 zu 1): Rand des Eingabefelds (`--line` auf `--panel-2`) liegt bei etwa 1,2 zu 1. Das Feld ist über Hintergrund und Platzhalter erkennbar, der Rand allein reicht nicht. Entscheidung über einen dunkleren Rand liegt bei der Nutzer.
+- Nicht-Text-Kontrast (WCAG 1.4.11, 3 zu 1): Rand des Eingabefelds (`--line` auf `--panel-2`) liegt bei etwa 1,2 zu 1. Das Feld ist über Hintergrund und Platzhalter erkennbar, der Rand allein reicht nicht. Entscheidung über einen dunkleren Rand liegt beim Nutzer.
 - Nicht geprüft: Hover- und Fokuszustände, Kontrast der Fokus-Outline, Tastaturbedienung, Bildschirmleser, Reduced Motion.
